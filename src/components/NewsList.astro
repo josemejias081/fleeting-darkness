@@ -1,0 +1,81 @@
+---
+/** Lista de noticias agrupadas por día, con filtro de tema. */
+import { news, TOPICS, topicLabel, localized, type NewsItem } from '../lib/news';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; items?: NewsItem[]; filters?: boolean }
+const { lang, items = news.items, filters = true } = Astro.props;
+const es = lang === 'es';
+const day = (iso: string) => new Intl.DateTimeFormat(es ? 'es-ES' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso));
+const time = (iso: string) => iso.slice(11, 16);
+const groups = new Map<string, NewsItem[]>();
+for (const it of items) {
+  const k = it.published.slice(0, 10);
+  if (!groups.has(k)) groups.set(k, []);
+  groups.get(k)!.push(it);
+}
+const used = TOPICS.filter((t) => items.some((i) => i.topic === t));
+---
+<div class="news" data-news>
+  {filters && (
+    <div class="seg" role="group" aria-label={es ? 'Tema' : 'Topic'}>
+      <button type="button" data-topic="" aria-pressed="true">{es ? 'Todo' : 'All'}</button>
+      {used.map((t) => <button type="button" data-topic={t} aria-pressed="false">{topicLabel[lang][t]}</button>)}
+    </div>
+  )}
+  {[...groups].map(([k, list]) => (
+    <section class="day" data-day>
+      <h3 class="label">{day(k + 'T12:00:00Z')}</h3>
+      <ol>
+        {list.map((it) => {
+          const t = localized(it, lang);
+          return (
+            <li data-topic={it.topic}>
+              <p class="meta mono">
+                <span class="accent">{topicLabel[lang][it.topic]}</span>
+                <span class="dim">· {it.source} · {time(it.published)} UTC</span>
+                {t.original && <span class="orig" title="Sin traducir todavía">EN</span>}
+              </p>
+              <h4><a href={it.url} target="_blank" rel="noopener noreferrer">{t.title}</a></h4>
+              {t.summary && <p class="sum">{t.summary}</p>}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-news]').forEach((root) => {
+    root.querySelectorAll<HTMLButtonElement>('[data-topic]:is(button)').forEach((b) =>
+      b.addEventListener('click', () => {
+        root.querySelectorAll('button[data-topic]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        const topic = b.dataset.topic;
+        root.querySelectorAll<HTMLElement>('li[data-topic]').forEach((li) => (li.hidden = !!topic && li.dataset.topic !== topic));
+        root.querySelectorAll<HTMLElement>('[data-day]').forEach((d) => (d.hidden = !d.querySelector('li:not([hidden])')));
+      }),
+    );
+  });
+</script>
+
+<style>
+  .news { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+  .seg { display: flex; flex-wrap: wrap; border: 1px solid var(--rule); width: fit-content; max-width: 100%; margin-bottom: 16px; }
+  .seg button { font: 0.8125rem var(--sans); color: var(--paper-dim); background: none; border: 0; padding: 8px 12px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+  .day { display: grid; gap: 0; grid-template-columns: minmax(0, 1fr); }
+  .day[hidden], li[hidden] { display: none; }
+  h3 { padding: 18px 0 10px; border-bottom: 1px solid var(--paper); margin: 0; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { padding: 18px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { li { grid-template-columns: 240px minmax(0, 1fr); column-gap: 32px; } li .meta { grid-row: span 2; } }
+  h4, .sum { overflow-wrap: anywhere; }
+  .meta { margin: 0; font-size: 0.75rem; display: flex; flex-wrap: wrap; gap: 4px 8px; align-content: start; }
+  .orig { border: 1px solid var(--rule); padding: 0 4px; font-size: 0.625rem; color: var(--paper-dim); }
+  h4 { margin: 0; font: 400 1.25rem/1.3 var(--serif); }
+  h4 a { text-decoration: none; }
+  h4 a:hover { color: var(--amber); }
+  .sum { margin: 0; color: var(--paper-dim); font-size: 0.9375rem; max-width: 70ch; }
+</style>

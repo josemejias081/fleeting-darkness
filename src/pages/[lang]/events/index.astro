@@ -65,6 +65,7 @@ const L = lang === 'es'
 <script>
   import { loadYear } from '../../../lib/events-client';
   import { getPlace } from '../../../lib/location';
+  import { withBase } from '../../../lib/base';
   import { toICS, downloadText } from '../../../lib/favorites';
   import { eventName } from '../../../lib/format';
   import type { SkyEvent } from '../../../lib/events-types';
@@ -136,8 +137,8 @@ const L = lang === 'es'
     // Exporta lo que se ve en la tabla (respeta tipo, año, búsqueda y visibilidad)
     const shownIds = new Set([...tbody.querySelectorAll<HTMLElement>('tr:not([hidden])')].map((tr) => tr.dataset.href));
     const items = current
-      .map((e) => ({ e, url: new URL(`/${lang}/events/${e.id}/`, location.origin).href }))
-      .filter(({ e }) => shownIds.has(`/${lang}/events/${e.id}/`))
+      .map((e) => ({ e, url: new URL(withBase(`/${lang}/events/${e.id}/`), location.origin).href }))
+      .filter(({ e }) => shownIds.has(withBase(`/${lang}/events/${e.id}/`)))
       .map(({ e, url }) => ({ id: e.id, peak: e.peak.toISOString(), title: eventName(lang, e), url, description: url }));
     if (items.length) downloadText(`fleeting-darkness-${state.year}.ics`, toICS(items));
   });

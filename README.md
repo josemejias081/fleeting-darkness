@@ -69,6 +69,32 @@ al actualizar a Node 22 se puede subir.
 - Limitación: astronomy-engine no distingue eclipses híbridos; aparecen como
   total o anular según su tipo en el máximo.
 
+## Noticias
+- `npm run news` descarga y actualiza `src/data/news.json` (últimos 60 días).
+- Fuentes: Spaceflight News API (incluye NASA, ESA, SpaceNews…), y los RSS
+  de ESO, NOIRLab, ESA/Webb, ESA/Hubble y AAS Nova. Imagen del día: NASA APOD (endpoint nuevo de science.nasa.gov, sin clave).
+- Se guarda solo titular, resumen breve (≤ 280 caracteres) y enlace al original.
+- Temas: por palabras clave en `scripts/fetch-news.ts` (`RULES`).
+
+### Traducción
+Se usa el primer motor configurado:
+1. `AZURE_TRANSLATOR_KEY` (+ `AZURE_TRANSLATOR_REGION`): Microsoft Translator, plan F0 (2 M caracteres/mes gratis).
+2. `GOOGLE_TRANSLATE_API_KEY`: Google Cloud Translation (500.000 caracteres/mes gratis).
+3. Sin claves: **Argos Translate**, local y gratis (`scripts/translate_argos.py`).
+   Necesita `pip install -r scripts/requirements-argos.txt`; el modelo (~90 MB)
+   se descarga solo la primera vez. Si no está instalado, las noticias quedan en inglés.
+
+En local las claves pueden ir en un archivo `.env` (ver `.env.example`; nunca se sube a git).
+
+## Publicación (GitHub Pages)
+- `.github/workflows/deploy.yml` compila y publica en cada push, y cada día a
+  las 06:00 UTC recoge noticias, las traduce, las guarda y vuelve a publicar.
+- En GitHub: **Settings → Pages → Source: GitHub Actions** (una sola vez).
+- Claves opcionales de traducción en **Settings → Secrets and variables → Actions**.
+- El sitio vive en `usuario.github.io/fleeting-darkness/`: todas las rutas
+  internas pasan por `withBase()` (`src/lib/base.ts`). Para compilar en local
+  con esa ruta: `BASE_PATH=/fleeting-darkness npm run build`.
+
 ## Enlazar al planetario
 `/es/sky/?q=OBJETIVO&t=HORA&fov=GRADOS`
 - `q`: `Jupiter`, `Moon`, `star:Sirius`, `con:Ori`, `radiant:PER`, `group:Venus,Jupiter`
@@ -91,5 +117,5 @@ datos de Hipparcos y la IAU). Para regenerarlo, ver la cabecera de
 4. ✅ Eclipses: mapa con franja, animación de la sombra, atlas 2000–2100
 5. ✅ Buscador global, "Mi cielo" (favoritos), exportar a calendario (.ics),
    filtro "visible desde mi ubicación" y gráficas de actividad/separación
-6. Noticias diarias (GitHub Actions + Spaceflight News API + DeepL)
-7. Accesibilidad, rendimiento y publicación en Cloudflare Pages
+6. ✅ Noticias diarias (GitHub Actions + Spaceflight News API + RSS de observatorios + Argos Translate)
+7. Accesibilidad, rendimiento y publicación en GitHub Pages

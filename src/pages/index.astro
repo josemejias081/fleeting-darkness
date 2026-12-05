@@ -1,16 +1,18 @@
 ---
 // Raíz: elige idioma según el navegador (por defecto español).
+import { withBase } from '../lib/base';
+const es = withBase('/es/'), en = withBase('/en/');
 ---
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="0; url=/es/" />
+    <meta http-equiv="refresh" content={`0; url=${es}`} />
     <title>Fleeting Darkness</title>
-    <script is:inline>
-      location.replace((navigator.language || 'es').toLowerCase().startsWith('es') ? '/es/' : '/en/');
+    <script is:inline define:vars={{ es, en }}>
+      location.replace((navigator.language || 'es').toLowerCase().startsWith('es') ? es : en);
     </script>
     <style>body{background:#0d1014;color:#e9e4d8;font-family:monospace}</style>
   </head>
-  <body><a href="/es/">Español</a> · <a href="/en/">English</a></body>
+  <body><a href={es}>Español</a> · <a href={en}>English</a></body>
 </html>

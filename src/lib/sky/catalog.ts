@@ -3,6 +3,7 @@
  * unitarios (sistema ecuatorial J2000) listos para proyectar.
  */
 import showers from '../../data/meteor-showers.json';
+import { withBase } from '../base';
 
 export interface Catalog {
   /** x,y,z por estrella (vector unitario J2000) */
@@ -28,7 +29,7 @@ export const radecToVec = (raDeg: number, decDeg: number): [number, number, numb
 let promise: Promise<Catalog> | null = null;
 
 export function loadCatalog(): Promise<Catalog> {
-  promise ??= fetch('/data/sky.json')
+  promise ??= fetch(withBase('/data/sky.json'))
     .then((r) => r.json())
     .then((raw: { stars: number[]; names: [number, string, string][]; lines: number[][]; cons: [string, number, number, string, string, number][] }) => {
       const count = raw.stars.length / 4;

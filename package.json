@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "data:atlas": "esbuild scripts/build-eclipse-atlas.ts --bundle --platform=node --format=esm --log-level=error --outfile=node_modules/.cache/atlas.mjs && node node_modules/.cache/atlas.mjs",
-    "data:sky": "python3 -I scripts/build-sky-data.py"
+    "data:sky": "python3 -I scripts/build-sky-data.py",
+    "news": "esbuild scripts/fetch-news.ts --bundle --platform=node --format=esm --log-level=error --outfile=node_modules/.cache/news.mjs && node node_modules/.cache/news.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "5.3.0",

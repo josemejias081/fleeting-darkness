@@ -1,3 +1,5 @@
+import { withBase } from '../lib/base';
+
 /**
  * Textos de la interfaz en los dos idiomas.
  * Para añadir un texto: agrégalo en `es` y en `en` con la misma clave.
@@ -124,4 +126,4 @@ export function useT(lang: Lang) {
 export const langPaths = () => (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
 
 /** Construye una URL interna en el idioma dado: href('es', 'sky') → /es/sky/ */
-export const href = (lang: Lang, path = '') => `/${lang}/${path ? path.replace(/^\/|\/$/g, '') + '/' : ''}`;
+export const href = (lang: Lang, path = '') => withBase(`/${lang}/${path ? path.replace(/^\/|\/$/g, '') + '/' : ''}`);

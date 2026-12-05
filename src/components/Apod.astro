@@ -1,0 +1,36 @@
+---
+/** Imagen astronómica del día de la NASA (APOD), con crédito y enlace. */
+import { news, apodPage } from '../lib/news';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const a = news.apod;
+const title = a ? (es && a.title_es) || a.title : '';
+const text = a ? (es && a.explanation_es) || a.explanation : '';
+const credit = a?.copyright || 'NASA';
+const page = a ? a.page ?? apodPage(a.date) : '';
+---
+{a && (
+  <figure class="apod">
+    <a href={page} target="_blank" rel="noopener noreferrer" class="img">
+      <img src={a.url} alt={a.alt || title} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    </a>
+    <figcaption>
+      <p class="label">{es ? 'Imagen astronómica del día' : 'Astronomy Picture of the Day'} · {a.date}</p>
+      <h2>{title}</h2>
+      <p class="text">{text}</p>
+      <p class="mono dim credit">{es ? 'Crédito' : 'Credit'}: {credit} · <a href={page} target="_blank" rel="noopener noreferrer">APOD · NASA</a>{es && !a.explanation_es && ' · texto original en inglés'}</p>
+    </figcaption>
+  </figure>
+)}
+
+<style>
+  .apod { margin: 0; display: grid; gap: 24px; border-top: 1px solid var(--paper); padding-top: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .apod { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+  .img { display: block; border: 1px solid var(--rule); background: var(--ink-2); }
+  img { width: 100%; height: auto; max-height: 560px; object-fit: contain; display: block; }
+  h2 { margin: 8px 0 12px; }
+  .text { color: var(--paper-dim); font-size: 0.9375rem; max-height: 22em; overflow: auto; }
+  .credit { font-size: 0.75rem; }
+</style>

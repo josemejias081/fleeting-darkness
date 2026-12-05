@@ -42,6 +42,7 @@ const L = {
 <script>
   import * as A from 'astronomy-engine';
   import { loadYear } from '../../lib/events-client';
+  import { withBase } from '../../lib/base';
   import { loadCatalog } from '../../lib/sky/catalog';
   import { buildIndex } from '../../lib/sky/targets';
   import { eventName, keyFigure, fmtDate } from '../../lib/format';
@@ -72,7 +73,7 @@ const L = {
     const years = Array.from({ length: 16 }, (_, i) => 2020 + i);
     (await Promise.all(years.map(loadYear))).flat().forEach(add);
     // Eclipses solares 2000–2100 (atlas) y lunares 2000–2100 (calculados aquí)
-    const atlas = await fetch('/data/eclipse-atlas.json').then((r) => r.json());
+    const atlas = await fetch(withBase('/data/eclipse-atlas.json')).then((r) => r.json());
     for (const x of atlas.eclipses) add({ id: x.id, type: 'solar', kind: x.kind, peak: new Date(x.peak), meta: { lat: x.lat, lon: x.lon } });
     let le = A.SearchLunarEclipse(new Date(Date.UTC(2000, 0, 1)));
     while (le.peak.date.getUTCFullYear() <= 2100) {

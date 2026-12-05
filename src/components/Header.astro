@@ -4,11 +4,12 @@
  * selector de idioma, botón de visión nocturna y menú numerado.
  */
 import { sections, useT, href, languages, type Lang } from '../i18n/ui';
+import { withBase, stripBase } from '../lib/base';
 
 interface Props { lang: Lang; section: string }
 const { lang, section } = Astro.props;
 const t = useT(lang);
-const rest = Astro.url.pathname.replace(/^\/(es|en)/, '');
+const rest = stripBase(Astro.url.pathname).replace(/^\/(es|en)/, '');
 const other = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
 ---
 <header class="masthead">
@@ -27,7 +28,7 @@ const other = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
       <span class="jd"><span class="dim">{t('clock.jd')}</span> <span id="fd-jd">—</span></span>
       <a class="search" href={href(lang, 'search')}>{lang === 'es' ? 'Buscar' : 'Search'}</a>
       {other.map((l) => (
-        <a class="lang" href={`/${l}${rest}`} hreflang={l} lang={l}>{l.toUpperCase()}</a>
+        <a class="lang" href={withBase(`/${l}${rest}`)} hreflang={l} lang={l}>{l.toUpperCase()}</a>
       ))}
       <button id="fd-night" type="button" aria-pressed="false" title={t('night.hint')}>
         <span class="dot" aria-hidden="true"></span>{t('night.on')}

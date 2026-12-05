@@ -6,7 +6,8 @@
  */
 import Base from '../../layouts/Base.astro';
 import Chapter from '../../components/Chapter.astro';
-import Blueprint from '../../components/Blueprint.astro';
+import NewsList from '../../components/NewsList.astro';
+import { headlines } from '../../lib/news';
 import TonightPanel from '../../components/TonightPanel.astro';
 import { eventRowsHTML } from '../../components/EventRows';
 import { allEvents, solarEclipses, moonNow } from '../../lib/events';
@@ -89,9 +90,11 @@ const daysLeft = Math.floor((nextTotal.peak.getTime() - now.getTime()) / 8640000
   </section>
 
   <section class="wrap">
-    <div class="row-head"><h2>{t('home.news')}</h2></div>
-    <Blueprint lang={lang} phase={6} height="200px"
-      title={lang === 'es' ? 'Titulares del día de NASA, ESA y Spaceflight News, resumidos en español.' : 'Today’s headlines from NASA, ESA and Spaceflight News.'} />
+    <div class="row-head">
+      <h2>{t('home.news')}</h2>
+      <a class="label" href={href(lang, 'news')}>{lang === 'es' ? 'Todas las noticias' : 'All news'} →</a>
+    </div>
+    <NewsList lang={lang} items={headlines(4)} filters={false} />
   </section>
 </Base>
 

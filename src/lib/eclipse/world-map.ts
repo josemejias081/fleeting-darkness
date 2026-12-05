@@ -7,13 +7,14 @@
  */
 import { geoOrthographic, geoEqualEarth, geoPath, geoGraticule10, geoCircle, geoArea, type GeoProjection, type GeoPath } from 'd3-geo';
 import { feature, mesh } from 'topojson-client';
+import { withBase } from '../base';
 
 export type LonLat = [number, number];
 export interface MapColors { ink: string; ink2: string; rule: string; paper: string; dim: string; amber: string; signal: string }
 
 let world: Promise<{ land: any; borders: any }> | null = null;
 function loadWorld() {
-  world ??= fetch('/data/world-110m.json').then((r) => r.json()).then((topo) => ({
+  world ??= fetch(withBase('/data/world-110m.json')).then((r) => r.json()).then((topo) => ({
     land: feature(topo, topo.objects.land),
     borders: mesh(topo, topo.objects.countries, (a: unknown, b: unknown) => a !== b),
   }));

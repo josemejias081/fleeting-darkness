@@ -85,6 +85,7 @@ const L = {
   import { WorldMap, type LonLat } from '../../lib/eclipse/world-map';
   import { localCircumstances } from '../../lib/eclipse/solar-path';
   import { getPlace } from '../../lib/location';
+  import { withBase } from '../../lib/base';
 
   interface Ecl { id: string; peak: string; kind: string; lat?: number; lon?: number; central?: LonLat[][]; north?: LonLat[][]; south?: LonLat[][]; width?: number }
   const root = document.querySelector<HTMLElement>('[data-atlas]')!;
@@ -188,7 +189,7 @@ const L = {
   });
   window.addEventListener('fd-location', () => { state.highlight.clear(); $('[data-mine-out]').innerHTML = ''; renderList(); });
 
-  fetch('/data/eclipse-atlas.json').then((r) => r.json()).then((d) => { all = d.eclipses; renderList(); });
+  fetch(withBase('/data/eclipse-atlas.json')).then((r) => r.json()).then((d) => { all = d.eclipses; renderList(); });
 </script>
 
 <style>

@@ -1,0 +1,112 @@
+# Publica el sitio en GitHub Pages.
+#
+# Cuándo se ejecuta:
+#   - Cada día a las 06:00 UTC: recoge y traduce noticias, las guarda en el
+#     repositorio y vuelve a publicar (así "Esta noche" y los próximos
+#     fenómenos de la portada parten siempre del día actual).
+#   - En cada push a la rama principal: publica sin tocar las noticias.
+#   - A mano, desde la pestaña Actions ("Run workflow").
+#
+# Traducción: por defecto Argos Translate (gratis, sin cuentas). Opcionalmente,
+# añade en Settings → Secrets and variables → Actions:
+#   AZURE_TRANSLATOR_KEY y AZURE_TRANSLATOR_REGION   (Microsoft Translator F0)
+#   GOOGLE_TRANSLATE_API_KEY                          (Google Cloud Translation)
+#
+# Requisito único: Settings → Pages → Source: "GitHub Actions".
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # guardar news.json
+  pages: write      # publicar
+  id-token: write   # requerido por deploy-pages
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # ---------- Noticias (solo en la ejecución diaria o manual) ----------
+      - name: Preparar Python para Argos
+        if: github.event_name != 'push'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements-argos.txt
+
+      - name: Instalar traductor local
+        if: github.event_name != 'push'
+        run: pip install -r scripts/requirements-argos.txt
+
+      - name: Caché del modelo de traducción
+        if: github.event_name != 'push'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/fleeting-darkness/argos
+          key: argos-en_es-1.0
+
+      - name: Recoger y traducir noticias
+        if: github.event_name != 'push'
+        run: npm run news
+        env:
+          AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
+          AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
+          GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
+
+      - name: Guardar noticias si cambiaron
+        if: github.event_name != 'push'
+        run: |
+          if git diff --quiet -- src/data/news.json; then
+            echo "Sin cambios en las noticias."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/news.json
+            git commit -m "Noticias del $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      # ---------- Compilar y publicar ----------
+      - name: Configurar GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Compilar
+        run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

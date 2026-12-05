@@ -6,6 +6,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { type Lang } from '../i18n/ui';
+import { withBase, stripBase } from '../lib/base';
 
 interface Props {
   lang: Lang;
@@ -17,7 +18,7 @@ interface Props {
 const { lang, title, description = '', section = 'home' } = Astro.props;
 const fullTitle = title === 'Fleeting Darkness' ? title : `${title} · Fleeting Darkness`;
 // Ruta equivalente en el otro idioma, para las etiquetas hreflang
-const rest = Astro.url.pathname.replace(/^\/(es|en)/, '');
+const rest = stripBase(Astro.url.pathname).replace(/^\/(es|en)/, '');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -27,9 +28,9 @@ const rest = Astro.url.pathname.replace(/^\/(es|en)/, '');
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0d1014" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" hreflang="es" href={`/es${rest}`} />
-    <link rel="alternate" hreflang="en" href={`/en${rest}`} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="alternate" hreflang="es" href={withBase(`/es${rest}`)} />
+    <link rel="alternate" hreflang="en" href={withBase(`/en${rest}`)} />
     <script is:inline>
       // Aplica el modo nocturno antes de pintar, para evitar un destello blanco/gris
       try { if (localStorage.getItem('fd-night') === '1') document.documentElement.dataset.night = ''; } catch (e) {}

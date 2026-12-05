@@ -1,37 +1,44 @@
 ---
-import Stub from '../../components/Stub.astro';
-import { langPaths, type Lang } from '../../i18n/ui';
+/**
+ * 05 — Noticias. Se regenera cada día (GitHub Actions → npm run news → compilación).
+ */
+import Base from '../../layouts/Base.astro';
+import Chapter from '../../components/Chapter.astro';
+import Apod from '../../components/Apod.astro';
+import NewsList from '../../components/NewsList.astro';
+import { news, engines } from '../../lib/news';
+import { useT, langPaths, type Lang } from '../../i18n/ui';
+
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
-const c = {
-  es: {
-    title: 'Lo que pasó hoy allá arriba',
-    intro: 'Noticias de astronomía y exploración espacial recogidas cada día de fuentes científicas, con resumen en español y enlace al original.',
-    features: [
-      'Se actualiza sola cada mañana (06:00 UTC).',
-      'Filtra por tema: Sistema Solar, exploración, cosmología, exoplanetas.',
-      'Cada noticia indica su fuente y enlaza al artículo original.',
-      'Imagen astronómica del día de la NASA (APOD) en cabecera.',
-    ],
-    blocks: [
-      { phase: 6, title: 'APOD — Imagen astronómica del día.', height: '260px' },
-      { phase: 6, title: 'Listado de noticias: Spaceflight News API, NASA, ESA, ESO. Resúmenes traducidos con DeepL API Free.', height: '360px' },
-    ],
-  },
-  en: {
-    title: 'What happened up there today',
-    intro: 'Astronomy and space-exploration news gathered daily from scientific sources, with a summary and a link to the original.',
-    features: [
-      'Updates itself every morning (06:00 UTC).',
-      'Filter by topic: Solar System, exploration, cosmology, exoplanets.',
-      'Every story shows its source and links to the original article.',
-      'NASA Astronomy Picture of the Day (APOD) up top.',
-    ],
-    blocks: [
-      { phase: 6, title: 'APOD — Astronomy Picture of the Day.', height: '260px' },
-      { phase: 6, title: 'News list: Spaceflight News API, NASA, ESA, ESO.', height: '360px' },
-    ],
-  },
-}[lang];
+const t = useT(lang);
+const es = lang === 'es';
+const updated = news.updated
+  ? new Intl.DateTimeFormat(es ? 'es-ES' : 'en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(news.updated)) + ' UTC'
+  : '—';
+const sources = [...new Set(news.items.map((i) => i.source))].sort();
 ---
-<Stub lang={lang} section="news" {...c} />
+<Base lang={lang} title={t('nav.news')} description={es ? 'Noticias diarias de astronomía y exploración espacial.' : 'Daily astronomy and space exploration news.'} section="news">
+  <section class="wrap head">
+    <Chapter num={5} label={t('nav.news')} />
+    <h1>{es ? 'Lo que pasó allá arriba' : 'What happened up there'}</h1>
+    <p class="mono dim upd">{es ? 'Actualizado' : 'Updated'}: {updated} · {news.items.length} {es ? 'noticias de los últimos 60 días' : 'stories from the last 60 days'}</p>
+  </section>
+  <section class="wrap"><Apod lang={lang} /></section>
+  <section class="wrap list"><NewsList lang={lang} /></section>
+  <section class="wrap fine">
+    <p class="dim">
+      {es
+        ? `Mostramos el titular, un resumen breve y el enlace a la fuente original; el artículo completo pertenece a su medio. Los textos en español son traducciones automáticas${engines().length ? ` (${engines().join(', ')})` : ''} y pueden contener errores; los marcados con EN aún no están traducidos.`
+        : 'We show the headline, a short summary and a link to the original source; the full article belongs to its publisher.'}
+    </p>
+    <p class="mono dim">{es ? 'Fuentes' : 'Sources'}: {sources.join(' · ')}</p>
+  </section>
+</Base>
+
+<style>
+  .head { margin-top: 40px; }
+  .upd { margin-top: 16px; font-size: 0.8125rem; }
+  section + section { margin-top: 40px; }
+  .fine p { font-size: 0.8125rem; max-width: 80ch; }
+</style>
