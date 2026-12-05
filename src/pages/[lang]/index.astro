@@ -1,0 +1,159 @@
+---
+/**
+ * 01 — Esta noche. Portada con el próximo eclipse total, la Luna de hoy
+ * y la lista de próximos fenómenos. Se calcula al compilar y se vuelve a
+ * calcular en el navegador con la hora real del visitante.
+ */
+import Base from '../../layouts/Base.astro';
+import Chapter from '../../components/Chapter.astro';
+import Blueprint from '../../components/Blueprint.astro';
+import { eventRowsHTML } from '../../components/EventRows';
+import { allEvents, solarEclipses, moonNow } from '../../lib/events';
+import { fmtDate, fmtTime, fmtLat, fmtLon } from '../../lib/format';
+import { moonPath } from '../../lib/moon';
+import { useT, href, langPaths, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+
+const now = new Date();
+const yearAhead = new Date(now.getTime() + 400 * 86400000);
+const upcoming = allEvents(now, yearAhead).slice(0, 10);
+const nextTotal = solarEclipses(now, new Date(now.getTime() + 5 * 365 * 86400000)).find((e) => e.kind === 'total')!;
+const moon = moonNow(now);
+const daysLeft = Math.floor((nextTotal.peak.getTime() - now.getTime()) / 86400000);
+---
+<Base lang={lang} title="Fleeting Darkness" description={t('site.tagline')} section="home">
+  <section class="wrap hero">
+    <Chapter num={1} label={t('nav.home')} />
+    <div class="hero-grid">
+      <div>
+        <p class="label">{t('home.next')}</p>
+        <h1><a href={href(lang, `events/${nextTotal.id}`)} id="fd-next-date">{fmtDate(lang, nextTotal.peak)}</a></h1>
+        <p class="countdown mono">
+          <span class="dim">{t('home.in')}</span>
+          <span class="accent" id="fd-count" data-peak={nextTotal.peak.toISOString()}>{daysLeft} {t('home.days')}</span>
+        </p>
+        <p class="mono dim small">
+          {t('home.greatest')} {fmtLat(nextTotal.meta.lat as number)} {fmtLon(nextTotal.meta.lon as number)} · {fmtTime(nextTotal.peak)} UTC
+        </p>
+      </div>
+      <!-- Diagrama del eclipse: disco solar (ámbar) cubierto por la Luna -->
+      <svg class="eclipse" viewBox="0 0 200 200" role="img" aria-label={t('home.next')}>
+        {Array.from({ length: 72 }, (_, i) => {
+          const a = (i / 72) * Math.PI * 2;
+          const len = 62 + ((i * 37) % 11) * 2.2;
+          return <line x1={100 + Math.cos(a) * 58} y1={100 + Math.sin(a) * 58} x2={100 + Math.cos(a) * len} y2={100 + Math.sin(a) * len} stroke="var(--amber)" stroke-width="0.6" opacity="0.7" />;
+        })}
+        <circle cx="100" cy="100" r="56" fill="var(--amber)" />
+        <circle cx="101.5" cy="99" r="56.4" fill="var(--ink)" />
+        <circle cx="100" cy="100" r="92" fill="none" stroke="var(--rule)" stroke-dasharray="1 5" />
+      </svg>
+    </div>
+  </section>
+
+  <section class="wrap split">
+    <div class="moon-block">
+      <p class="label">{t('home.moon')}</p>
+      <div class="moon-row">
+        <svg viewBox="0 0 100 100" width="132" height="132" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="var(--ink-2)" stroke="var(--rule)" />
+          <path id="fd-moon" d={moonPath(moon.angle)} fill="var(--paper)" />
+        </svg>
+        <dl class="mono">
+          <dt class="dim">{t('home.illum')}</dt><dd><span id="fd-illum">{Math.round(moon.illum * 100)}</span>%</dd>
+          <dt class="dim">{t('home.nextFull')}</dt><dd id="fd-full">{moon.nextFull && fmtDate(lang, moon.nextFull)}</dd>
+          <dt class="dim">{t('home.nextNew')}</dt><dd id="fd-new">{moon.nextNew && fmtDate(lang, moon.nextNew)}</dd>
+        </dl>
+      </div>
+    </div>
+    <Blueprint lang={lang} phase={3} height="220px"
+      title={lang === 'es' ? 'Planetas visibles esta noche desde tu ubicación, con hora de salida y puesta.' : 'Planets visible tonight from your location, with rise and set times.'} />
+  </section>
+
+  <section class="wrap">
+    <div class="row-head">
+      <h2>{t('home.upcoming')}</h2>
+      <a class="label" href={href(lang, 'events')}>{t('home.all')} →</a>
+    </div>
+    <div class="table-scroll">
+      <table class="ledger">
+        <thead class="label"><tr><th>{t('col.date')}</th><th>{t('col.type')}</th><th>{t('col.what')}</th><th>{t('col.detail')}</th></tr></thead>
+        <tbody id="fd-upcoming" set:html={eventRowsHTML(lang, upcoming)} />
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="row-head"><h2>{t('home.news')}</h2></div>
+    <Blueprint lang={lang} phase={6} height="200px"
+      title={lang === 'es' ? 'Titulares del día de NASA, ESA y Spaceflight News, resumidos en español.' : 'Today’s headlines from NASA, ESA and Spaceflight News.'} />
+  </section>
+</Base>
+
+<script>
+  import { allEvents, moonNow } from '../../lib/events';
+  import { fmtDate } from '../../lib/format';
+  import { moonPath } from '../../lib/moon';
+  import { eventRowsHTML } from '../../components/EventRows';
+  import type { Lang } from '../../i18n/ui';
+
+  const lang = document.documentElement.lang as Lang;
+  const now = new Date();
+
+  // Recalcula con la fecha del visitante (la página pudo compilarse hace días)
+  const rows = allEvents(now, new Date(now.getTime() + 400 * 86400000)).slice(0, 10);
+  document.getElementById('fd-upcoming')!.innerHTML = eventRowsHTML(lang, rows);
+
+  const m = moonNow(now);
+  document.getElementById('fd-moon')!.setAttribute('d', moonPath(m.angle));
+  document.getElementById('fd-illum')!.textContent = String(Math.round(m.illum * 100));
+  if (m.nextFull) document.getElementById('fd-full')!.textContent = fmtDate(lang, m.nextFull);
+  if (m.nextNew) document.getElementById('fd-new')!.textContent = fmtDate(lang, m.nextNew);
+
+  // Cuenta atrás en vivo: días y h:m:s
+  const el = document.getElementById('fd-count')!;
+  const peak = new Date(el.dataset.peak!).getTime();
+  const word = lang === 'es' ? 'días' : 'days';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const tick = () => {
+    let s = Math.max(0, Math.floor((peak - Date.now()) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400;
+    el.textContent = `${d} ${word} ${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
+  };
+  tick();
+  setInterval(tick, 1000);
+
+  // Las filas completas son clicables
+  document.querySelectorAll<HTMLElement>('tr[data-href]').forEach((tr) =>
+    tr.addEventListener('click', (ev) => {
+      if ((ev.target as HTMLElement).closest('a')) return;
+      location.href = tr.dataset.href!;
+    }),
+  );
+</script>
+
+<style>
+  section { margin-top: 56px; }
+  .hero { margin-top: 40px; }
+  .hero-grid { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 360px; } }
+  .hero h1 a { text-decoration: none; }
+  .hero h1 a:hover { color: var(--amber); }
+  .countdown { font-size: 1.25rem; margin: 20px 0 6px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .small { font-size: 0.8125rem; }
+  .eclipse { width: 100%; max-width: 240px; justify-self: center; }
+  @media (min-width: 900px) { .eclipse { max-width: 360px; } }
+
+  .split { display: grid; gap: 32px; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } }
+  .moon-block { border-top: 1px solid var(--rule); padding-top: 14px; }
+  .moon-row { display: flex; gap: 28px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+  dl { display: grid; grid-template-columns: auto auto; gap: 6px 20px; margin: 0; font-size: 0.875rem; }
+  dd { margin: 0; }
+
+  .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .table-scroll { overflow-x: auto; }
+  .ledger { min-width: 620px; }
+</style>

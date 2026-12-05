@@ -1,0 +1,31 @@
+---
+import Stub from '../../components/Stub.astro';
+import { langPaths, type Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const c = {
+  es: {
+    title: 'Mirar bien el cielo',
+    intro: 'Guías cortas para entender lo que ves y observarlo con seguridad.',
+    features: [
+      'Cómo mirar un eclipse solar sin dañarte la vista (filtros ISO 12312-2).',
+      'Qué es la ZHR y por qué casi nunca verás tantos meteoros.',
+      'Conjunción, alineación, oposición: diferencias con ejemplos animados.',
+      'Glosario: ascensión recta, declinación, magnitud, fecha juliana…',
+    ],
+    blocks: [{ phase: 7, title: 'Guías en Markdown con diagramas SVG propios.', height: '360px' }],
+  },
+  en: {
+    title: 'Looking at the sky properly',
+    intro: 'Short guides to understand what you see and observe it safely.',
+    features: [
+      'How to watch a solar eclipse without harming your eyes (ISO 12312-2 filters).',
+      'What ZHR means and why you will rarely see that many meteors.',
+      'Conjunction, alignment, opposition: the differences, with animated examples.',
+      'Glossary: right ascension, declination, magnitude, Julian date…',
+    ],
+    blocks: [{ phase: 7, title: 'Markdown guides with custom SVG diagrams.', height: '360px' }],
+  },
+}[lang];
+---
+<Stub lang={lang} section="learn" {...c} />

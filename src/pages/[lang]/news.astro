@@ -1,0 +1,37 @@
+---
+import Stub from '../../components/Stub.astro';
+import { langPaths, type Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const c = {
+  es: {
+    title: 'Lo que pasó hoy allá arriba',
+    intro: 'Noticias de astronomía y exploración espacial recogidas cada día de fuentes científicas, con resumen en español y enlace al original.',
+    features: [
+      'Se actualiza sola cada mañana (06:00 UTC).',
+      'Filtra por tema: Sistema Solar, exploración, cosmología, exoplanetas.',
+      'Cada noticia indica su fuente y enlaza al artículo original.',
+      'Imagen astronómica del día de la NASA (APOD) en cabecera.',
+    ],
+    blocks: [
+      { phase: 6, title: 'APOD — Imagen astronómica del día.', height: '260px' },
+      { phase: 6, title: 'Listado de noticias: Spaceflight News API, NASA, ESA, ESO. Resúmenes traducidos con DeepL API Free.', height: '360px' },
+    ],
+  },
+  en: {
+    title: 'What happened up there today',
+    intro: 'Astronomy and space-exploration news gathered daily from scientific sources, with a summary and a link to the original.',
+    features: [
+      'Updates itself every morning (06:00 UTC).',
+      'Filter by topic: Solar System, exploration, cosmology, exoplanets.',
+      'Every story shows its source and links to the original article.',
+      'NASA Astronomy Picture of the Day (APOD) up top.',
+    ],
+    blocks: [
+      { phase: 6, title: 'APOD — Astronomy Picture of the Day.', height: '260px' },
+      { phase: 6, title: 'News list: Spaceflight News API, NASA, ESA, ESO.', height: '360px' },
+    ],
+  },
+}[lang];
+---
+<Stub lang={lang} section="news" {...c} />

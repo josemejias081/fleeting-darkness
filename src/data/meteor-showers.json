@@ -1,0 +1,15 @@
+{
+  "_fuente": "International Meteor Organization (IMO), lista de lluvias de trabajo. solarLon = longitud solar del máximo (J2000). zhr = tasa horaria cenital típica. ra/dec = radiante en grados. v = velocidad km/s.",
+  "showers": [
+    { "code": "QUA", "es": "Cuadrántidas", "en": "Quadrantids", "solarLon": 283.15, "zhr": 80, "ra": 230, "dec": 49, "v": 41, "parent": "2003 EH1" },
+    { "code": "LYR", "es": "Líridas", "en": "Lyrids", "solarLon": 32.32, "zhr": 18, "ra": 271, "dec": 34, "v": 49, "parent": "C/1861 G1 (Thatcher)" },
+    { "code": "ETA", "es": "Eta Acuáridas", "en": "Eta Aquariids", "solarLon": 45.5, "zhr": 50, "ra": 338, "dec": -1, "v": 66, "parent": "1P/Halley" },
+    { "code": "SDA", "es": "Delta Acuáridas del Sur", "en": "Southern Delta Aquariids", "solarLon": 127.0, "zhr": 25, "ra": 340, "dec": -16, "v": 41, "parent": "96P/Machholz" },
+    { "code": "PER", "es": "Perseidas", "en": "Perseids", "solarLon": 140.0, "zhr": 100, "ra": 48, "dec": 58, "v": 59, "parent": "109P/Swift-Tuttle" },
+    { "code": "DRA", "es": "Dracónidas", "en": "Draconids", "solarLon": 195.4, "zhr": 10, "ra": 262, "dec": 54, "v": 20, "parent": "21P/Giacobini-Zinner" },
+    { "code": "ORI", "es": "Oriónidas", "en": "Orionids", "solarLon": 208.0, "zhr": 20, "ra": 95, "dec": 16, "v": 66, "parent": "1P/Halley" },
+    { "code": "LEO", "es": "Leónidas", "en": "Leonids", "solarLon": 235.27, "zhr": 15, "ra": 152, "dec": 22, "v": 70, "parent": "55P/Tempel-Tuttle" },
+    { "code": "GEM", "es": "Gemínidas", "en": "Geminids", "solarLon": 262.2, "zhr": 150, "ra": 112, "dec": 33, "v": 35, "parent": "3200 Phaethon" },
+    { "code": "URS", "es": "Úrsidas", "en": "Ursids", "solarLon": 270.7, "zhr": 10, "ra": 217, "dec": 76, "v": 33, "parent": "8P/Tuttle" }
+  ]
+}

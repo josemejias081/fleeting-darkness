@@ -1,0 +1,31 @@
+---
+import Stub from '../../components/Stub.astro';
+import { langPaths, type Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const c = {
+  es: {
+    title: 'Cien años de sombras sobre la Tierra',
+    intro: 'Todas las trayectorias de eclipses solares de 2000 a 2100 sobre un mapa del mundo. ¿Cuándo pasará una totalidad por tu ciudad?',
+    features: [
+      'Filtra por tipo (total, anular, híbrido, parcial) y por década.',
+      'Haz clic en una franja para abrir su ficha completa.',
+      'Marca tu ciudad y verás qué eclipses la cruzan y cuándo.',
+      'Compara la trayectoria calculada con el catálogo de la NASA.',
+    ],
+    blocks: [{ phase: 4, title: 'Mapa mundial (MapLibre) con las franjas de totalidad y anularidad, calculadas a partir de la geometría Sol–Luna.', height: '520px' }],
+  },
+  en: {
+    title: 'A hundred years of shadows across the Earth',
+    intro: 'Every solar eclipse path from 2000 to 2100 on a world map. When will totality cross your city?',
+    features: [
+      'Filter by type (total, annular, hybrid, partial) and by decade.',
+      'Click a path to open its full page.',
+      'Mark your city to see which eclipses cross it and when.',
+      'Compare the computed path against the NASA catalogue.',
+    ],
+    blocks: [{ phase: 4, title: 'World map (MapLibre) with totality and annularity paths, computed from Sun–Moon geometry.', height: '520px' }],
+  },
+}[lang];
+---
+<Stub lang={lang} section="eclipses" {...c} />

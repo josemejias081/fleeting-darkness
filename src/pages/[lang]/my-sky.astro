@@ -1,0 +1,29 @@
+---
+import Stub from '../../components/Stub.astro';
+import { langPaths, type Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const c = {
+  es: {
+    title: 'Tu cielo, tus fenómenos',
+    intro: 'Guarda tu ubicación y los fenómenos que no te quieres perder. Todo se queda en tu navegador: no hay cuentas ni registro.',
+    features: [
+      'Ubicación guardada: todos los cálculos del sitio se adaptan a ella.',
+      'Favoritos: marca eclipses, lluvias o conjunciones.',
+      'Exporta tus favoritos a tu calendario (.ics) con recordatorio.',
+    ],
+    blocks: [{ phase: 5, title: 'Panel con ubicación, favoritos y exportación a calendario.', height: '320px' }],
+  },
+  en: {
+    title: 'Your sky, your events',
+    intro: 'Save your location and the events you do not want to miss. Everything stays in your browser: no accounts, no sign-up.',
+    features: [
+      'Saved location: every calculation on the site adapts to it.',
+      'Favourites: bookmark eclipses, showers or conjunctions.',
+      'Export favourites to your calendar (.ics) with a reminder.',
+    ],
+    blocks: [{ phase: 5, title: 'Panel with location, favourites and calendar export.', height: '320px' }],
+  },
+}[lang];
+---
+<Stub lang={lang} section="mysky" {...c} />

@@ -1,0 +1,10 @@
+---
+/** Encabezado numerado de sección: "02 — Cielo" */
+interface Props { num: number; label: string }
+const { num, label } = Astro.props;
+---
+<div class="chapter label">
+  <span class="num">{String(num).padStart(2, '0')}</span>
+  <span>—</span>
+  <span>{label}</span>
+</div>

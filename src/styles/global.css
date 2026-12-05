@@ -1,0 +1,111 @@
+/* Fleeting Darkness — estilos base. Reglas de diseño en DESIGN.md */
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+:root {
+  color-scheme: dark;
+  --ink: #0d1014;
+  --ink-2: #141921;
+  --rule: #2a313b;
+  --paper: #e9e4d8;
+  --paper-dim: #9c978b;
+  --amber: #f2a93b;
+  --signal: #d9654a;
+
+  --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --gutter: 16px;
+  --max: 1240px;
+}
+@media (min-width: 800px) {
+  :root { --gutter: 32px; }
+}
+
+/* Visión nocturna: todo en rojo sobre negro */
+html[data-night] {
+  --ink: #000;
+  --ink-2: #120302;
+  --rule: #4a0f0b;
+  --paper: #ff3b30;
+  --paper-dim: #a3231b;
+  --amber: #ff3b30;
+  --signal: #ff3b30;
+}
+html[data-night] img, html[data-night] video { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(6) brightness(.6); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 1rem/1.6 var(--sans);
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--amber); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+::selection { background: var(--amber); color: var(--ink); }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 350; line-height: 1.05; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.5rem, 7vw, 6.5rem); font-variation-settings: 'opsz' 72; }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; max-width: 64ch; }
+
+/* Utilidades */
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.label {
+  font: 500 0.75rem/1.2 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+.accent { color: var(--amber); }
+.dim { color: var(--paper-dim); }
+.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Encabezado de capítulo: "02 — Cielo" */
+.chapter {
+  display: flex; gap: 12px; align-items: baseline;
+  padding-block: 14px; border-top: 1px solid var(--paper);
+  margin-bottom: 28px;
+}
+.chapter .num { color: var(--amber); }
+
+/* Tabla tipo libro de registro */
+.ledger { width: 100%; border-collapse: collapse; }
+.ledger th { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--paper); }
+.ledger td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.ledger tr[data-href] { cursor: pointer; }
+.ledger tbody tr:hover td { background: var(--ink-2); }
+.ledger .tag { font: 500 0.75rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.tag[data-type='solar'] { color: var(--amber); }
+.tag[data-type='lunar'] { color: var(--paper); }
+.tag[data-type='meteor'] { color: var(--paper-dim); }
+
+/* Bloque "en construcción" con aspecto de plano técnico */
+.blueprint {
+  border: 1px dashed var(--rule);
+  min-height: 320px;
+  display: grid; place-items: center; text-align: center;
+  padding: 32px;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+.blueprint > div { background: var(--ink); padding: 16px 20px; border: 1px solid var(--rule); max-width: 46ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

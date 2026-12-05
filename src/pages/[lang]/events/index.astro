@@ -1,0 +1,135 @@
+---
+/**
+ * 03 — Fenómenos. Calendario filtrable de eclipses y lluvias de estrellas.
+ * La lista inicial se genera al compilar; los filtros funcionan en el navegador.
+ */
+import Base from '../../../layouts/Base.astro';
+import Chapter from '../../../components/Chapter.astro';
+import Blueprint from '../../../components/Blueprint.astro';
+import { eventRowsHTML } from '../../../components/EventRows';
+import { allEvents } from '../../../lib/events';
+import { useT, langPaths, type Lang } from '../../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const year = new Date().getUTCFullYear();
+const years = Array.from({ length: 6 }, (_, i) => year + i);
+const events = allEvents(new Date(Date.UTC(year, 0, 1)), new Date(Date.UTC(year + 1, 0, 1)));
+const L = lang === 'es'
+  ? { title: 'Calendario de fenómenos', intro: 'Eclipses y lluvias de estrellas calculados para cualquier año. Elige un año, filtra por tipo o escribe lo que buscas.', search: 'Buscar: “Perseidas”, “total”, “anular”…', all: 'Todos', empty: 'Ningún fenómeno coincide con la búsqueda.', conj: 'Conjunciones y alineaciones planetarias, y filtro “visible desde mi ubicación”.' }
+  : { title: 'Event calendar', intro: 'Eclipses and meteor showers computed for any year. Pick a year, filter by type or type what you are looking for.', search: 'Search: “Perseids”, “total”, “annular”…', all: 'All', empty: 'No event matches your search.', conj: 'Planetary conjunctions and alignments, and a “visible from my location” filter.' };
+---
+<Base lang={lang} title={t('nav.events')} description={L.intro} section="events">
+  <section class="wrap head">
+    <Chapter num={3} label={t('nav.events')} />
+    <h1>{L.title}</h1>
+    <p class="intro">{L.intro}</p>
+  </section>
+
+  <section class="wrap tools" aria-label="Filtros">
+    <label class="search">
+      <span class="visually-hidden">{L.search}</span>
+      <input id="fd-q" type="search" placeholder={L.search} autocomplete="off" />
+    </label>
+    <div class="seg" role="group" aria-label={t('col.type')}>
+      <button type="button" data-type="" aria-pressed="true">{L.all}</button>
+      <button type="button" data-type="solar" aria-pressed="false">{t('type.solar')}</button>
+      <button type="button" data-type="lunar" aria-pressed="false">{t('type.lunar')}</button>
+      <button type="button" data-type="meteor" aria-pressed="false">{t('type.meteor')}</button>
+    </div>
+    <div class="seg years" role="group" aria-label="Año">
+      {years.map((y, i) => <button type="button" data-year={y} aria-pressed={i === 0 ? 'true' : 'false'} class="mono">{y}</button>)}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="table-scroll">
+      <table class="ledger">
+        <thead class="label"><tr><th>{t('col.date')}</th><th>{t('col.type')}</th><th>{t('col.what')}</th><th>{t('col.detail')}</th></tr></thead>
+        <tbody id="fd-list" set:html={eventRowsHTML(lang, events)} />
+      </table>
+    </div>
+    <p id="fd-empty" class="dim" hidden>{L.empty}</p>
+    <p id="fd-count" class="label count"></p>
+  </section>
+
+  <section class="wrap" style="margin-top:48px">
+    <Blueprint lang={lang} phase={5} title={L.conj} height="160px" />
+  </section>
+</Base>
+
+<script>
+  import { allEvents } from '../../../lib/events';
+  import { eventRowsHTML } from '../../../components/EventRows';
+  import type { Lang } from '../../../i18n/ui';
+
+  const lang = document.documentElement.lang as Lang;
+  const tbody = document.getElementById('fd-list')!;
+  const empty = document.getElementById('fd-empty')!;
+  const count = document.getElementById('fd-count')!;
+  const q = document.getElementById('fd-q') as HTMLInputElement;
+  const state = { type: '', year: new Date().getUTCFullYear() };
+
+  // Quita acentos y mayúsculas para que "perseidas" encuentre "Perseidas"
+  const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
+  function render() {
+    const from = new Date(Date.UTC(state.year, 0, 1));
+    const to = new Date(Date.UTC(state.year + 1, 0, 1));
+    const terms = norm(q.value).split(/\s+/).filter(Boolean);
+    const rows = allEvents(from, to).filter((e) => !state.type || e.type === state.type);
+    tbody.innerHTML = eventRowsHTML(lang, rows);
+    // Búsqueda sobre el texto visible de cada fila
+    let shown = 0;
+    tbody.querySelectorAll('tr').forEach((tr) => {
+      const ok = terms.every((w) => norm(tr.textContent || '').includes(w));
+      tr.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+    count.textContent = `${shown} / ${rows.length}`;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) =>
+    b.addEventListener('click', () => {
+      const group = b.parentElement!;
+      group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      if ('year' in b.dataset) state.year = Number(b.dataset.year);
+      else state.type = b.dataset.type || '';
+      render();
+    }),
+  );
+  q.addEventListener('input', render);
+  tbody.addEventListener('click', (ev) => {
+    const tr = (ev.target as HTMLElement).closest<HTMLElement>('tr[data-href]');
+    if (tr && !(ev.target as HTMLElement).closest('a')) location.href = tr.dataset.href!;
+  });
+  render();
+</script>
+
+<style>
+  .head { margin-top: 40px; }
+  .intro { font-family: var(--serif); font-size: 1.375rem; line-height: 1.4; margin-top: 20px; max-width: 52ch; }
+  .tools { margin-top: 40px; margin-bottom: 24px; display: grid; gap: 12px; }
+  @media (min-width: 900px) { .tools { grid-template-columns: 1fr auto; } .years { grid-column: 1 / -1; } }
+  input {
+    width: 100%; font: 1rem var(--sans); color: var(--paper);
+    background: transparent; border: 0; border-bottom: 1px solid var(--paper);
+    padding: 10px 0; border-radius: 0;
+  }
+  input::placeholder { color: var(--paper-dim); }
+  input:focus { outline: none; border-bottom-color: var(--amber); }
+  .seg { display: flex; flex-wrap: wrap; border: 1px solid var(--rule); width: fit-content; max-width: 100%; }
+  .seg button {
+    font: 0.8125rem var(--sans); color: var(--paper-dim); background: none; cursor: pointer;
+    border: 0; padding: 8px 14px;
+  }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button[aria-pressed='true'] { color: var(--ink); background: var(--paper); }
+  .seg button:hover:not([aria-pressed='true']) { color: var(--paper); }
+  .table-scroll { overflow-x: auto; }
+  .ledger { min-width: 620px; }
+  .count { margin-top: 16px; }
+</style>

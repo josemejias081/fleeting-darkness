@@ -1,0 +1,13 @@
+---
+/** Hueco reservado para un módulo que llega en una fase posterior. */
+import { useT, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; phase: number; title: string; height?: string }
+const { lang, phase, title, height } = Astro.props;
+const t = useT(lang);
+---
+<div class="blueprint" style={height ? `min-height:${height}` : undefined}>
+  <div>
+    <p class="label">{t('soon')} · {t('soon.phase')} {phase}</p>
+    <p style="margin:0">{title}</p>
+  </div>
+</div>

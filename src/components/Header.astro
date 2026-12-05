@@ -1,0 +1,114 @@
+---
+/**
+ * Cabecera tipo "mancheta" de almanaque: nombre, reloj UTC con fecha juliana,
+ * selector de idioma, botón de visión nocturna y menú numerado.
+ */
+import { sections, useT, href, languages, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; section: string }
+const { lang, section } = Astro.props;
+const t = useT(lang);
+const rest = Astro.url.pathname.replace(/^\/(es|en)/, '');
+const other = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
+---
+<header class="masthead">
+  <div class="wrap top">
+    <a class="brand" href={href(lang)}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" fill="var(--amber)" />
+        <circle cx="14.5" cy="10.5" r="8" fill="var(--ink)" />
+      </svg>
+      <span>Fleeting Darkness</span>
+    </a>
+    <div class="instruments mono">
+      <span class="clock" title="Tiempo Universal Coordinado">
+        <span class="dim">{t('clock.utc')}</span> <time id="fd-utc">--:--:--</time>
+      </span>
+      <span class="jd"><span class="dim">{t('clock.jd')}</span> <span id="fd-jd">—</span></span>
+      {other.map((l) => (
+        <a class="lang" href={`/${l}${rest}`} hreflang={l} lang={l}>{l.toUpperCase()}</a>
+      ))}
+      <button id="fd-night" type="button" aria-pressed="false" title={t('night.hint')}>
+        <span class="dot" aria-hidden="true"></span>{t('night.on')}
+      </button>
+    </div>
+  </div>
+  <nav class="wrap nav" aria-label="Principal">
+    <ol>
+      {sections.map((s, i) => (
+        <li>
+          <a href={href(lang, s.path)} aria-current={s.key === section ? 'page' : undefined}>
+            <span class="mono n">{String(i + 1).padStart(2, '0')}</span>
+            {t(`nav.${s.key}` as any)}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</header>
+
+<script>
+  // Reloj UTC y fecha juliana en vivo (JD = ms desde 1970 / 86400000 + 2440587.5)
+  const utc = document.getElementById('fd-utc')!;
+  const jd = document.getElementById('fd-jd')!;
+  const tick = () => {
+    const now = new Date();
+    utc.textContent = now.toISOString().slice(11, 19);
+    utc.setAttribute('datetime', now.toISOString());
+    jd.textContent = (now.getTime() / 86400000 + 2440587.5).toFixed(4);
+  };
+  tick();
+  setInterval(tick, 1000);
+
+  // Visión nocturna: se guarda en el navegador para la próxima visita
+  const btn = document.getElementById('fd-night')!;
+  const root = document.documentElement;
+  const sync = () => btn.setAttribute('aria-pressed', String('night' in root.dataset));
+  sync();
+  btn.addEventListener('click', () => {
+    if ('night' in root.dataset) delete root.dataset.night;
+    else root.dataset.night = '';
+    try { localStorage.setItem('fd-night', 'night' in root.dataset ? '1' : '0'); } catch {}
+    sync();
+  });
+</script>
+
+<style>
+  .masthead { border-bottom: 1px solid var(--rule); }
+  .top {
+    display: flex; flex-wrap: wrap; gap: 12px 24px;
+    justify-content: space-between; align-items: center;
+    padding-block: 14px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none;
+    font: 500 0.8125rem var(--mono); letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  .instruments { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 0.8125rem; }
+  .instruments time { color: var(--amber); }
+  .jd { display: none; }
+  @media (min-width: 640px) { .jd { display: inline; } }
+  .lang { text-decoration: none; border-bottom: 1px solid var(--rule); }
+  button {
+    font: inherit; color: var(--paper); background: none; cursor: pointer;
+    border: 1px solid var(--rule); padding: 4px 10px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  button:hover { border-color: var(--paper-dim); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--paper-dim); }
+  button[aria-pressed='true'] .dot { background: var(--amber); border-color: var(--amber); }
+
+  .nav { overflow-x: auto; scrollbar-width: none; }
+  .nav ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; }
+  .nav li + li a { border-left: 1px solid var(--rule); }
+  .nav a {
+    display: flex; gap: 8px; align-items: baseline; white-space: nowrap;
+    padding: 10px 16px 12px; text-decoration: none; font-size: 0.9375rem;
+  }
+  .nav li:first-child a { padding-left: 0; }
+  .nav .n { font-size: 0.6875rem; color: var(--paper-dim); }
+  .nav a[aria-current='page'] { color: var(--amber); }
+  .nav a[aria-current='page'] .n { color: var(--amber); }
+  .nav a:hover { color: var(--amber); }
+</style>

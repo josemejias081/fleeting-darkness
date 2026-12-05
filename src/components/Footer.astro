@@ -1,0 +1,20 @@
+---
+import { useT, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const t = useT(Astro.props.lang);
+---
+<footer class="wrap">
+  <hr class="rule" />
+  <div class="cols">
+    <p class="mono">Fleeting Darkness · {new Date().getUTCFullYear()}</p>
+    <p class="dim">{t('footer.data')}</p>
+    <p class="dim">{t('footer.built')}</p>
+  </div>
+</footer>
+
+<style>
+  footer { margin-top: 96px; padding-bottom: 32px; font-size: 0.8125rem; }
+  .cols { display: grid; gap: 8px 32px; padding-top: 16px; }
+  @media (min-width: 800px) { .cols { grid-template-columns: auto 1fr auto; } }
+  p { margin: 0; }
+</style>

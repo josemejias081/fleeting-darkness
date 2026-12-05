@@ -1,0 +1,33 @@
+---
+import Stub from '../../components/Stub.astro';
+import { langPaths, type Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const c = {
+  es: {
+    title: 'El cielo, ahora mismo y desde donde estés',
+    intro: 'Un planetario en el navegador: estrellas reales, planetas en su posición exacta y una barra de tiempo para viajar horas, días o siglos.',
+    features: [
+      'Arrastra para mirar en cualquier dirección; rueda o pellizca para acercar.',
+      'Mueve la barra de tiempo y observa cómo giran el cielo y los planetas.',
+      'Busca un objeto ("Júpiter", "Sirio", "Perseidas") y el mapa te lleva hasta él.',
+      'Activa capas: constelaciones, rejilla de coordenadas, eclíptica, nombres.',
+      'Elige tu ubicación o deja que el navegador la detecte.',
+    ],
+    blocks: [{ phase: 3, title: 'Mapa del cielo interactivo (Canvas) con ~9.000 estrellas del catálogo Yale Bright Star.', height: '520px' }],
+  },
+  en: {
+    title: 'The sky, right now, from wherever you are',
+    intro: 'A planetarium in your browser: real stars, planets at their exact positions and a time slider to travel hours, days or centuries.',
+    features: [
+      'Drag to look in any direction; scroll or pinch to zoom.',
+      'Move the time slider and watch the sky and planets turn.',
+      'Search for an object ("Jupiter", "Sirius", "Perseids") and the map takes you there.',
+      'Toggle layers: constellations, coordinate grid, ecliptic, labels.',
+      'Pick your location or let the browser detect it.',
+    ],
+    blocks: [{ phase: 3, title: 'Interactive sky map (Canvas) with ~9,000 stars from the Yale Bright Star catalogue.', height: '520px' }],
+  },
+}[lang];
+---
+<Stub lang={lang} section="sky" {...c} />

@@ -1,0 +1,101 @@
+---
+/**
+ * 04 — Ficha de fenómeno. Una página por evento (eclipses 2020–2035,
+ * lluvias 2025–2030). Los módulos interactivos llegan en fases posteriores.
+ */
+import Base from '../../../layouts/Base.astro';
+import Chapter from '../../../components/Chapter.astro';
+import Blueprint from '../../../components/Blueprint.astro';
+import { allEvents, solarEclipses, lunarEclipses, toJSON, type SkyEvent } from '../../../lib/events';
+import { eventName, fmtDate, fmtTime, fmtLat, fmtLon, fmtMinutes } from '../../../lib/format';
+import { useT, href, languages, type Lang } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  const d = (y: number) => new Date(Date.UTC(y, 0, 1));
+  const events = [
+    ...solarEclipses(d(2020), d(2036)),
+    ...lunarEclipses(d(2020), d(2036)),
+    ...allEvents(d(2025), d(2031)).filter((e) => e.type === 'meteor'),
+  ];
+  return (Object.keys(languages) as Lang[]).flatMap((lang) =>
+    events.map((e) => ({ params: { lang, id: e.id }, props: { event: toJSON(e) } })),
+  );
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const raw = Astro.props.event as ReturnType<typeof toJSON>;
+const e: SkyEvent = { ...raw, peak: new Date(raw.peak) };
+const name = eventName(lang, e);
+const es = lang === 'es';
+const m = e.meta as Record<string, any>;
+
+// Filas de datos según el tipo de fenómeno
+const facts: [string, string][] = [
+  [es ? 'Máximo (UTC)' : 'Peak (UTC)', `${fmtDate(lang, e.peak)} · ${fmtTime(e.peak)}`],
+];
+if (e.type === 'solar') {
+  facts.push([es ? 'Tipo' : 'Type', t(`kind.${e.kind}` as any)]);
+  if (typeof m.lat === 'number') facts.push([es ? 'Punto de máximo eclipse' : 'Greatest eclipse', `${fmtLat(m.lat)} ${fmtLon(m.lon)}`]);
+  if (typeof m.obscuration === 'number') facts.push([es ? 'Disco solar cubierto' : 'Solar disc covered', `${(m.obscuration * 100).toFixed(1)} %`]);
+}
+if (e.type === 'lunar') {
+  facts.push([es ? 'Tipo' : 'Type', t(`kind.${e.kind}` as any)]);
+  facts.push([es ? 'Fase penumbral' : 'Penumbral phase', fmtMinutes(2 * m.penumbral)]);
+  if (m.partial > 0) facts.push([es ? 'Fase parcial' : 'Partial phase', fmtMinutes(2 * m.partial)]);
+  if (m.total > 0) facts.push([es ? 'Totalidad' : 'Totality', fmtMinutes(2 * m.total)]);
+}
+if (e.type === 'meteor') {
+  facts.push(['ZHR', `${m.zhr} ${t('zhr')}`]);
+  facts.push([es ? 'Radiante (AR, Dec)' : 'Radiant (RA, Dec)', `${m.ra}°, ${m.dec > 0 ? '+' : ''}${m.dec}°`]);
+  facts.push([es ? 'Velocidad' : 'Speed', `${m.v} km/s`]);
+  facts.push([es ? 'Cuerpo progenitor' : 'Parent body', m.parent]);
+}
+
+const modules = {
+  solar: [
+    { phase: 4, title: es ? 'Mapa con la franja de totalidad/anularidad y animación de la sombra sobre la Tierra.' : 'Map with the totality/annularity path and an animation of the shadow crossing the Earth.', height: '420px' },
+    { phase: 4, title: es ? 'Haz clic en el mapa: horas de contacto, duración y simulación del Sol desde ese punto.' : 'Click the map: contact times, duration and a simulation of the Sun from that spot.', height: '200px' },
+  ],
+  lunar: [
+    { phase: 4, title: es ? 'Diagrama de la Luna cruzando la sombra terrestre y mapa de visibilidad.' : 'Diagram of the Moon crossing Earth’s shadow and visibility map.', height: '380px' },
+  ],
+  meteor: [
+    { phase: 3, title: es ? 'Radiante en el mapa del cielo y mejores horas para tu ubicación.' : 'Radiant on the sky map and best hours for your location.', height: '320px' },
+    { phase: 5, title: es ? 'Curva de actividad alrededor del máximo e interferencia de la Luna.' : 'Activity curve around the peak and Moon interference.', height: '200px' },
+  ],
+}[e.type];
+---
+<Base lang={lang} title={`${name} · ${fmtDate(lang, e.peak)}`} description={name} section="events">
+  <section class="wrap head">
+    <Chapter num={4} label={t(`type.${e.type}` as any)} />
+    <p class="mono dim"><a href={href(lang, 'events')}>← {t('nav.events')}</a></p>
+    <h1>{name}</h1>
+    <p class="date mono accent">{fmtDate(lang, e.peak)}</p>
+  </section>
+  <section class="wrap body">
+    <dl class="facts">
+      {facts.map(([k, v]) => <div><dt class="label">{k}</dt><dd class="mono">{v}</dd></div>)}
+      {e.type === 'solar' && (
+        <p class="warn">{es ? 'Nunca mires al Sol sin un filtro certificado ISO 12312-2, salvo durante la totalidad.' : 'Never look at the Sun without an ISO 12312-2 certified filter, except during totality.'}</p>
+      )}
+    </dl>
+    <div class="blocks">
+      {modules.map((b) => <Blueprint lang={lang} phase={b.phase} title={b.title} height={b.height} />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { margin-top: 40px; }
+  .head a { text-decoration: none; font-size: 0.8125rem; }
+  .head h1 { margin-top: 16px; max-width: 16ch; }
+  .date { font-size: 1.25rem; margin-top: 16px; }
+  .body { margin-top: 48px; display: grid; gap: 40px; }
+  @media (min-width: 900px) { .body { grid-template-columns: 340px 1fr; } }
+  .facts { margin: 0; }
+  .facts div { padding: 12px 0; border-top: 1px solid var(--rule); }
+  .facts dd { margin: 4px 0 0; font-size: 1.0625rem; }
+  .warn { margin-top: 24px; padding: 12px 0 0 14px; border-left: 2px solid var(--signal); color: var(--signal); font-size: 0.875rem; }
+  .blocks { display: grid; gap: 24px; align-content: start; }
+</style>
