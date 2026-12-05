@@ -1,31 +1,219 @@
 ---
-import Stub from '../../components/Stub.astro';
-import { langPaths, type Lang } from '../../i18n/ui';
+/**
+ * 04 — Atlas de eclipses. Todas las franjas de eclipses solares 2000–2100
+ * (precalculadas en public/data/eclipse-atlas.json con `npm run data:atlas`).
+ */
+import Base from '../../layouts/Base.astro';
+import Chapter from '../../components/Chapter.astro';
+import LocationPicker from '../../components/LocationPicker.astro';
+import { useT, href, langPaths, type Lang } from '../../i18n/ui';
+
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
-const c = {
-  es: {
-    title: 'Cien años de sombras sobre la Tierra',
-    intro: 'Todas las trayectorias de eclipses solares de 2000 a 2100 sobre un mapa del mundo. ¿Cuándo pasará una totalidad por tu ciudad?',
-    features: [
-      'Filtra por tipo (total, anular, híbrido, parcial) y por década.',
-      'Haz clic en una franja para abrir su ficha completa.',
-      'Marca tu ciudad y verás qué eclipses la cruzan y cuándo.',
-      'Compara la trayectoria calculada con el catálogo de la NASA.',
-    ],
-    blocks: [{ phase: 4, title: 'Mapa mundial (MapLibre) con las franjas de totalidad y anularidad, calculadas a partir de la geometría Sol–Luna.', height: '520px' }],
-  },
-  en: {
-    title: 'A hundred years of shadows across the Earth',
-    intro: 'Every solar eclipse path from 2000 to 2100 on a world map. When will totality cross your city?',
-    features: [
-      'Filter by type (total, annular, hybrid, partial) and by decade.',
-      'Click a path to open its full page.',
-      'Mark your city to see which eclipses cross it and when.',
-      'Compare the computed path against the NASA catalogue.',
-    ],
-    blocks: [{ phase: 4, title: 'World map (MapLibre) with totality and annularity paths, computed from Sun–Moon geometry.', height: '520px' }],
-  },
-}[lang];
+const t = useT(lang);
+const es = lang === 'es';
+const L = {
+  all: es ? 'Todos' : 'All',
+  total: es ? 'Totales' : 'Total',
+  annular: es ? 'Anulares' : 'Annular',
+  decade: es ? 'Década' : 'Decade',
+  anyDecade: es ? 'Todo el siglo' : 'Whole century',
+  globe: es ? 'Globo' : 'Globe',
+  flat: es ? 'Plano' : 'Flat',
+  open: es ? 'Ver ficha' : 'Open page',
+  width: es ? 'Ancho' : 'Width',
+  date: es ? 'Fecha (UTC)' : 'Date (UTC)',
+  type: es ? 'Tipo' : 'Type',
+  greatest: es ? 'Máximo eclipse' : 'Greatest eclipse',
+  mine: es ? '¿Qué eclipses pasan por aquí?' : 'Which eclipses cross this place?',
+  computing: es ? 'Calculando…' : 'Computing…',
+  none: es ? 'Ninguna franja de totalidad o anularidad pasa por aquí entre 2000 y 2100.' : 'No total or annular path crosses this place between 2000 and 2100.',
+  found: es ? 'eclipses centrales sobre' : 'central eclipses over',
+  dur: es ? 'duración' : 'duration',
+  kinds: es ? { total: 'Total', annular: 'Anular', partial: 'Parcial' } : { total: 'Total', annular: 'Annular', partial: 'Partial' },
+  count: es ? 'eclipses en el mapa' : 'eclipses on the map',
+  hint: es ? 'Haz clic en una franja para ver su fecha · arrastra para girar' : 'Click a path to see its date · drag to rotate',
+};
 ---
-<Stub lang={lang} section="eclipses" {...c} />
+<Base lang={lang} title={t('nav.eclipses')} description={es ? 'Todas las franjas de eclipses solares de 2000 a 2100.' : 'Every solar eclipse path from 2000 to 2100.'} section="eclipses">
+  <section class="wrap head">
+    <Chapter num={4} label={t('nav.eclipses')} />
+    <h1>{es ? 'Cien años de sombras sobre la Tierra' : 'A hundred years of shadows across the Earth'}</h1>
+    <p class="intro">{es ? 'Cada franja es el camino de la sombra de la Luna durante un eclipse total (ámbar) o anular (claro). Calculadas aquí mismo, con la geometría real del Sol y la Luna.' : 'Each band is the path of the Moon’s shadow during a total (amber) or annular (light) eclipse. Computed right here from the real geometry of the Sun and Moon.'}</p>
+  </section>
+
+  <section class="wrap atlas" data-atlas data-l={JSON.stringify(L)} data-base={href(lang, 'events')}>
+    <div class="tools">
+      <div class="seg" role="group" aria-label={L.type}>
+        <button type="button" data-kind="" aria-pressed="true">{L.all}</button>
+        <button type="button" data-kind="total" aria-pressed="false">{L.total}</button>
+        <button type="button" data-kind="annular" aria-pressed="false">{L.annular}</button>
+      </div>
+      <label class="dec"><span class="label">{L.decade}</span>
+        <select data-decade>
+          <option value="">{L.anyDecade}</option>
+          {Array.from({ length: 11 }, (_, i) => 2000 + i * 10).map((d) => <option value={d} selected={d === 2020}>{d}–{d + 9}</option>)}
+        </select>
+      </label>
+      <div class="seg" role="group">
+        <button type="button" data-mode="flat" aria-pressed="true">{L.flat}</button>
+        <button type="button" data-mode="globe" aria-pressed="false">{L.globe}</button>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas aria-label={t('nav.eclipses')}></canvas>
+      <div class="card" data-card hidden></div>
+    </div>
+    <p class="label count"><span data-count></span> {L.count} · <span class="dim">{L.hint}</span></p>
+
+    <div class="mine">
+      <LocationPicker lang={lang} />
+      <button type="button" class="go" data-mine>{L.mine}</button>
+      <div data-mine-out class="mine-out"></div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="ledger">
+        <thead class="label"><tr><th>{L.date}</th><th>{L.type}</th><th>{L.greatest}</th><th>{L.width}</th></tr></thead>
+        <tbody data-rows></tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { WorldMap, type LonLat } from '../../lib/eclipse/world-map';
+  import { localCircumstances } from '../../lib/eclipse/solar-path';
+  import { getPlace } from '../../lib/location';
+
+  interface Ecl { id: string; peak: string; kind: string; lat?: number; lon?: number; central?: LonLat[][]; north?: LonLat[][]; south?: LonLat[][]; width?: number }
+  const root = document.querySelector<HTMLElement>('[data-atlas]')!;
+  const L = JSON.parse(root.dataset.l!);
+  const base = root.dataset.base!;
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+  const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const fmtDate = (iso: string) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+  const fmtLL = (lat?: number, lon?: number) => lat === undefined || lon === undefined ? '—' : `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? 'E' : lang === 'es' ? 'O' : 'W'}`;
+
+  const state = { kind: '', decade: '2020', highlight: new Set<string>(), selected: '' };
+  let all: Ecl[] = [];
+  const map = new WorldMap($('canvas') as HTMLCanvasElement, 'flat');
+
+  const visibleList = () => all.filter((e) => e.kind !== 'partial'
+    && (!state.kind || e.kind === state.kind)
+    && (!state.decade || e.peak.slice(0, 3) === state.decade.slice(0, 3))
+    || state.highlight.has(e.id));
+
+  map.drawExtra = (m) => {
+    const c = m.colors;
+    for (const e of visibleList()) {
+      const on = state.selected === e.id || state.highlight.has(e.id);
+      const color = e.kind === 'total' ? c.amber : c.paper;
+      if (e.north?.length === 1 && e.south?.length === 1) m.polygon([...e.north[0], ...[...e.south[0]].reverse()], color, on ? 0.55 : e.kind === 'total' ? 0.3 : 0.16);
+      if (e.central) m.line(e.central, color, on ? 2 : 1, e.kind === 'annular' ? [3, 3] : [], on ? 1 : 0.75);
+    }
+    const p = getPlace();
+    m.dot([p.lon, p.lat], 3.5, c.paper, p.name);
+  };
+
+  // Clic: la franja más cercana al punto (en píxeles)
+  map.onPointer = (x, y) => {
+    let best: { d: number; e: Ecl } | null = null;
+    for (const e of visibleList()) {
+      for (const seg of e.central ?? []) for (const p of seg) {
+        const xy = map.visible(p);
+        if (!xy) continue;
+        const d = Math.hypot(xy[0] - x, xy[1] - y);
+        if (d < 12 && (!best || d < best.d)) best = { d, e };
+      }
+    }
+    const card = $('[data-card]');
+    if (!best) { card.hidden = true; state.selected = ''; map.request(); return false; }
+    const e = (best as { e: Ecl }).e;
+    state.selected = e.id;
+    card.innerHTML = `<p class="label">${L.kinds[e.kind]}</p><p class="d">${fmtDate(e.peak)}</p><p class="mono dim">${fmtLL(e.lat, e.lon)}${e.width ? ` · ${e.width} km` : ''}</p><a href="${base}${e.id}/">${L.open} →</a>`;
+    card.hidden = false;
+    map.request();
+    return true;
+  };
+
+  function renderList() {
+    const list = visibleList();
+    $('[data-count]').textContent = String(list.length);
+    $('[data-rows]').innerHTML = list.map((e) => `<tr data-href="${base}${e.id}/"><td class="mono">${fmtDate(e.peak)}</td><td><span class="tag" data-type="solar">${L.kinds[e.kind]}</span></td><td class="mono dim">${fmtLL(e.lat, e.lon)}</td><td class="mono">${e.width ? `${e.width} km` : '—'}</td></tr>`).join('');
+    map.request();
+  }
+  $('[data-rows]').addEventListener('click', (ev) => {
+    const tr = (ev.target as HTMLElement).closest<HTMLElement>('tr[data-href]');
+    if (tr) location.href = tr.dataset.href!;
+  });
+
+  root.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach((b) => b.addEventListener('click', () => {
+    root.querySelectorAll('[data-kind]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    state.kind = b.dataset.kind!; renderList();
+  }));
+  root.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+    root.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    map.setMode(b.dataset.mode as 'flat' | 'globe');
+  }));
+  $<HTMLSelectElement>('[data-decade]').addEventListener('change', (ev) => { state.decade = (ev.target as HTMLSelectElement).value; renderList(); });
+
+  // ¿Qué eclipses pasan por mi ubicación? Primero filtramos por distancia a la
+  // línea central (rápido) y luego confirmamos con las circunstancias locales.
+  const R = 6371, d2r = Math.PI / 180;
+  const dist = (a: LonLat, b: LonLat) => {
+    const h = Math.sin((b[1] - a[1]) * d2r / 2) ** 2 + Math.cos(a[1] * d2r) * Math.cos(b[1] * d2r) * Math.sin((b[0] - a[0]) * d2r / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  $('[data-mine]').addEventListener('click', () => {
+    const out = $('[data-mine-out]');
+    out.textContent = L.computing;
+    setTimeout(() => {
+      const p = getPlace();
+      const here: LonLat = [p.lon, p.lat];
+      const hits: { e: Ecl; kind: string; dur: number }[] = [];
+      for (const e of all) {
+        if (!e.central) continue;
+        const near = e.central.some((seg) => seg.some((q) => dist(q, here) < (e.width ?? 300) / 2 + 250));
+        if (!near) continue;
+        const lc = localCircumstances(new Date(e.peak), p.lat, p.lon);
+        if (lc && (lc.kind === 'total' || lc.kind === 'annular') && lc.peak.altitude > 0) hits.push({ e, kind: lc.kind, dur: lc.duration });
+      }
+      state.highlight = new Set(hits.map((h) => h.e.id));
+      out.innerHTML = hits.length
+        ? `<p class="label">${hits.length} ${L.found} ${p.name}</p><ul>${hits.map((h) => `<li><a href="${base}${h.e.id}/">${fmtDate(h.e.peak)}</a> <span class="mono dim">${L.kinds[h.kind]} · ${L.dur} ${Math.floor(h.dur / 60)} min ${Math.round(h.dur % 60)} s</span></li>`).join('')}</ul>`
+        : `<p class="dim">${L.none}</p>`;
+      renderList();
+    }, 20);
+  });
+  window.addEventListener('fd-location', () => { state.highlight.clear(); $('[data-mine-out]').innerHTML = ''; renderList(); });
+
+  fetch('/data/eclipse-atlas.json').then((r) => r.json()).then((d) => { all = d.eclipses; renderList(); });
+</script>
+
+<style>
+  .head { margin-top: 40px; }
+  .intro { font-family: var(--serif); font-size: 1.375rem; line-height: 1.4; margin-top: 20px; max-width: 56ch; }
+  .atlas { margin-top: 36px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .tools { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+  .seg { display: flex; border: 1px solid var(--rule); width: fit-content; }
+  .seg button { font: 0.8125rem var(--sans); color: var(--paper-dim); background: none; border: 0; padding: 8px 14px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+  .dec { display: grid; gap: 6px; }
+  select { font: 0.875rem var(--mono); color: var(--paper); background: var(--ink); border: 1px solid var(--rule); padding: 7px 8px; border-radius: 0; }
+  .stage { position: relative; aspect-ratio: 2 / 1; min-height: 320px; max-height: 680px; width: 100%; border: 1px solid var(--rule); }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  .card { position: absolute; left: 12px; bottom: 12px; background: var(--ink); border: 1px solid var(--rule); padding: 12px 16px; min-width: 220px; }
+  .card[hidden] { display: none; }
+  .card :global(p) { margin: 0 0 4px; }
+  .card :global(.d) { font-family: var(--serif); font-size: 1.5rem; }
+  .card :global(a) { color: var(--amber); text-decoration: none; font-size: 0.875rem; }
+  .count { margin: 0; }
+  .mine { display: grid; gap: 12px; margin-top: 24px; }
+  .go { width: fit-content; font: 0.9375rem var(--sans); color: var(--amber); background: none; border: 1px solid var(--amber); padding: 8px 14px; cursor: pointer; }
+  .mine-out :global(ul) { list-style: none; padding: 0; margin: 8px 0 0; }
+  .mine-out :global(li) { padding: 8px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 16px; flex-wrap: wrap; }
+  .table-scroll { overflow-x: auto; margin-top: 24px; }
+  .ledger { min-width: 560px; }
+</style>

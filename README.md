@@ -28,6 +28,11 @@ al actualizar a Node 22 se puede subir.
 | `src/lib/sky/catalog.ts` | Carga `public/data/sky.json` (estrellas, líneas, constelaciones). |
 | `src/lib/sky/targets.ts` | Buscador, objetivos (`?q=`) y horas especiales (`?t=evening:…`). |
 | `src/components/SkyView.astro` | Planetario completo (página Cielo) o compacto (fichas). |
+| `src/lib/eclipse/solar-path.ts` | **Sombra de la Luna**: franja, límites, contorno animado y circunstancias locales. |
+| `src/lib/eclipse/world-map.ts` | Mapa/globo del mundo en Canvas (d3-geo, Natural Earth 1:110m). |
+| `src/components/SolarEclipseMap.astro` | Mapa del eclipse solar con animación y clic. |
+| `src/components/LunarEclipse.astro` | Diagrama, contactos y globo de visibilidad del eclipse lunar. |
+| `scripts/build-eclipse-atlas.ts` | Genera `public/data/eclipse-atlas.json` (`npm run data:atlas`). |
 | `scripts/build-sky-data.py` | Regenera `public/data/sky.json` desde d3-celestial (BSD-3). |
 | `src/data/cities.json` | Ciudades del selector, con zona horaria. |
 | `src/pages/data/events/[year].json.ts` | Genera un JSON por año (2020–2035) al compilar. |
@@ -54,6 +59,11 @@ al actualizar a Node 22 se puede subir.
 - Verificado: el eclipse total del 2 ago 2027 sale con máximo en
   25.5° N 33.2° E a las 10:06–10:07 UTC, igual que el catálogo de la NASA.
   La conjunción Venus–Júpiter del 9 jun 2026 sale a 1,6°, como en los anuarios.
+- Franjas verificadas: 2027-08-02 ancho 259 km (NASA 258); 2024-04-08 200 km
+  (NASA 198). Cádiz 2 min 53 s de totalidad (IGN: 2 min 54 s); Sevilla parcial
+  98 % (IGN/fuentes: 98 %). Eclipse lunar 2026-03-03: contactos al minuto con NASA.
+- Limitación: astronomy-engine no distingue eclipses híbridos; aparecen como
+  total o anular según su tipo en el máximo.
 
 ## Enlazar al planetario
 `/es/sky/?q=OBJETIVO&t=HORA&fov=GRADOS`
@@ -74,7 +84,7 @@ datos de Hipparcos y la IAU). Para regenerarlo, ver la cabecera de
 1. ✅ Diseño, estructura bilingüe, portada con datos reales, calendario con filtros
 2. ✅ Conjunciones, alineaciones, "esta noche" con salida/puesta y ubicación
 3. ✅ Planetario interactivo y vistas del cielo en las fichas
-4. Eclipses: mapa con franja, animación de la sombra, atlas 2000–2100
+4. ✅ Eclipses: mapa con franja, animación de la sombra, atlas 2000–2100
 5. Buscador avanzado, "Mi cielo", exportar a calendario
 6. Noticias diarias (GitHub Actions + Spaceflight News API + DeepL)
 7. Accesibilidad, rendimiento y publicación en Cloudflare Pages

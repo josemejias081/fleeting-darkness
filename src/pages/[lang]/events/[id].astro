@@ -7,16 +7,18 @@ import Base from '../../../layouts/Base.astro';
 import Chapter from '../../../components/Chapter.astro';
 import Blueprint from '../../../components/Blueprint.astro';
 import SkyView from '../../../components/SkyView.astro';
+import SolarEclipseMap from '../../../components/SolarEclipseMap.astro';
+import LunarEclipse from '../../../components/LunarEclipse.astro';
 import * as A from 'astronomy-engine';
-import { eventsForYear, toJSON, type SkyEvent } from '../../../lib/events';
+import { eventsForYear, solarEclipses, lunarEclipses, toJSON, type SkyEvent } from '../../../lib/events';
 import { eventName, fmtDate, fmtTime, fmtLat, fmtLon, fmtMinutes, bodyName, listJoin } from '../../../lib/format';
 import { useT, href, languages, type Lang } from '../../../i18n/ui';
 
 export function getStaticPaths() {
-  const events: SkyEvent[] = [];
-  for (let y = 2020; y <= 2035; y++) {
-    events.push(...eventsForYear(y).filter((e) => e.type === 'solar' || e.type === 'lunar' || (y >= 2025 && y <= 2030)));
-  }
+  // Eclipses: 2000–2100 (los enlaza el atlas). Resto de fenómenos: 2025–2030.
+  const d = (y: number) => new Date(Date.UTC(y, 0, 1));
+  const events: SkyEvent[] = [...solarEclipses(d(2000), d(2101)), ...lunarEclipses(d(2000), d(2101))];
+  for (let y = 2025; y <= 2030; y++) events.push(...eventsForYear(y).filter((e) => e.type !== 'solar' && e.type !== 'lunar'));
   return (Object.keys(languages) as Lang[]).flatMap((lang) =>
     events.map((e) => ({ params: { lang, id: e.id }, props: { event: toJSON(e) } })),
   );
@@ -113,13 +115,8 @@ const sky: { target: string; time: string; caption: string } | null =
   : null;
 
 const modules = {
-  solar: [
-    { phase: 4, title: es ? 'Mapa con la franja de totalidad/anularidad y animación de la sombra sobre la Tierra.' : 'Map with the totality/annularity path and an animation of the shadow crossing the Earth.', height: '420px' },
-    { phase: 4, title: es ? 'Haz clic en el mapa: horas de contacto, duración y simulación del Sol desde ese punto.' : 'Click the map: contact times, duration and a simulation of the Sun from that spot.', height: '200px' },
-  ],
-  lunar: [
-    { phase: 4, title: es ? 'Diagrama de la Luna cruzando la sombra terrestre y mapa de visibilidad.' : 'Diagram of the Moon crossing Earth’s shadow and visibility map.', height: '380px' },
-  ],
+  solar: [] as { phase: number; title: string; height?: string }[],
+  lunar: [] as { phase: number; title: string; height?: string }[],
   meteor: [
     { phase: 5, title: es ? 'Curva de actividad alrededor del máximo e interferencia de la Luna.' : 'Activity curve around the peak and Moon interference.', height: '200px' },
   ],
@@ -145,6 +142,8 @@ const modules = {
       )}
     </dl>
     <div class="blocks">
+      {e.type === 'solar' && <SolarEclipseMap lang={lang} peak={iso} kind={e.kind} lat={typeof m.lat === 'number' ? m.lat : 0} lon={typeof m.lon === 'number' ? m.lon : 0} />}
+      {e.type === 'lunar' && <LunarEclipse lang={lang} peak={iso} kind={e.kind} penumbral={m.penumbral} partial={m.partial} total={m.total} />}
       {sky && <SkyView lang={lang} mode="compact" target={sky.target} time={sky.time} caption={sky.caption} />}
       {e.type === 'conjunction' && (
         <figure class="diagram">

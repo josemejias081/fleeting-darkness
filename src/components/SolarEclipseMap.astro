@@ -1,0 +1,262 @@
+---
+/**
+ * Mapa de un eclipse solar: franja de totalidad/anularidad, límites de la
+ * zona parcial, animación de la sombra y circunstancias locales al hacer clic.
+ * Todo se calcula en el navegador (src/lib/eclipse/solar-path.ts).
+ */
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; peak: string; kind: string; lat?: number; lon?: number }
+const { lang, peak, kind, lat = 0, lon = 0 } = Astro.props;
+const es = lang === 'es';
+const L = {
+  globe: es ? 'Globo' : 'Globe',
+  flat: es ? 'Plano' : 'Flat',
+  play: es ? 'Animar la sombra' : 'Animate the shadow',
+  pause: es ? 'Pausa' : 'Pause',
+  computing: es ? 'Calculando la trayectoria…' : 'Computing the path…',
+  hint: es ? 'Arrastra para girar el globo · haz clic en cualquier lugar para ver cómo se verá desde allí' : 'Drag to spin the globe · click anywhere to see how it will look from there',
+  central: kind === 'annular' ? (es ? 'Franja de anularidad' : 'Path of annularity') : (es ? 'Franja de totalidad' : 'Path of totality'),
+  partial: es ? 'Límite del eclipse parcial' : 'Partial eclipse limit',
+  night: es ? 'Noche en ese instante' : 'Night at that moment',
+  width: es ? 'Ancho de la franja' : 'Path width',
+  speed: es ? 'Velocidad de la sombra' : 'Shadow speed',
+  window: es ? 'La sombra central toca la Tierra' : 'Central shadow on Earth',
+  here: es ? 'Desde este punto' : 'From this point',
+  kinds: es ? { total: 'Eclipse total', annular: 'Eclipse anular', partial: 'Eclipse parcial', none: 'No se ve el eclipse' } : { total: 'Total eclipse', annular: 'Annular eclipse', partial: 'Partial eclipse', none: 'Eclipse not visible' },
+  covered: es ? 'del Sol cubierto' : 'of the Sun covered',
+  duration: es ? 'Duración de la fase central' : 'Duration of central phase',
+  c1: es ? 'Empieza (parcial)' : 'Begins (partial)',
+  c2: es ? 'Empieza la totalidad' : 'Totality begins',
+  c2a: es ? 'Empieza el anillo' : 'Ring begins',
+  max: es ? 'Máximo' : 'Maximum',
+  c3: es ? 'Termina la fase central' : 'Central phase ends',
+  c4: es ? 'Termina' : 'Ends',
+  sunAlt: es ? 'Altura del Sol' : 'Sun altitude',
+  below: es ? 'Sol bajo el horizonte' : 'Sun below horizon',
+  tz: es ? 'Horas en tu zona horaria' : 'Times in your time zone',
+  you: es ? 'Tú' : 'You',
+};
+---
+<div class="eclipse-map" data-solar data-peak={peak} data-kind={kind} data-lat={lat} data-lon={lon} data-l={JSON.stringify(L)}>
+  <div class="stage">
+    <canvas aria-label={L.central}></canvas>
+    <div class="seg mode" role="group">
+      <button type="button" data-mode="globe" aria-pressed="true">{L.globe}</button>
+      <button type="button" data-mode="flat" aria-pressed="false">{L.flat}</button>
+    </div>
+    <p class="status mono dim" data-status>{L.computing}</p>
+    <ul class="legend label">
+      <li><span class="sw central"></span>{L.central}</li>
+      <li><span class="sw partial"></span>{L.partial}</li>
+      <li><span class="sw night"></span>{L.night}</li>
+    </ul>
+  </div>
+  <div class="timebar">
+    <button type="button" class="play" data-play aria-pressed="false">▶ <span>{L.play}</span></button>
+    <input type="range" min="0" max="1000" value="500" data-t aria-label={L.play} />
+    <span class="mono accent" data-tlabel>—</span>
+  </div>
+  <div class="facts mono">
+    <div><span class="label">{L.width}</span><span data-f="width">—</span></div>
+    <div><span class="label">{L.speed}</span><span data-f="speed">—</span></div>
+    <div><span class="label">{L.window}</span><span data-f="window">—</span></div>
+  </div>
+  <div class="local" data-local hidden>
+    <div>
+      <p class="label">{L.here} · <span data-l="where"></span></p>
+      <h3 data-l="kind"></h3>
+      <p class="mono" data-l="obsc"></p>
+      <dl class="mono" data-l="times"></dl>
+      <p class="label dim">{L.tz}</p>
+    </div>
+    <svg viewBox="-60 -60 120 120" class="sim" aria-hidden="true" data-l="sim"></svg>
+  </div>
+  <p class="hint dim">{L.hint}</p>
+</div>
+
+<script>
+  import { WorldMap, type LonLat } from '../lib/eclipse/world-map';
+  import { solarPath, shadowAt, shadowOutline, toLonLat, localCircumstances } from '../lib/eclipse/solar-path';
+  import { subsolar, antipode } from '../lib/eclipse/sun';
+  import { getPlace } from '../lib/location';
+  import * as A from 'astronomy-engine';
+
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+
+  document.querySelectorAll<HTMLElement>('[data-solar]').forEach((root) => {
+    const L = JSON.parse(root.dataset.l!);
+    const peak = new Date(root.dataset.peak!);
+    const kind = root.dataset.kind!;
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const map = new WorldMap($('canvas') as HTMLCanvasElement, 'globe');
+    if (kind !== 'partial') map.centerOn(Number(root.dataset.lon), Number(root.dataset.lat));
+    else {
+      // Eclipse parcial: el eje de la sombra no toca la Tierra; centramos en el
+      // punto del borde terrestre más cercano a él
+      const s0 = shadowAt(new Date(root.dataset.peak!));
+      const r0 = Math.hypot(s0.x0, s0.y0) || 1;
+      const edge = toLonLat(s0, (s0.x0 / r0) * 0.98, (s0.y0 / r0) * 0.98);
+      if (edge) map.centerOn(edge[0], Math.max(-60, Math.min(60, edge[1])));
+    }
+
+    let path: ReturnType<typeof solarPath> | null = null;
+    let t = peak;
+    let picked: LonLat | null = null;
+    const place = getPlace();
+    const fmt = (d: Date) => new Intl.DateTimeFormat(lang, { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(d);
+    const fmtUTC = (d: Date) => d.toISOString().slice(11, 16) + ' UTC';
+
+    map.drawExtra = (m) => {
+      const c = m.colors;
+      // Lado nocturno en el instante t
+      m.circle(antipode(subsolar(t)), 90, c.ink, 0.55);
+      if (path) {
+        m.line(path.penNorth, c.dim, 1, [3, 4]);
+        m.line(path.penSouth, c.dim, 1, [3, 4]);
+        // Franja: rellenamos entre límites norte y sur cuando son tramos únicos
+        if (path.north.length === 1 && path.south.length === 1) m.polygon([...path.north[0], ...[...path.south[0]].reverse(), path.north[0][0]], c.amber, 0.22);
+        m.line(path.north, c.amber, 1, [], 0.8);
+        m.line(path.south, c.amber, 1, [], 0.8);
+        m.line(path.central, c.amber, 1, [2, 3], 0.9);
+      }
+      // Sombra en el instante t
+      const s = shadowAt(t);
+      const pen = shadowOutline(s, 'penumbra', 120);
+      m.line(pen, c.paper, 1, [6, 4], 0.7);
+      const umb = shadowOutline(s, 'umbra', 60);
+      for (const ring of umb) if (ring.length > 3) m.polygon(ring, c.ink, 0.9);
+      m.line(umb, c.amber, 1.5);
+      const center = toLonLat(s, s.x0, s.y0);
+      if (center) m.dot(center, 2.5, c.amber);
+      // Ubicación del usuario y punto elegido
+      m.dot([place.lon, place.lat], 3.5, c.paper, `${L.you} · ${place.name}`);
+      if (picked) m.dot(picked, 4, c.amber);
+    };
+
+    // Modos globo / plano
+    root.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) =>
+      b.addEventListener('click', () => {
+        root.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        map.setMode(b.dataset.mode as 'globe' | 'flat');
+      }),
+    );
+
+    // Barra de tiempo
+    const range = $<HTMLInputElement>('[data-t]');
+    const tlabel = $('[data-tlabel]');
+    const setT = (frac: number) => {
+      if (!path) return;
+      t = new Date(path.start.getTime() + frac * (path.end.getTime() - path.start.getTime()));
+      tlabel.textContent = `${fmtUTC(t)} · ${fmt(t)}`;
+      map.request();
+    };
+    range.addEventListener('input', () => setT(Number(range.value) / 1000));
+    let playing = false;
+    const playBtn = $('[data-play]');
+    const loop = () => {
+      if (!playing) return;
+      let v = Number(range.value) + 2;
+      if (v > 1000) v = 0;
+      range.value = String(v);
+      setT(v / 1000);
+      requestAnimationFrame(loop);
+    };
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.setAttribute('aria-pressed', String(playing));
+      playBtn.firstChild!.textContent = playing ? '❚❚ ' : '▶ ';
+      playBtn.querySelector('span')!.textContent = playing ? L.pause : L.play;
+      if (playing) requestAnimationFrame(loop);
+    });
+
+    // Circunstancias locales (clic en el mapa, o la ubicación del usuario al cargar)
+    const local = $('[data-local]');
+    const showLocal = (p: LonLat, label: string) => {
+      picked = p;
+      const lc = localCircumstances(peak, p[1], p[0]);
+      const set = (k: string, v: string) => (local.querySelector(`[data-l="${k}"]`)!.innerHTML = v);
+      set('where', `${label} (${Math.abs(p[1]).toFixed(1)}° ${p[1] >= 0 ? 'N' : 'S'}, ${Math.abs(p[0]).toFixed(1)}° ${p[0] >= 0 ? 'E' : lang === 'es' ? 'O' : 'W'})`);
+      if (!lc || lc.peak.altitude < -0.5) {
+        set('kind', L.kinds.none); set('obsc', ''); set('times', ''); set('sim', '');
+      } else {
+        set('kind', L.kinds[lc.kind] ?? lc.kind);
+        set('obsc', `${(lc.obscuration * 100).toFixed(1)} % ${L.covered}${lc.duration ? ` · ${L.duration}: ${Math.floor(lc.duration / 60)} min ${Math.round(lc.duration % 60)} s` : ''}`);
+        const row = (k: string, ev?: { time: A.AstroTime; altitude: number }) =>
+          ev ? `<dt class="dim">${k}</dt><dd>${fmt(ev.time.date)} <span class="dim">· ${ev.altitude < 0 ? L.below : `${L.sunAlt} ${ev.altitude.toFixed(0)}°`}</span></dd>` : '';
+        set('times', row(L.c1, lc.partialBegin) + row(kind === 'annular' ? L.c2a : L.c2, lc.totalBegin) + row(L.max, lc.peak) + row(L.c3, lc.totalEnd) + row(L.c4, lc.partialEnd));
+        set('sim', simulate(lc.peak.time.date, p));
+      }
+      local.hidden = false;
+      map.request();
+    };
+    map.onClick = (p) => showLocal(p, '');
+
+    /** Dibujo del Sol y la Luna en el máximo, vistos desde ese punto (norte arriba). */
+    function simulate(at: Date, p: LonLat) {
+      const obs = new A.Observer(p[1], p[0], 0);
+      const sun = A.Equator(A.Body.Sun, at, obs, true, true);
+      const moon = A.Equator(A.Body.Moon, at, obs, true, true);
+      const d2r = Math.PI / 180;
+      const rS = Math.asin(696000 / (sun.dist * A.KM_PER_AU)) / d2r;
+      const rM = Math.asin(1737.4 / (moon.dist * A.KM_PER_AU)) / d2r;
+      const k = 40 / rS; // el Sol mide 40 unidades de radio
+      const dx = -((moon.ra - sun.ra) * 15) * Math.cos(sun.dec * d2r) * k; // este a la izquierda
+      const dy = -(moon.dec - sun.dec) * k;
+      const moonR = rM * k;
+      // Si la Luna tapa todo el Sol, dibujamos la corona (rayos finos)
+      const covered = Math.hypot(dx, dy) + 40 <= moonR + 0.5;
+      const corona = covered
+        ? Array.from({ length: 60 }, (_, i) => {
+            const a = (i / 60) * Math.PI * 2, len = 46 + ((i * 37) % 11) * 1.3;
+            return `<line x1="${(Math.cos(a) * 41).toFixed(1)}" y1="${(Math.sin(a) * 41).toFixed(1)}" x2="${(Math.cos(a) * len).toFixed(1)}" y2="${(Math.sin(a) * len).toFixed(1)}" stroke="var(--amber)" stroke-width="0.5" opacity="0.8"/>`;
+          }).join('')
+        : '';
+      return `${corona}<circle r="40" fill="var(--amber)"/><circle cx="${dx.toFixed(2)}" cy="${dy.toFixed(2)}" r="${moonR.toFixed(2)}" fill="var(--ink)" stroke="${covered ? 'var(--amber)' : 'var(--rule)'}" stroke-width="0.5"/>`;
+    }
+
+    // Cálculo de la franja (cede un instante para pintar primero el globo)
+    setTimeout(() => {
+      path = solarPath(peak);
+      const status = $('[data-status]');
+      status.hidden = true;
+      const f = (k: string, v: string) => ($(`[data-f="${k}"]`).textContent = v);
+      f('width', path.width ? `${Math.round(path.width)} km` : '—');
+      f('speed', path.speed ? `${path.speed.toFixed(2)} km/s` : '—');
+      f('window', path.centralStart && path.centralEnd ? `${fmtUTC(path.centralStart)} – ${fmtUTC(path.centralEnd)}` : '—');
+      range.value = String(Math.round(((peak.getTime() - path.start.getTime()) / (path.end.getTime() - path.start.getTime())) * 1000));
+      setT(Number(range.value) / 1000);
+      showLocal([place.lon, place.lat], place.name);
+    }, 30);
+  });
+</script>
+
+<style>
+  .stage { position: relative; height: min(70vh, 600px); border: 1px solid var(--rule); }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  .mode { position: absolute; top: 10px; right: 10px; display: flex; border: 1px solid var(--rule); background: var(--ink); }
+  .seg button { font: 0.8125rem var(--sans); color: var(--paper-dim); background: none; border: 0; padding: 6px 12px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+  .status { position: absolute; left: 12px; top: 10px; margin: 0; font-size: 0.8125rem; }
+  .status[hidden], .local[hidden] { display: none; }
+  .legend { position: absolute; left: 12px; bottom: 10px; list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; pointer-events: none; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .sw { width: 22px; height: 8px; display: inline-block; }
+  .sw.central { background: var(--amber); opacity: 0.5; border-top: 1px solid var(--amber); border-bottom: 1px solid var(--amber); }
+  .sw.partial { border-top: 1px dashed var(--paper-dim); height: 0; }
+  .sw.night { background: var(--ink); border: 1px solid var(--rule); }
+  .timebar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .timebar input { flex: 1 1 200px; accent-color: var(--amber); }
+  .play { font: 0.875rem var(--sans); color: var(--paper); background: none; border: 1px solid var(--paper-dim); padding: 6px 12px; cursor: pointer; }
+  .play[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 24px; }
+  .facts div { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .local { display: grid; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  @media (min-width: 700px) { .local { grid-template-columns: 1fr 180px; align-items: center; } }
+  .local h3 { margin: 6px 0; font-size: 1.75rem; }
+  .local dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 0.875rem; margin: 12px 0; }
+  .local dd { margin: 0; }
+  .sim { width: 180px; justify-self: center; }
+  .hint { font-size: 0.8125rem; margin-top: 12px; }
+</style>
