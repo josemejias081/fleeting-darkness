@@ -1,32 +1,119 @@
 ---
-import Stub from '../../components/Stub.astro';
+/**
+ * 07 — Mi cielo. Ubicación, cielo de esta noche y fenómenos guardados.
+ * Todo vive en el navegador del usuario (localStorage): no hay cuentas.
+ */
+import Base from '../../layouts/Base.astro';
+import Chapter from '../../components/Chapter.astro';
 import TonightPanel from '../../components/TonightPanel.astro';
-import { langPaths, type Lang } from '../../i18n/ui';
+import { useT, href, langPaths, type Lang } from '../../i18n/ui';
+
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
-const c = {
-  es: {
-    title: 'Tu cielo, tus fenómenos',
-    intro: 'Guarda tu ubicación y los fenómenos que no te quieres perder. Todo se queda en tu navegador: no hay cuentas ni registro.',
-    features: [
-      'Ubicación guardada: todos los cálculos del sitio se adaptan a ella.',
-      'Favoritos: marca eclipses, lluvias o conjunciones.',
-      'Exporta tus favoritos a tu calendario (.ics) con recordatorio.',
-    ],
-    blocks: [{ phase: 5, title: 'Favoritos y exportación a calendario.', height: '200px' }],
-  },
-  en: {
-    title: 'Your sky, your events',
-    intro: 'Save your location and the events you do not want to miss. Everything stays in your browser: no accounts, no sign-up.',
-    features: [
-      'Saved location: every calculation on the site adapts to it.',
-      'Favourites: bookmark eclipses, showers or conjunctions.',
-      'Export favourites to your calendar (.ics) with a reminder.',
-    ],
-    blocks: [{ phase: 5, title: 'Favourites and calendar export.', height: '200px' }],
-  },
-}[lang];
+const t = useT(lang);
+const es = lang === 'es';
+const L = {
+  saved: es ? 'Fenómenos guardados' : 'Saved events',
+  empty: es ? 'Todavía no has guardado nada. En la ficha de cualquier fenómeno pulsa “Guardar en Mi cielo”.' : 'Nothing saved yet. On any event page press “Save to My sky”.',
+  browse: es ? 'Ir al calendario' : 'Go to the calendar',
+  remove: es ? 'Quitar' : 'Remove',
+  ics: es ? 'Añadir todos a mi calendario (.ics)' : 'Add all to my calendar (.ics)',
+  icsOne: es ? '.ics' : '.ics',
+  past: es ? 'pasado' : 'past',
+  in: es ? 'en' : 'in',
+  days: es ? 'días' : 'days',
+  today: es ? 'hoy' : 'today',
+  privacy: es ? 'Tus favoritos y tu ubicación se guardan solo en este navegador. Si borras los datos del sitio, desaparecen.' : 'Your favourites and location are stored only in this browser. Clearing site data removes them.',
+  icsHint: es ? 'El archivo .ics se abre con Google Calendar, Outlook o Calendario de Apple, e incluye un aviso el día antes.' : 'The .ics file opens in Google Calendar, Outlook or Apple Calendar and includes a reminder the day before.',
+};
 ---
-<Stub lang={lang} section="mysky" {...c}>
-  <TonightPanel lang={lang} />
-</Stub>
+<Base lang={lang} title={t('nav.mysky')} description={L.privacy} section="mysky">
+  <section class="wrap head">
+    <Chapter num={7} label={t('nav.mysky')} />
+    <h1>{es ? 'Tu cielo, tus fenómenos' : 'Your sky, your events'}</h1>
+    <p class="intro">{L.privacy}</p>
+  </section>
+
+  <section class="wrap block">
+    <h2>{es ? 'Esta noche' : 'Tonight'}</h2>
+    <TonightPanel lang={lang} />
+  </section>
+
+  <section class="wrap block" data-favs data-l={JSON.stringify(L)} data-ev={href(lang, 'events')}>
+    <div class="row-head">
+      <h2>{L.saved}</h2>
+      <button type="button" class="ics" data-ics-all hidden>{L.ics}</button>
+    </div>
+    <div data-list></div>
+    <p class="dim small">{L.icsHint}</p>
+  </section>
+</Base>
+
+<script>
+  import { getFavorites, removeFavorite, toICS, downloadText } from '../../lib/favorites';
+  import { fromJSON } from '../../lib/events-types';
+  import { eventName, keyFigure, fmtDate, fmtTime } from '../../lib/format';
+  import { ui } from '../../i18n/ui';
+
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+  const root = document.querySelector<HTMLElement>('[data-favs]')!;
+  const L = JSON.parse(root.dataset.l!);
+  const base = root.dataset.ev!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const icsItem = (e: ReturnType<typeof fromJSON>) => {
+    const url = new URL(`${base}${e.id}/`, location.origin).href;
+    return { id: e.id, peak: e.peak.toISOString(), title: eventName(lang, e), url, description: `${keyFigure(lang, e)} — ${url}` };
+  };
+
+  function render() {
+    const favs = getFavorites().map(fromJSON);
+    const list = root.querySelector('[data-list]')!;
+    root.querySelector<HTMLElement>('[data-ics-all]')!.hidden = favs.length === 0;
+    if (!favs.length) {
+      list.innerHTML = `<p class="dim">${L.empty} <a href="${base}">${L.browse} →</a></p>`;
+      return;
+    }
+    const now = Date.now();
+    list.innerHTML = `<div class="table-scroll"><table class="ledger"><tbody>${favs.map((e) => {
+      const days = Math.ceil((e.peak.getTime() - now) / 86400000);
+      const when = days < 0 ? `<span class="dim">${L.past}</span>` : days === 0 ? `<span class="accent">${L.today}</span>` : `<span class="accent">${L.in} ${days} ${L.days}</span>`;
+      return `<tr>
+        <td class="mono">${fmtDate(lang, e.peak)} <span class="dim">${fmtTime(e.peak)}</span></td>
+        <td><span class="tag" data-type="${e.type}">${esc(ui[lang][`type.${e.type}` as 'type.solar'])}</span></td>
+        <td><a href="${base}${e.id}/">${esc(eventName(lang, e))}</a></td>
+        <td class="mono">${when}</td>
+        <td class="actions"><button type="button" data-one="${e.id}">${L.icsOne}</button><button type="button" data-rm="${e.id}">${L.remove}</button></td>
+      </tr>`;
+    }).join('')}</tbody></table></div>`;
+  }
+
+  root.addEventListener('click', (ev) => {
+    const el = ev.target as HTMLElement;
+    const favs = getFavorites().map(fromJSON);
+    if (el.dataset.rm) removeFavorite(el.dataset.rm);
+    if (el.dataset.one) {
+      const e = favs.find((x) => x.id === el.dataset.one);
+      if (e) downloadText(`${e.id}.ics`, toICS([icsItem(e)]));
+    }
+    if ('icsAll' in el.dataset) downloadText('fleeting-darkness.ics', toICS(favs.map(icsItem)));
+  });
+  window.addEventListener('fd-favorites', render);
+  render();
+</script>
+
+<style>
+  .head { margin-top: 40px; }
+  .intro { font-family: var(--serif); font-size: 1.25rem; line-height: 1.4; margin-top: 20px; max-width: 56ch; }
+  .block { margin-top: 56px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .ics, :global([data-favs] .actions button) {
+    font: 0.8125rem var(--sans); color: var(--paper); background: none; cursor: pointer;
+    border: 1px solid var(--paper-dim); padding: 6px 12px;
+  }
+  .ics[hidden] { display: none; }
+  .ics:hover, :global([data-favs] .actions button:hover) { color: var(--amber); border-color: var(--amber); }
+  :global([data-favs] .actions) { display: flex; gap: 6px; justify-content: flex-end; }
+  :global([data-favs] .table-scroll) { overflow-x: auto; }
+  :global([data-favs] .ledger) { min-width: 640px; }
+  .small { font-size: 0.8125rem; margin: 0; }
+</style>

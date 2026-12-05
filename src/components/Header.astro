@@ -25,6 +25,7 @@ const other = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
         <span class="dim">{t('clock.utc')}</span> <time id="fd-utc">--:--:--</time>
       </span>
       <span class="jd"><span class="dim">{t('clock.jd')}</span> <span id="fd-jd">—</span></span>
+      <a class="search" href={href(lang, 'search')}>{lang === 'es' ? 'Buscar' : 'Search'}</a>
       {other.map((l) => (
         <a class="lang" href={`/${l}${rest}`} hreflang={l} lang={l}>{l.toUpperCase()}</a>
       ))}
@@ -89,7 +90,8 @@ const other = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
   .instruments time { color: var(--amber); }
   .jd { display: none; }
   @media (min-width: 640px) { .jd { display: inline; } }
-  .lang { text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .lang, .search { text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .search:hover, .lang:hover { color: var(--amber); border-color: var(--amber); }
   button {
     font: inherit; color: var(--paper); background: none; cursor: pointer;
     border: 1px solid var(--rule); padding: 4px 10px;

@@ -67,7 +67,7 @@ export function meteorShowers(from: Date, to: Date): SkyEvent[] {
         type: 'meteor',
         kind: s.code,
         peak: t.date,
-        meta: { zhr: s.zhr, ra: s.ra, dec: s.dec, v: s.v, es: s.es, en: s.en, parent: s.parent },
+        meta: { zhr: s.zhr, ra: s.ra, dec: s.dec, v: s.v, es: s.es, en: s.en, parent: s.parent, solarLon: s.solarLon, b: s.b, b2: s.b2 },
       });
       start = new Date(t.date.getTime() + 2 * 86400000);
     }

@@ -1,0 +1,107 @@
+---
+/**
+ * Gráfico de línea de una sola serie, en SVG (se genera al compilar).
+ * - Línea de 2 px en el color de acento, rejilla discreta, sin leyenda
+ *   (el título nombra la serie).
+ * - Al pasar el cursor: línea vertical y etiqueta con el valor.
+ * - Incluye la tabla de datos para lectores de pantalla.
+ */
+interface Point { x: number; y: number; xLabel: string; yLabel: string }
+interface Props {
+  title: string;
+  points: Point[];
+  /** Índice del punto a destacar (p. ej. el máximo) */
+  mark?: number;
+  yTicks: number[];
+  yFormat?: (v: number) => string;
+  xTickEvery?: number;
+  height?: number;
+  note?: string;
+}
+const { title, points, mark, yTicks, yFormat = (v: number) => String(v), xTickEvery = 1, height = 220, note } = Astro.props;
+const W = 640, H = height, pl = 44, pr = 12, pt = 14, pb = 30;
+const xs = points.map((p) => p.x), x0 = Math.min(...xs), x1 = Math.max(...xs);
+const y0 = Math.min(0, ...yTicks), y1 = Math.max(...yTicks);
+const sx = (x: number) => pl + ((x - x0) / (x1 - x0 || 1)) * (W - pl - pr);
+const sy = (y: number) => pt + (1 - (y - y0) / (y1 - y0 || 1)) * (H - pt - pb);
+const d = points.map((p, i) => `${i ? 'L' : 'M'}${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(' ');
+const data = points.map((p) => ({ x: +sx(p.x).toFixed(1), y: +sy(p.y).toFixed(1), xl: p.xLabel, yl: p.yLabel }));
+---
+<figure class="chart" data-chart={JSON.stringify(data)}>
+  <figcaption class="label">{title}</figcaption>
+  <div class="plot">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
+      {yTicks.map((v) => (
+        <g>
+          <line x1={pl} x2={W - pr} y1={sy(v)} y2={sy(v)} class="grid" />
+          <text x={pl - 6} y={sy(v) + 3} text-anchor="end" class="tick">{yFormat(v)}</text>
+        </g>
+      ))}
+      {points.map((p, i) => i % xTickEvery === 0 && (
+        <text x={sx(p.x)} y={H - 10} text-anchor="middle" class="tick">{p.xLabel}</text>
+      ))}
+      <path d={d} class="line" />
+      {mark !== undefined && points[mark] && (
+        <g>
+          <circle cx={sx(points[mark].x)} cy={sy(points[mark].y)} r="4.5" class="mark" />
+          <text x={sx(points[mark].x)} y={sy(points[mark].y) - 10} text-anchor="middle" class="marklabel">{points[mark].yLabel}</text>
+        </g>
+      )}
+      <g class="hover" visibility="hidden">
+        <line y1={pt} y2={H - pb} class="cross" />
+        <circle r="4" class="dot" />
+      </g>
+      <rect x={pl} y={pt} width={W - pl - pr} height={H - pt - pb} fill="transparent" class="hit" />
+    </svg>
+    <div class="tip mono" hidden></div>
+  </div>
+  {note && <p class="note dim">{note}</p>}
+  <table class="visually-hidden">
+    <caption>{title}</caption>
+    <tbody>{points.map((p) => <tr><th>{p.xLabel}</th><td>{p.yLabel}</td></tr>)}</tbody>
+  </table>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-chart]').forEach((fig) => {
+    const pts: { x: number; y: number; xl: string; yl: string }[] = JSON.parse(fig.dataset.chart!);
+    const svg = fig.querySelector('svg')!;
+    const hover = svg.querySelector<SVGGElement>('.hover')!;
+    const tip = fig.querySelector<HTMLElement>('.tip')!;
+    const show = (ev: PointerEvent) => {
+      const r = svg.getBoundingClientRect();
+      const vx = ((ev.clientX - r.left) / r.width) * svg.viewBox.baseVal.width;
+      let best = pts[0];
+      for (const p of pts) if (Math.abs(p.x - vx) < Math.abs(best.x - vx)) best = p;
+      hover.setAttribute('visibility', 'visible');
+      hover.querySelector('line')!.setAttribute('x1', String(best.x));
+      hover.querySelector('line')!.setAttribute('x2', String(best.x));
+      hover.querySelector('circle')!.setAttribute('cx', String(best.x));
+      hover.querySelector('circle')!.setAttribute('cy', String(best.y));
+      tip.hidden = false;
+      tip.textContent = `${best.xl} · ${best.yl}`;
+      const px = (best.x / svg.viewBox.baseVal.width) * r.width;
+      tip.style.left = `${Math.min(r.width - tip.offsetWidth, Math.max(0, px - tip.offsetWidth / 2))}px`;
+    };
+    const hit = svg.querySelector('.hit')!;
+    hit.addEventListener('pointermove', show as EventListener);
+    hit.addEventListener('pointerdown', show as EventListener);
+    hit.addEventListener('pointerleave', () => { hover.setAttribute('visibility', 'hidden'); tip.hidden = true; });
+  });
+</script>
+
+<style>
+  .chart { margin: 0; border: 1px solid var(--rule); padding: 16px; }
+  .plot { position: relative; margin-top: 10px; }
+  svg { width: 100%; display: block; overflow: visible; }
+  .grid { stroke: var(--rule); stroke-width: 1; }
+  .tick { fill: var(--paper-dim); font: 10px var(--mono); }
+  .line { fill: none; stroke: var(--amber); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .mark { fill: var(--amber); stroke: var(--ink); stroke-width: 2; }
+  .marklabel { fill: var(--paper); font: 500 11px var(--mono); }
+  .cross { stroke: var(--paper-dim); stroke-width: 1; }
+  .dot { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .tip { position: absolute; top: -8px; background: var(--ink); border: 1px solid var(--rule); padding: 3px 8px; font-size: 0.75rem; white-space: nowrap; pointer-events: none; }
+  .tip[hidden] { display: none; }
+  .note { font-size: 0.8125rem; margin: 10px 0 0; }
+</style>

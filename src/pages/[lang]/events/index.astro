@@ -5,7 +5,6 @@
  */
 import Base from '../../../layouts/Base.astro';
 import Chapter from '../../../components/Chapter.astro';
-import Blueprint from '../../../components/Blueprint.astro';
 import { eventRowsHTML } from '../../../components/EventRows';
 import { allEvents } from '../../../lib/events';
 import { useT, langPaths, type Lang } from '../../../i18n/ui';
@@ -17,8 +16,8 @@ const year = new Date().getUTCFullYear();
 const years = Array.from({ length: 6 }, (_, i) => year + i);
 const events = allEvents(new Date(Date.UTC(year, 0, 1)), new Date(Date.UTC(year + 1, 0, 1)));
 const L = lang === 'es'
-  ? { title: 'Calendario de fenómenos', intro: 'Eclipses, lluvias de estrellas, conjunciones y alineaciones calculados para cualquier año. Elige un año, filtra por tipo o escribe lo que buscas.', search: 'Buscar: “Perseidas”, “total”, “anular”…', all: 'Todos', empty: 'Ningún fenómeno coincide con la búsqueda.', conj: 'Filtro “visible desde mi ubicación” y exportar al calendario.' }
-  : { title: 'Event calendar', intro: 'Eclipses, meteor showers, conjunctions and alignments computed for any year. Pick a year, filter by type or type what you are looking for.', search: 'Search: “Perseids”, “total”, “annular”…', all: 'All', empty: 'No event matches your search.', conj: '“Visible from my location” filter and calendar export.' };
+  ? { title: 'Calendario de fenómenos', intro: 'Eclipses, lluvias de estrellas, conjunciones y alineaciones calculados para cualquier año. Elige un año, filtra por tipo o escribe lo que buscas.', search: 'Buscar: “Perseidas”, “total”, “anular”…', all: 'Todos', empty: 'Ningún fenómeno coincide con la búsqueda.', visible: 'Solo visibles desde', ics: 'Exportar lista al calendario (.ics)', calc: 'Calculando visibilidad…' }
+  : { title: 'Event calendar', intro: 'Eclipses, meteor showers, conjunctions and alignments computed for any year. Pick a year, filter by type or type what you are looking for.', search: 'Search: “Perseids”, “total”, “annular”…', all: 'All', empty: 'No event matches your search.', visible: 'Only visible from', ics: 'Export list to calendar (.ics)', calc: 'Computing visibility…' };
 ---
 <Base lang={lang} title={t('nav.events')} description={L.intro} section="events">
   <section class="wrap head">
@@ -43,26 +42,32 @@ const L = lang === 'es'
     <div class="seg years" role="group" aria-label="Año">
       {years.map((y, i) => <button type="button" data-year={y} aria-pressed={i === 0 ? 'true' : 'false'} class="mono">{y}</button>)}
     </div>
+    <div class="extra">
+      <label class="chip"><input type="checkbox" id="fd-vis" /> <span>{L.visible} <strong data-placename>…</strong></span></label>
+      <button type="button" class="ics" id="fd-ics">{L.ics}</button>
+    </div>
   </section>
 
   <section class="wrap">
     <div class="table-scroll">
       <table class="ledger">
         <thead class="label"><tr><th>{t('col.date')}</th><th>{t('col.type')}</th><th>{t('col.what')}</th><th>{t('col.detail')}</th></tr></thead>
-        <tbody id="fd-list" set:html={eventRowsHTML(lang, events)} />
+        <tbody id="fd-list" data-l={JSON.stringify(L)} set:html={eventRowsHTML(lang, events)} />
       </table>
     </div>
     <p id="fd-empty" class="dim" hidden>{L.empty}</p>
     <p id="fd-count" class="label count"></p>
   </section>
 
-  <section class="wrap" style="margin-top:48px">
-    <Blueprint lang={lang} phase={5} title={L.conj} height="160px" />
-  </section>
+
 </Base>
 
 <script>
   import { loadYear } from '../../../lib/events-client';
+  import { getPlace } from '../../../lib/location';
+  import { toICS, downloadText } from '../../../lib/favorites';
+  import { eventName } from '../../../lib/format';
+  import type { SkyEvent } from '../../../lib/events-types';
   import { eventRowsHTML } from '../../../components/EventRows';
   import type { Lang } from '../../../i18n/ui';
 
@@ -71,7 +76,15 @@ const L = lang === 'es'
   const empty = document.getElementById('fd-empty')!;
   const count = document.getElementById('fd-count')!;
   const q = document.getElementById('fd-q') as HTMLInputElement;
-  const state = { type: '', year: new Date().getUTCFullYear() };
+  const state = { type: '', year: new Date().getUTCFullYear(), visible: false };
+  const vis = document.getElementById('fd-vis') as HTMLInputElement;
+  const L = JSON.parse(document.getElementById('fd-list')!.dataset.l!);
+  const placeName = () => (document.querySelector('[data-placename]')!.textContent = getPlace().name);
+  placeName();
+  // Visibilidad: se carga el motor solo si se activa el filtro; caché por lugar
+  const visCache = new Map<string, boolean>();
+  let visMod: typeof import('../../../lib/visibility') | null = null;
+  let current: SkyEvent[] = [];
 
   // Quita acentos y mayúsculas para que "perseidas" encuentre "Perseidas"
   const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -80,8 +93,20 @@ const L = lang === 'es'
   async function render() {
     const mine = ++seq;
     const terms = norm(q.value).split(/\s+/).filter(Boolean);
-    const rows = (await loadYear(state.year)).filter((e) => !state.type || e.type === state.type);
+    let rows = (await loadYear(state.year)).filter((e) => !state.type || e.type === state.type);
+    if (state.visible) {
+      count.textContent = L.calc;
+      visMod ??= await import('../../../lib/visibility');
+      const p = getPlace();
+      await new Promise((r) => setTimeout(r, 0));
+      rows = rows.filter((e) => {
+        const k = `${e.id}@${p.lat},${p.lon}`;
+        if (!visCache.has(k)) visCache.set(k, visMod!.isVisible(e, p.lat, p.lon));
+        return visCache.get(k);
+      });
+    }
     if (mine !== seq) return;
+    current = rows;
     tbody.innerHTML = eventRowsHTML(lang, rows);
     // Búsqueda sobre el texto visible de cada fila
     let shown = 0;
@@ -105,6 +130,17 @@ const L = lang === 'es'
     }),
   );
   q.addEventListener('input', render);
+  vis.addEventListener('change', () => { state.visible = vis.checked; render(); });
+  window.addEventListener('fd-location', () => { placeName(); if (state.visible) render(); });
+  document.getElementById('fd-ics')!.addEventListener('click', () => {
+    // Exporta lo que se ve en la tabla (respeta tipo, año, búsqueda y visibilidad)
+    const shownIds = new Set([...tbody.querySelectorAll<HTMLElement>('tr:not([hidden])')].map((tr) => tr.dataset.href));
+    const items = current
+      .map((e) => ({ e, url: new URL(`/${lang}/events/${e.id}/`, location.origin).href }))
+      .filter(({ e }) => shownIds.has(`/${lang}/events/${e.id}/`))
+      .map(({ e, url }) => ({ id: e.id, peak: e.peak.toISOString(), title: eventName(lang, e), url, description: url }));
+    if (items.length) downloadText(`fleeting-darkness-${state.year}.ics`, toICS(items));
+  });
   tbody.addEventListener('click', (ev) => {
     const tr = (ev.target as HTMLElement).closest<HTMLElement>('tr[data-href]');
     if (tr && !(ev.target as HTMLElement).closest('a')) location.href = tr.dataset.href!;
@@ -132,6 +168,13 @@ const L = lang === 'es'
   .seg button + button { border-left: 1px solid var(--rule); }
   .seg button[aria-pressed='true'] { color: var(--ink); background: var(--paper); }
   .seg button:hover:not([aria-pressed='true']) { color: var(--paper); }
+  .extra { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; grid-column: 1 / -1; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--rule); padding: 7px 12px; cursor: pointer; font-size: 0.875rem; }
+  .chip input { accent-color: var(--amber); margin: 0; }
+  .chip:has(input:checked) { border-color: var(--amber); }
+  .chip strong { font-weight: 500; color: var(--amber); }
+  .ics { font: 0.875rem var(--sans); color: var(--paper); background: none; border: 1px solid var(--paper-dim); padding: 7px 12px; cursor: pointer; }
+  .ics:hover { color: var(--amber); border-color: var(--amber); }
   .table-scroll { overflow-x: auto; }
   .ledger { min-width: 620px; }
   .count { margin-top: 16px; }

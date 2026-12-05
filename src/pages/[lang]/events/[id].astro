@@ -9,6 +9,10 @@ import Blueprint from '../../../components/Blueprint.astro';
 import SkyView from '../../../components/SkyView.astro';
 import SolarEclipseMap from '../../../components/SolarEclipseMap.astro';
 import LunarEclipse from '../../../components/LunarEclipse.astro';
+import FavButton from '../../../components/FavButton.astro';
+import LineChart from '../../../components/LineChart.astro';
+import { separation } from '../../../lib/conjunctions';
+import { moonPath } from '../../../lib/moon';
 import * as A from 'astronomy-engine';
 import { eventsForYear, solarEclipses, lunarEclipses, toJSON, type SkyEvent } from '../../../lib/events';
 import { eventName, fmtDate, fmtTime, fmtLat, fmtLon, fmtMinutes, bodyName, listJoin } from '../../../lib/format';
@@ -114,15 +118,48 @@ const sky: { target: string; time: string; caption: string } | null =
   : e.type === 'lunar' ? { target: 'Moon', time: iso, caption: es ? 'La Luna en el instante del máximo, desde tu ubicación' : 'The Moon at maximum, from your location' }
   : null;
 
+/**
+ * Gráficos (calculados al compilar):
+ * - Lluvia: perfil de actividad ±5 días (modelo exponencial de la IMO) y fase de la Luna cada noche.
+ * - Conjunción: separación angular alrededor del máximo.
+ */
+const DAY = 86400000;
+const shortDay = (d: Date) => new Intl.DateTimeFormat(es ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(d);
+let meteorChart: { points: { x: number; y: number; xLabel: string; yLabel: string }[]; moons: { label: string; illum: number; angle: number }[]; mark: number; yTicks: number[] } | null = null;
+if (e.type === 'meteor') {
+  const lam0 = A.SunPosition(e.peak).elon;
+  const points = [], moons = [];
+  for (let d = -5; d <= 5; d++) {
+    const t = new Date(e.peak.getTime() + d * DAY);
+    const dl = ((A.SunPosition(t).elon - lam0 + 540) % 360) - 180; // Δλ en grados
+    const zhr = m.zhr * Math.pow(10, -(dl < 0 ? m.b : m.b2) * Math.abs(dl));
+    points.push({ x: d, y: zhr, xLabel: shortDay(t), yLabel: `ZHR ${Math.round(zhr)}` });
+    moons.push({ label: shortDay(t), illum: A.Illumination(A.Body.Moon, t).phase_fraction, angle: A.MoonPhase(t) });
+  }
+  const top = Math.max(10, Math.ceil(m.zhr / 25) * 25);
+  meteorChart = { points, moons, mark: 5, yTicks: [0, top / 2, top] };
+}
+let sepChart: { points: { x: number; y: number; xLabel: string; yLabel: string }[]; mark: number; yTicks: number[]; every: number } | null = null;
+if (e.type === 'conjunction') {
+  const moonPair = m.a === 'Moon';
+  const step = moonPair ? 2 * 3600000 : DAY, n = moonPair ? 12 : 12;
+  const points = [];
+  for (let i = -n; i <= n; i++) {
+    const t = new Date(e.peak.getTime() + i * step);
+    const sep = separation(A.Body[m.a as 'Moon'], A.Body[m.b as 'Moon'], t);
+    const xl = moonPair ? `${i >= 0 ? '+' : ''}${i * 2} h` : shortDay(t);
+    points.push({ x: i, y: sep, xLabel: xl, yLabel: `${sep.toFixed(2)}°` });
+  }
+  const top = Math.ceil(Math.max(...points.map((p) => p.y)));
+  sepChart = { points, mark: n, yTicks: [0, top / 2, top], every: moonPair ? 3 : 4 };
+}
+
 const modules = {
   solar: [] as { phase: number; title: string; height?: string }[],
   lunar: [] as { phase: number; title: string; height?: string }[],
   meteor: [
-    { phase: 5, title: es ? 'Curva de actividad alrededor del máximo e interferencia de la Luna.' : 'Activity curve around the peak and Moon interference.', height: '200px' },
   ],
-  conjunction: [
-    { phase: 5, title: es ? 'Gráfico de separación día a día alrededor del máximo.' : 'Day-by-day separation chart around the peak.', height: '160px' },
-  ],
+  conjunction: [] as { phase: number; title: string; height?: string }[],
   alignment: [] as { phase: number; title: string; height?: string }[],
 }[e.type];
 ---
@@ -132,6 +169,7 @@ const modules = {
     <p class="mono dim"><a href={href(lang, 'events')}>← {t('nav.events')}</a></p>
     <h1>{name}</h1>
     <p class="date mono accent">{fmtDate(lang, e.peak)}</p>
+    <FavButton lang={lang} event={raw} />
   </section>
   <section class="wrap body">
     <dl class="facts">
@@ -182,6 +220,37 @@ const modules = {
           <figcaption class="label">{es ? 'La eclíptica desplegada: distancia de cada planeta al Sol (este a la izquierda)' : 'The ecliptic unrolled: each planet’s distance from the Sun (east to the left)'}</figcaption>
         </figure>
       )}
+      {meteorChart && (
+        <LineChart
+          title={es ? 'Actividad esperada (ZHR) alrededor del máximo' : 'Expected activity (ZHR) around the peak'}
+          points={meteorChart.points} mark={meteorChart.mark} yTicks={meteorChart.yTicks} xTickEvery={2}
+          note={es ? 'Perfil aproximado (modelo exponencial de la IMO). La ZHR supone cielo perfecto con el radiante en el cénit: en la práctica se ven bastantes menos.' : 'Approximate profile (IMO exponential model). ZHR assumes a perfect sky with the radiant overhead; in practice you will see far fewer.'}
+        />
+      )}
+      {meteorChart && (
+        <figure class="moons">
+          <figcaption class="label">{es ? 'La Luna esas noches: cuanto más llena, menos meteoros débiles se ven' : 'The Moon on those nights: the fuller it is, the fewer faint meteors you see'}</figcaption>
+          <div class="moon-row">
+            {meteorChart.moons.map((mo, i) => (
+              <div class={i === 5 ? 'peak' : ''}>
+                <svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true">
+                  <circle cx="50" cy="50" r="46" fill="var(--ink-2)" stroke="var(--rule)" />
+                  <path d={moonPath(mo.angle)} fill="var(--paper)" />
+                </svg>
+                <span class="mono">{Math.round(mo.illum * 100)}%</span>
+                <span class="mono dim">{mo.label}</span>
+              </div>
+            ))}
+          </div>
+        </figure>
+      )}
+      {sepChart && (
+        <LineChart
+          title={es ? 'Separación entre ambos (grados)' : 'Separation between them (degrees)'}
+          points={sepChart.points} mark={sepChart.mark} yTicks={sepChart.yTicks} xTickEvery={sepChart.every}
+          yFormat={(v: number) => `${v}°`}
+        />
+      )}
       {modules.map((b) => <Blueprint lang={lang} phase={b.phase} title={b.title} height={b.height} />)}
     </div>
   </section>
@@ -200,6 +269,10 @@ const modules = {
   .note { margin-top: 20px; font-size: 0.8125rem; }
   .warn { margin-top: 24px; padding: 12px 0 0 14px; border-left: 2px solid var(--signal); color: var(--signal); font-size: 0.875rem; }
   .blocks { display: grid; gap: 24px; align-content: start; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .moons { margin: 0; border: 1px solid var(--rule); padding: 16px; }
+  .moon-row { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; margin-top: 12px; overflow-x: auto; }
+  .moon-row div { display: grid; justify-items: center; gap: 4px; font-size: 0.625rem; padding: 6px 0; }
+  .moon-row .peak { border: 1px solid var(--amber); }
   .diagram { margin: 0; border: 1px solid var(--rule); padding: 16px; }
   .diagram svg { width: 100%; max-height: 420px; display: block; }
   .diagram figcaption { margin-top: 12px; }

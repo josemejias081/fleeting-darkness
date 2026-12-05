@@ -34,6 +34,10 @@ al actualizar a Node 22 se puede subir.
 | `src/components/LunarEclipse.astro` | Diagrama, contactos y globo de visibilidad del eclipse lunar. |
 | `scripts/build-eclipse-atlas.ts` | Genera `public/data/eclipse-atlas.json` (`npm run data:atlas`). |
 | `scripts/build-sky-data.py` | Regenera `public/data/sky.json` desde d3-celestial (BSD-3). |
+| `src/lib/favorites.ts` | Favoritos en `localStorage` y generación de `.ics` (RFC 5545). |
+| `src/lib/visibility.ts` | ¿Se ve este fenómeno desde un lugar? (criterios documentados en el archivo). |
+| `src/components/LineChart.astro` | Gráfico de línea SVG con tooltip y tabla accesible. |
+| `src/pages/[lang]/search.astro` | Buscador global de fenómenos y objetos (`?q=`). |
 | `src/data/cities.json` | Ciudades del selector, con zona horaria. |
 | `src/pages/data/events/[year].json.ts` | Genera un JSON por año (2020–2035) al compilar. |
 | `src/lib/format.ts` | Fechas, coordenadas y nombres en cada idioma. |
@@ -85,6 +89,7 @@ datos de Hipparcos y la IAU). Para regenerarlo, ver la cabecera de
 2. ✅ Conjunciones, alineaciones, "esta noche" con salida/puesta y ubicación
 3. ✅ Planetario interactivo y vistas del cielo en las fichas
 4. ✅ Eclipses: mapa con franja, animación de la sombra, atlas 2000–2100
-5. Buscador avanzado, "Mi cielo", exportar a calendario
+5. ✅ Buscador global, "Mi cielo" (favoritos), exportar a calendario (.ics),
+   filtro "visible desde mi ubicación" y gráficas de actividad/separación
 6. Noticias diarias (GitHub Actions + Spaceflight News API + DeepL)
 7. Accesibilidad, rendimiento y publicación en Cloudflare Pages

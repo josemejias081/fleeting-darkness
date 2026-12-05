@@ -1,0 +1,147 @@
+---
+/**
+ * Buscador global: fenómenos (eclipses 2000–2100, lluvias, conjunciones y
+ * alineaciones 2020–2035) y objetos del cielo (planetas, estrellas,
+ * constelaciones). Entiende años: "eclipse total 2045", "perseidas 2028",
+ * "venus jupiter".
+ * La consulta se guarda en la URL (?q=) para poder compartirla.
+ */
+import Base from '../../layouts/Base.astro';
+import Chapter from '../../components/Chapter.astro';
+import { useT, href, langPaths, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const es = lang === 'es';
+const L = {
+  placeholder: es ? 'Prueba: eclipse total 2045 · perseidas 2028 · venus júpiter · orión' : 'Try: total eclipse 2045 · perseids 2028 · venus jupiter · orion',
+  events: es ? 'Fenómenos' : 'Events',
+  sky: es ? 'En el cielo' : 'In the sky',
+  none: es ? 'Sin resultados. Prueba con otra palabra o quita el año.' : 'No results. Try another word or drop the year.',
+  loading: es ? 'Cargando datos…' : 'Loading data…',
+  more: es ? 'resultados; se muestran los primeros' : 'results; showing the first',
+  open: es ? 'Ver en el planetario' : 'View in the planetarium',
+  kinds: { planet: es ? 'Sistema Solar' : 'Solar System', star: es ? 'Estrella' : 'Star', constellation: es ? 'Constelación' : 'Constellation', radiant: es ? 'Radiante' : 'Radiant' },
+  bodies: Object.fromEntries(['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'].map((b) => [b, t(`body.${b}` as any)])),
+  types: Object.fromEntries(['solar', 'lunar', 'meteor', 'conjunction', 'alignment'].map((k) => [k, t(`type.${k}` as any)])),
+  // Sinónimos para que la búsqueda entienda ambos idiomas y términos comunes
+  synonyms: { solar: 'sol eclipse solar sun', lunar: 'luna eclipse lunar moon', meteor: 'lluvia estrellas meteoros fugaces meteor shower', conjunction: 'conjuncion conjunction encuentro', alignment: 'alineacion desfile planetas alignment parade', total: 'total totalidad', annular: 'anular anillo annular ring', partial: 'parcial partial', penumbral: 'penumbral' },
+};
+---
+<Base lang={lang} title={es ? 'Buscar' : 'Search'} description={L.placeholder} section="">
+  <section class="wrap head">
+    <Chapter num={0} label={es ? 'Buscar' : 'Search'} />
+    <label class="visually-hidden" for="gq">{L.placeholder}</label>
+    <input id="gq" type="search" placeholder={L.placeholder} autocomplete="off" autofocus />
+    <p class="label status" id="gstatus">{L.loading}</p>
+  </section>
+  <section class="wrap results" id="gresults" data-l={JSON.stringify(L)} data-ev={href(lang, 'events')} data-sky={href(lang, 'sky')}></section>
+</Base>
+
+<script>
+  import * as A from 'astronomy-engine';
+  import { loadYear } from '../../lib/events-client';
+  import { loadCatalog } from '../../lib/sky/catalog';
+  import { buildIndex } from '../../lib/sky/targets';
+  import { eventName, keyFigure, fmtDate } from '../../lib/format';
+  import type { SkyEvent } from '../../lib/events-types';
+
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+  const box = document.getElementById('gresults')!;
+  const L = JSON.parse(box.dataset.l!);
+  const input = document.getElementById('gq') as HTMLInputElement;
+  const status = document.getElementById('gstatus')!;
+  const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  // ---------- Datos ----------
+  const events: { e: SkyEvent; text: string }[] = [];
+  const index = (e: SkyEvent) => {
+    const month = new Intl.DateTimeFormat(lang, { month: 'long', timeZone: 'UTC' }).format(e.peak);
+    const extra = [L.synonyms[e.type], L.synonyms[e.kind] ?? '', e.meta.es, e.meta.en, e.meta.a, e.meta.b, e.meta.planets,
+      ...['a', 'b'].map((k) => (e.meta[k] ? L.bodies[String(e.meta[k])] : '')),
+      ...String(e.meta.planets ?? '').split(',').map((p) => L.bodies[p] ?? '')].join(' ');
+    events.push({ e, text: norm(`${eventName(lang, e)} ${L.types[e.type]} ${month} ${e.peak.getUTCFullYear()} ${extra}`) });
+  };
+
+  async function load() {
+    const seen = new Set<string>();
+    const add = (e: SkyEvent) => { if (!seen.has(e.id)) { seen.add(e.id); index(e); } };
+    // Fenómenos precalculados 2020–2035
+    const years = Array.from({ length: 16 }, (_, i) => 2020 + i);
+    (await Promise.all(years.map(loadYear))).flat().forEach(add);
+    // Eclipses solares 2000–2100 (atlas) y lunares 2000–2100 (calculados aquí)
+    const atlas = await fetch('/data/eclipse-atlas.json').then((r) => r.json());
+    for (const x of atlas.eclipses) add({ id: x.id, type: 'solar', kind: x.kind, peak: new Date(x.peak), meta: { lat: x.lat, lon: x.lon } });
+    let le = A.SearchLunarEclipse(new Date(Date.UTC(2000, 0, 1)));
+    while (le.peak.date.getUTCFullYear() <= 2100) {
+      add({ id: `lunar-${le.peak.date.toISOString().slice(0, 10)}`, type: 'lunar', kind: le.kind, peak: le.peak.date, meta: { penumbral: le.sd_penum, partial: le.sd_partial, total: le.sd_total } });
+      le = A.NextLunarEclipse(le.peak);
+    }
+    events.sort((a, b) => a.e.peak.getTime() - b.e.peak.getTime());
+  }
+
+  let skyIndex: ReturnType<typeof buildIndex> = [];
+
+  // ---------- Búsqueda ----------
+  function run() {
+    const q = input.value.trim();
+    const u = new URL(location.href);
+    q ? u.searchParams.set('q', q) : u.searchParams.delete('q');
+    history.replaceState(null, '', u);
+    if (!q) { box.innerHTML = ''; status.textContent = ''; return; }
+    const tokens = norm(q).split(/\s+/).filter(Boolean);
+    const years = tokens.filter((w) => /^(19|20|21)\d\d$/.test(w)).map(Number);
+    const words = tokens.filter((w) => !/^(19|20|21)\d\d$/.test(w));
+    const now = Date.now();
+    let hits = events.filter(({ e, text }) => (!years.length || years.includes(e.peak.getUTCFullYear())) && words.every((w) => text.includes(w)));
+    // Sin año: primero lo que viene, luego lo pasado
+    if (!years.length) hits = [...hits.filter((h) => h.e.peak.getTime() >= now), ...hits.filter((h) => h.e.peak.getTime() < now).reverse()];
+    const skyHits = words.length ? skyIndex.filter((i) => words.every((w) => i.norm.includes(w))).slice(0, 8) : [];
+
+    const shown = hits.slice(0, 60);
+    let html = '';
+    if (shown.length) {
+      html += `<h2>${L.events} <span class="label">${hits.length > shown.length ? `${hits.length} ${L.more} ${shown.length}` : hits.length}</span></h2>
+        <div class="table-scroll"><table class="ledger"><tbody>${shown.map(({ e }) => `<tr data-href="${box.dataset.ev}${e.id}/">
+          <td class="mono">${fmtDate(lang, e.peak)}</td><td><span class="tag" data-type="${e.type}">${esc(L.types[e.type])}</span></td>
+          <td><a href="${box.dataset.ev}${e.id}/">${esc(eventName(lang, e))}</a></td><td class="mono dim">${esc(keyFigure(lang, e))}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+    if (skyHits.length) {
+      html += `<h2>${L.sky}</h2><ul class="sky">${skyHits.map((i) => `<li><a href="${box.dataset.sky}?q=${encodeURIComponent(i.q)}">${esc(i.label)}</a> <span class="label">${esc(i.kind)}</span> <span class="dim">· ${L.open} →</span></li>`).join('')}</ul>`;
+    }
+    box.innerHTML = html || `<p class="dim">${L.none}</p>`;
+    status.textContent = '';
+  }
+
+  box.addEventListener('click', (ev) => {
+    const tr = (ev.target as HTMLElement).closest<HTMLElement>('tr[data-href]');
+    if (tr && !(ev.target as HTMLElement).closest('a')) location.href = tr.dataset.href!;
+  });
+
+  Promise.all([load(), loadCatalog().then((c) => { skyIndex = buildIndex(c, lang, L.bodies, L.kinds); })]).then(() => {
+    status.textContent = '';
+    input.value = new URLSearchParams(location.search).get('q') ?? '';
+    run();
+    let timer = 0;
+    input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 120); });
+  });
+</script>
+
+<style>
+  .head { margin-top: 40px; }
+  input {
+    width: 100%; font: 300 clamp(1.5rem, 4vw, 2.5rem) var(--serif); color: var(--paper);
+    background: transparent; border: 0; border-bottom: 1px solid var(--paper); padding: 10px 0; border-radius: 0;
+  }
+  input::placeholder { color: var(--paper-dim); }
+  input:focus { outline: none; border-bottom-color: var(--amber); }
+  .status { margin-top: 12px; min-height: 1em; }
+  .results { margin-top: 32px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .results :global(h2) { display: flex; gap: 16px; align-items: baseline; margin-top: 24px; }
+  .results :global(.table-scroll) { overflow-x: auto; }
+  .results :global(.ledger) { min-width: 600px; }
+  .results :global(.sky) { list-style: none; padding: 0; margin: 0; }
+  .results :global(.sky li) { padding: 10px 0; border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+</style>
