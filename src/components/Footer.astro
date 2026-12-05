@@ -1,20 +1,49 @@
 ---
+/**
+ * Pie de página: marca · fuentes de datos (centradas) · principios.
+ */
 import { useT, type Lang } from '../i18n/ui';
+import { GOATCOUNTER } from '../lib/visits';
 interface Props { lang: Lang }
 const t = useT(Astro.props.lang);
+const es = Astro.props.lang === 'es';
 ---
 <footer class="wrap">
   <hr class="rule" />
   <div class="cols">
     <p class="mono">Fleeting Darkness · {new Date().getUTCFullYear()}</p>
-    <p class="dim">{t('footer.data')}</p>
-    <p class="dim">{t('footer.built')}</p>
+    <p class="dim data">{t('footer.data')}</p>
+    <div class="built">
+      <p class="dim">{t('footer.built')}</p>
+      <!-- Solo la cifra, discreta; el texto completo queda para lectores de pantalla -->
+      <p class="visits mono" data-visits hidden>
+        <span class="visually-hidden">{es ? 'Visitas totales:' : 'Total visits:'}</span>
+        <span aria-hidden="true">№ </span><span data-n></span>
+      </p>
+    </div>
   </div>
 </footer>
+
+<!-- Contador sin cookies (GoatCounter): registra la visita -->
+<script is:inline async data-goatcounter={`${GOATCOUNTER}/count`} src="https://gc.zgo.at/count.js"></script>
+<script>
+  import { showVisits } from '../lib/visits';
+  const el = document.querySelector<HTMLElement>('[data-visits]');
+  if (el) showVisits(el);
+</script>
 
 <style>
   footer { margin-top: 96px; padding-bottom: 32px; font-size: 0.8125rem; }
   .cols { display: grid; gap: 8px 32px; padding-top: 16px; }
-  @media (min-width: 800px) { .cols { grid-template-columns: auto 1fr auto; } }
+  @media (min-width: 800px) {
+    /* Laterales del mismo ancho para que el bloque central quede centrado de verdad */
+    .cols { grid-template-columns: 1fr minmax(0, 2fr) 1fr; align-items: center; }
+    .data { text-align: center; }
+    .built { text-align: right; }
+  }
+  .data { font-size: 0.75rem; line-height: 1.6; }
+  .built { display: grid; gap: 4px; }
+  .visits { font-size: 0.6875rem; letter-spacing: 0.08em; color: var(--paper-dim); font-variant-numeric: tabular-nums; }
+  .visits[hidden] { display: none; }
   p { margin: 0; }
 </style>

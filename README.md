@@ -95,6 +95,13 @@ En local las claves pueden ir en un archivo `.env` (ver `.env.example`; nunca se
   internas pasan por `withBase()` (`src/lib/base.ts`). Para compilar en local
   con esa ruta: `BASE_PATH=/fleeting-darkness npm run build`.
 
+## Contador de visitas
+- GoatCounter (`fleeting-darkness.goatcounter.com`): sin cookies, no identifica
+  a nadie. Script en `src/components/Footer.astro`, lógica en `src/lib/visits.ts`.
+- El pie muestra solo la cifra total. Requiere en GoatCounter: Settings →
+  "Allow adding visitor counts on your website". Si no está activo, no se muestra.
+- No cuenta las visitas desde `localhost`.
+
 ## Enlazar al planetario
 `/es/sky/?q=OBJETIVO&t=HORA&fov=GRADOS`
 - `q`: `Jupiter`, `Moon`, `star:Sirius`, `con:Ori`, `radiant:PER`, `group:Venus,Jupiter`
