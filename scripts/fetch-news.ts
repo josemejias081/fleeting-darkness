@@ -53,13 +53,26 @@ interface NewsFile { updated: string; apod: Apod | null; items: NewsItem[] }
 
 // ---------- Utilidades ----------
 const hash = (s: string) => createHash('sha1').update(s).digest('hex').slice(0, 12);
-const decode = (s: string) => s
-  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-  .replace(/<[^>]+>/g, ' ')
+/** Convierte entidades HTML (&lt; &amp; &#8217;…) en caracteres. */
+const entities = (s: string) => s
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-  .replace(/&quot;/g, '"').replace(/&apos;|&#039;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
-  .replace(/\s+/g, ' ').trim();
+  .replace(/&quot;/g, '"').replace(/&apos;|&#039;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+
+/**
+ * HTML → texto plano. Algunos RSS (NOIRLab, ESA/Webb) envían el HTML escapado
+ * (&lt;img …&gt;): por eso primero convertimos entidades y LUEGO quitamos
+ * etiquetas, dos veces por si venía doblemente escapado.
+ */
+const decode = (s: string) => {
+  let t = s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  for (let i = 0; i < 2; i++) t = entities(t).replace(/<[^>]*>/g, ' ');
+  return t.replace(/\s+/g, ' ').trim();
+};
+
+/** "Photo Release: X" / "Science Release: X" → "X" (prefijos de las notas de prensa) */
+const stripPrefix = (t: string) => t.replace(/^(Photo|Science|Organi[sz]ation|Image|Picture of the Week|Announcement)\s+Release:\s*/i, '');
+
 /** Quita coletillas de WordPress ("The post X appeared first on Y.") y recorta. */
 const clean = (s: string) => s.replace(/\s*The post .{0,300}? appeared first on .+$/i, '').replace(/\s*\[(…|\.\.\.)\]\s*$/, '…').trim();
 const clip = (s: string, n = SUMMARY_MAX) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)) + '…');
@@ -105,7 +118,7 @@ async function rss(url: string, source: string): Promise<NewsItem[]> {
       const paras = [...tag('content:encoded').matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => decode(m[1])).filter((p) => p.length > 80 && !/appeared first on/i.test(p));
       summary = paras[0] ?? '';
     }
-    const title = decode(tag('title'));
+    const title = stripPrefix(decode(tag('title')));
     return {
       id: hash(link), url: link, source, published: new Date(decode(tag('pubDate'))).toISOString(),
       title, summary: clip(clean(summary)), topic: astro(classify(`${title} ${summary}`)),
@@ -197,6 +210,14 @@ async function translate(texts: string[]): Promise<(string | undefined)[]> {
 // ---------- Principal ----------
 async function main() {
   const prev: NewsFile = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : { updated: '', apod: null, items: [] };
+  // Repasamos lo ya guardado con la limpieza actual; si algo cambia, se retraduce
+  for (const it of prev.items) {
+    const title = stripPrefix(decode(it.title)), summary = clip(clean(decode(it.summary)));
+    if (title !== it.title || summary !== it.summary) {
+      Object.assign(it, { title, summary });
+      delete it.title_es; delete it.summary_es; delete it.tr;
+    }
+  }
   const known = new Map(prev.items.map((i) => [i.id, i]));
 
   const sources: [string, Promise<NewsItem[]>][] = [
@@ -215,7 +236,12 @@ async function main() {
   }
 
   // Fusionar: lo ya conocido conserva su traducción
-  for (const it of fresh) if (!known.has(it.id)) known.set(it.id, it);
+  // Lo nuevo se añade; lo conocido conserva su traducción salvo que el texto
+  // original haya cambiado (p. ej. tras mejorar la limpieza), y entonces se retraduce.
+  for (const it of fresh) {
+    const old = known.get(it.id);
+    if (!old || old.title !== it.title || old.summary !== it.summary) known.set(it.id, it);
+  }
   const cutoff = Date.now() - KEEP_DAYS * 86400000;
   let items = [...known.values()]
     .filter((i) => new Date(i.published).getTime() > cutoff)

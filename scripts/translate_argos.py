@@ -49,8 +49,9 @@ def ensure_model():
                         fh.write(z.read(name))
 
 
-# Frases: cortamos tras . ! ? seguidos de espacio y mayúscula (evita "Dr. Smith" casi siempre)
-SENT = re.compile(r"(?<=[.!?…])\s+(?=[A-Z0-9\"“(])")
+# Frases: cortamos tras . ! ? seguidos de espacio y mayúscula, salvo iniciales
+# ("Vera C. Rubin", "U.S. Navy") y abreviaturas comunes ("Dr.", "St.", "Mt.")
+SENT = re.compile(r"(?<=[.!?…])(?<!\b[A-Z]\.)(?<!\bDr\.)(?<!\bSt\.)(?<!\bMt\.)(?<!\bvs\.)\s+(?=[A-Z0-9\"“(])")
 
 
 def main():

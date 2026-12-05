@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:21:43.528Z",
+ "updated": "2026-12-05T14:10:54.199Z",
  "apod": {
   "date": "2026-12-05",
   "title": "MESSENGER's First Day",
@@ -204,7 +204,7 @@
    "summary": "Dr. Lori Glaze, associate administrator for the Human Spaceflight Mission Directorate (HSMD) at NASA Headquarters in Washington, will retire, effective Thursday, Dec. 31. She has served the agency for more than 19 years. Glaze has led NASA’s human spaceflight endeavors during a…",
    "topic": "solar-system",
    "title_es": "NASA Head of Human Spaceflight Lori Glaze to Retire After 19 Years",
-   "summary_es": "Dr. Lori Glaze, administrador asociado de la Dirección de la Misión del Espacio Humano (HSMD) en la sede de la NASA en Washington, se jubilará, a partir del jueves, diciembre. 31. Ha prestado servicio a la agencia durante más de 19 años. Glaze ha liderado los esfuerzos humanos de la...",
+   "summary_es": "El Dr. Lori Glaze, administrador asociado de la Dirección de la Misión del Espacio Humano (HSMD) en la sede de la NASA en Washington, se jubilará, efectivo el jueves, diciembre. 31. Ha prestado servicio a la agencia durante más de 19 años. Glaze ha liderado los esfuerzos humanos de la...",
    "tr": "argos"
   },
   {
@@ -336,7 +336,7 @@
    "summary": "The rectangular grid that covers portions of the U.S. Great Plains region is partly the result of the Homestead Act of 1862.",
    "topic": "other",
    "title_es": "EE.UU. Primera Homestead Claim",
-   "summary_es": "La cuadrícula rectangular que cubre porciones de EE.UU. La región de Grandes Llanuras es en parte el resultado de la Ley de Homestead de 1862.",
+   "summary_es": "La cuadrícula rectangular que cubre porciones de la región U.S. Great Plains es en parte el resultado de la Ley de Homestead de 1862.",
    "tr": "argos"
   },
   {
@@ -500,11 +500,11 @@
    "url": "http://noirlab.edu/public/news/noirlab2630/",
    "source": "NOIRLab",
    "published": "2026-12-01T21:30:00.000Z",
-   "title": "Organization Release: Exploring the Hidden Universe",
-   "summary": "<img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/exploring-the-hidden-universe.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"Exploring the Hidden Universe\" />The night sky holds far more than our eyes can see. Stars emerge inside clouds of dust, stellar…",
+   "title": "Exploring the Hidden Universe",
+   "summary": "The night sky holds far more than our eyes can see. Stars emerge inside clouds of dust, stellar explosions leave behind extraordinary remnants, and colliding galaxies trigger new generations of stars. Using previously unreleased images from NSF NOIRLab, funded by the U.S.…",
    "topic": "cosmos",
-   "title_es": "Lanzamiento de la Organización: Explorando el Universo Oculto",
-   "summary_es": "■img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/exploring-the-hidden-universe.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"Exploring the Hidden Universe\" / confidencialEl cielo nocturno tiene mucho más de lo que nuestros ojos pueden ver. Las estrellas emergen dentro de nubes de polvo, estelares...",
+   "title_es": "Explorando el Universo Oculto",
+   "summary_es": "El cielo nocturno tiene mucho más de lo que nuestros ojos pueden ver. Las estrellas emergen dentro de las nubes de polvo, las explosiones estelares dejan atrás restos extraordinarios, y las galaxias colisionantes desencadenan nuevas generaciones de estrellas. Usando imágenes previamente no publicadas de NSF NOIRLab, financiadas por EE.UU....",
    "tr": "argos"
   },
   {
@@ -620,11 +620,11 @@
    "url": "http://noirlab.edu/public/news/noirlab2629/",
    "source": "NOIRLab",
    "published": "2026-11-23T16:00:00.000Z",
-   "title": "Photo Release: Dark Energy Camera Captures the Betta Fish Nebula Swimming Through Space",
-   "summary": "<img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2629a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"DECam captures Betta Fish Nebula\" />Wispy blue ribbons of stellar matter float deep in the cosmos, appearing like the waving tails of betta fish. This…",
+   "title": "Dark Energy Camera Captures the Betta Fish Nebula Swimming Through Space",
+   "summary": "Wispy blue ribbons of stellar matter float deep in the cosmos, appearing like the waving tails of betta fish. This stunning snapshot features the best, most detailed view of supernova remnant SNR G295.5+09.7 to date. It was captured by the U.S. Department of Energy-fabricated…",
    "topic": "cosmos",
-   "title_es": "Photo Release: La cámara de energía oscura captura la nebulosa de peces Betta Nadando a través del espacio",
-   "summary_es": "יimg src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2629a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"DECam captura Betta Fish Nebula\" / prendas azules de la materia estelar flotando profundo en la cola cosmos Esto...",
+   "title_es": "Cámara de Energía Oscura captura la Nebulosa de Pesca de Betta Nadando a través del espacio",
+   "summary_es": "Las cintas azules brillantes de la materia estelar flotan profundamente en el cosmos, apareciendo como las colas onduladas de los peces betta. Esta impresionante instantánea cuenta con la mejor vista, más detallada de los restos de supernova SNR G295.5+09.7 hasta la fecha. Fue capturado por el Departamento de Energía de Estados Unidos...",
    "tr": "argos"
   },
   {
@@ -632,11 +632,11 @@
    "url": "https://esawebb.org/news/weic2624/",
    "source": "ESA/Webb",
    "published": "2026-11-23T15:00:00.000Z",
-   "title": "Science Release: Webb shows how supernova dust chronicles star evolution",
-   "summary": "<img src=\"https://www.esawebb.org/media/archives/images/newsmini/weic2624a.jpg\" style=\"text-align: left; margin-left: 4px; margin-right: 4px; border: none;\" alt=\"Cassiopeia A (MIRI image)\"/>The NASA/ESA/CSA James Webb Space Telescope captured the mid-infrared light of Cassiopeia…",
+   "title": "Webb shows how supernova dust chronicles star evolution",
+   "summary": "The NASA/ESA/CSA James Webb Space Telescope captured the mid-infrared light of Cassiopeia A (Cas A), one of the most well-studied supernova remnants, to characterise its dust. Astronomers used Webb’s detailed observations to gain new insights into shell mergers, a process that…",
    "topic": "cosmos",
-   "title_es": "Comunicado de la Ciencia: Webb muestra cómo la supernova del polvo crónica la evolución estrella",
-   "summary_es": "opeimg src=\"https://www.esawebb.org/media/archives/images/newsmini/weic2624a.jpg\" style=\"text-align: left; margin-left: 4px; margin-right: 4px; border: none;\" alt=\"Cassiopeia Afra image)\"/The James captured-ESA",
+   "title_es": "Webb muestra cómo supernova polvo crónica la evolución estrella",
+   "summary_es": "El telescopio espacial de la NASA/ESA/CSA James Webb capturó la luz de medio infrarrojo de Cassiopeia A (Cas A), uno de los restos de supernova más bien estudiados, para caracterizar su polvo. Los astrónomos utilizaron las observaciones detalladas de Webb para obtener nuevos conocimientos sobre las fusiones de conchas, un proceso que...",
    "tr": "argos"
   },
   {
@@ -644,11 +644,11 @@
    "url": "http://noirlab.edu/public/news/noirlab2628/",
    "source": "NOIRLab",
    "published": "2026-11-12T21:23:32.000Z",
-   "title": "Photo Release: NSF NOIRLab-operated Facilities Capture Brightening Nearby Supernova",
-   "summary": "<img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2628a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"Gemini South captures supernova SN 2026ahvu\" />Newly discovered supernova SN 2026ahvu in the nearby spiral galaxy NGC 1433 bedazzles new images from the…",
+   "title": "NSF NOIRLab-operated Facilities Capture Brightening Nearby Supernova",
+   "summary": "Newly discovered supernova SN 2026ahvu in the nearby spiral galaxy NGC 1433 bedazzles new images from the Dark Energy Camera and the International Gemini Observatory. Caught early and still approaching its expected maximum brightness, SN 2026ahvu gives astronomers a valuable…",
    "topic": "cosmos",
-   "title_es": "Photo Release: NSF NOIRLab-operated Facilities Capture Brightening Near Supernova",
-   "summary_es": "Identificar src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2628a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"Gemini South captura supernova SN 2026ahvu\" / Nuevamente descubierta supernova SN 2026ahvuxy",
+   "title_es": "NSF NOIRLab-operated Facilities Capture Brightening Near Supernova",
+   "summary_es": "Nuevamente descubierta supernova SN 2026ahvu en la cercana galaxia espiral NGC 1433 bedazzles nuevas imágenes de la Cámara de Energía Oscura y el Observatorio Internacional de Gemini. Atrapado temprano y todavía acercándose a su máximo brillo esperado, SN 2026ahvu da a los astrónomos un valioso...",
    "tr": "argos"
   },
   {
@@ -656,11 +656,11 @@
    "url": "http://noirlab.edu/public/news/noirlab2627/",
    "source": "NOIRLab",
    "published": "2026-11-10T18:00:00.000Z",
-   "title": "Science Release: Astronomers Discover Nāpōwawāʻenakaulua, the Oldest Compact Quasar Pair in the Universe",
-   "summary": "<img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2627a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"Artist’s impression of Nāpōwawāʻenakaulua above Maunakea\" />The oldest pair of compact quasars ever observed has been found only 900 million years after…",
+   "title": "Astronomers Discover Nāpōwawāʻenakaulua, the Oldest Compact Quasar Pair in the Universe",
+   "summary": "The oldest pair of compact quasars ever observed has been found only 900 million years after the Big Bang. Scientists say there is no theoretical explanation for how the pair of actively feeding black holes grew so massive at such an early time in the history of the Universe.…",
    "topic": "cosmos",
-   "title_es": "Comunicado científico: Los astrónomos descubren Nāpōwawā'enakaulua, el mayor par de cuásares compactos en el universo",
-   "summary_es": "■img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2627a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"La impresión artística de Nāpōwawā \"enakaulua sobre Maunakea\" / compacta siempre ha sido un par más antiguo.",
+   "title_es": "Los astrónomos descubren Nāpōwawāwāenakaulua, el más antiguo par de quasar compacto en el universo",
+   "summary_es": "El par más antiguo de quasars compactos que se han observado ha sido encontrado sólo 900 millones de años después del Big Bang. Los científicos dicen que no hay explicación teórica para cómo el par de agujeros negros que alimentan activamente creció tan enorme en tan temprano tiempo en la historia del Universo...",
    "tr": "argos"
   },
   {
@@ -668,11 +668,11 @@
    "url": "https://esawebb.org/news/weic2622/",
    "source": "ESA/Webb",
    "published": "2026-10-29T14:00:00.000Z",
-   "title": "Photo Release: Ghostly Cat’s Head Nebula lurks within sight of Hubble and Webb",
-   "summary": "<img src=\"https://www.esawebb.org/media/archives/images/newsmini/weic2622a.jpg\" style=\"text-align: left; margin-left: 4px; margin-right: 4px; border: none;\" alt=\"Cat’s Head Nebula (Hubble WFC3, Webb NIRCam, and Webb MIRI images)\"/>The NASA/ESA Hubble and the NASA/ESA/CSA James…",
+   "title": "Ghostly Cat’s Head Nebula lurks within sight of Hubble and Webb",
+   "summary": "The NASA/ESA Hubble and the NASA/ESA/CSA James Webb Space Telescopes recently stared at an eerie star-forming scene within the Carina Nebula, a massive gas and dust cloud located approximately 7,500 light-years away from Earth. The two telescopes offer complementary views of the…",
    "topic": "cosmos",
-   "title_es": "Photo Release: Ghostly Cat’s Head Nebula se acecha ante Hubble y Webb",
-   "summary_es": "Identificar src=\"https://www.esawebb.org/media/archives/images/newsmini/weic2622a.jpg\" style=\"text-align: left; margin-left: 4px; margin-right: 4px; border: none;\" alt=\"Cat's Head Nebula (Hubble WFC3, Webb NIRCam)",
+   "title_es": "Nebulosa cabeza de gato fantasmal se acecha a la vista de Hubble y Webb",
+   "summary_es": "Los telescopios espaciales NASA/ESA Hubble y la NASA/ESA/CSA James Webb recientemente miraron a una escena estrepitosa de formación estelar dentro de la Nebula Carina, una nube masiva de gas y polvo situada a unos 7.500 años luz de la Tierra. Los dos telescopios ofrecen vistas complementarias...",
    "tr": "argos"
   },
   {
@@ -680,11 +680,11 @@
    "url": "https://esahubble.org/news/heic2614/",
    "source": "ESA/Hubble",
    "published": "2026-10-29T14:00:00.000Z",
-   "title": "Organisation Release: Ghostly Cat’s Head Nebula lurks within sight of Hubble and Webb",
-   "summary": "<img src=\"http://www.esahubble.org/media/archives/images/newsmini/heic2614a.jpg\" style=\"text-align: left; margin-right: 4px; border: none;\" alt=\"Cat’s Head Nebula (Hubble WFC3, Webb NIRCam, and Webb MIRI images)\" />The NASA/ESA Hubble and the NASA/ESA/CSA James Webb Space…",
+   "title": "Ghostly Cat’s Head Nebula lurks within sight of Hubble and Webb",
+   "summary": "The NASA/ESA Hubble and the NASA/ESA/CSA James Webb Space Telescopes recently stared at an eerie star-forming scene within the Carina Nebula, a massive gas and dust cloud located approximately 7,500 light-years away from Earth. The two telescopes offer complementary views of the…",
    "topic": "cosmos",
-   "title_es": "Lanzamiento de la organización: La cabeza de Cat Fantasma se acecha a la vista de Hubble y Webb",
-   "summary_es": "Identificar src=\"http://www.esahubble.org/media/archives/images/newsmini/heic2614a.jpg\" style=\"text-align: left; margin-right: 4px; border: none;\" alt=\"Cat's Head Nebula (Hubble WFC3, Webb NIRCam, and Webb MIRIES).",
+   "title_es": "Nebulosa cabeza de gato fantasmal se acecha a la vista de Hubble y Webb",
+   "summary_es": "Los telescopios espaciales NASA/ESA Hubble y la NASA/ESA/CSA James Webb recientemente miraron a una escena estrepitosa de formación estelar dentro de la Nebula Carina, una nube masiva de gas y polvo situada a unos 7.500 años luz de la Tierra. Los dos telescopios ofrecen vistas complementarias...",
    "tr": "argos"
   },
   {
@@ -692,11 +692,11 @@
    "url": "http://noirlab.edu/public/news/noirlab2626/",
    "source": "NOIRLab",
    "published": "2026-10-27T18:45:00.000Z",
-   "title": "Science Release: NSF–DOE Vera C. Rubin Observatory Reveals Its First Dwarf Planet Candidate in Our Solar System",
-   "summary": "<img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2626a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"2026 ED138 orbital arc (with annotations)\" />In the outer reaches of our Solar System, beyond the orbit of Pluto, NSF–DOE Vera C. Rubin Observatory has…",
+   "title": "NSF–DOE Vera C. Rubin Observatory Reveals Its First Dwarf Planet Candidate in Our Solar System",
+   "summary": "In the outer reaches of our Solar System, beyond the orbit of Pluto, NSF–DOE Vera C. Rubin Observatory has spotted 2026 ED138 — a large, bright trans-Neptunian object that scientists have identified as a dwarf planet candidate. The observations were announced today by the…",
    "topic": "solar-system",
-   "title_es": "Comunicado científico: NSF–DOE Vera C. Observatorio Rubin revela su primer planeta enano Candidato en nuestro sistema solar",
-   "summary_es": "Identificar src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab26a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"2026 ED138 orbital arc (con anotaciones)\" /SF monedas en los extremos exteriores de nuestro Sistema Solar El Observatorio Rubin tiene...",
+   "title_es": "NSF–DOE Vera C. Observatorio Rubin revela su primer candidato del planeta enano en nuestro sistema solar",
+   "summary_es": "En los extremos exteriores de nuestro Sistema Solar, más allá de la órbita de Plutón, NSF–DOE Vera C. Rubin Observatorio ha observado 2026 ED138 — un objeto trans-neptuniano grande y brillante que los científicos han identificado como un candidato planeta enano. Las observaciones fueron anunciadas hoy por...",
    "tr": "argos"
   },
   {
@@ -716,11 +716,11 @@
    "url": "http://noirlab.edu/public/news/noirlab2625/",
    "source": "NOIRLab",
    "published": "2026-10-22T16:00:00.000Z",
-   "title": "Photo Release: Seagull Nebula Through the Eyes of NSF–DOE Vera C. Rubin Observatory Commissioning Camera",
-   "summary": "<img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2625a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"Seagull Nebula captured by NSF–DOE Vera C. Rubin Observatory ComCam\" />Two years ago this month, NSF–DOE Vera C. Rubin Observatory’s engineering test…",
+   "title": "Seagull Nebula Through the Eyes of NSF–DOE Vera C. Rubin Observatory Commissioning Camera",
+   "summary": "Two years ago this month, NSF–DOE Vera C. Rubin Observatory’s engineering test camera, named the LSST Commissioning Camera (ComCam), began capturing images of the sky to prepare for the revolutionary Legacy Survey of Space and Time, which began earlier this year. This image…",
    "topic": "cosmos",
-   "title_es": "Photo Release: Seagull Nebula Through the Eyes of NSF–DOE Vera C. Cámara de Comisión del Observatorio Rubin",
-   "summary_es": "■img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2625a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"Seagull Nebula capturado por NSF–DOE Vera C. Observatorio Rubin ComCam\" / ConfíaHace dos años este mes, NSF–DOE Vera C. Prueba de ingeniería del Observatorio Rubin...",
+   "title_es": "Nebulosa de gaviota a través de los ojos de NSF–DOE Vera C. Rubin Observatorio Comisión Cámara",
+   "summary_es": "Hace dos años este mes, la cámara de pruebas de ingeniería del Observatorio NSF–DOE Vera C. Rubin, llamada Cámara de Comisión LSST (ComCam), comenzó a capturar imágenes del cielo para prepararse para la encuesta revolucionaria de Legacy sobre el espacio y el tiempo, que comenzó a principios de este año. Esta imagen...",
    "tr": "argos"
   },
   {
@@ -728,11 +728,11 @@
    "url": "http://noirlab.edu/public/news/noirlab2623/",
    "source": "NOIRLab",
    "published": "2026-10-13T20:52:57.000Z",
-   "title": "Organization Release: NSF Kitt Peak National Observatory Welcomes Local Community to Tohono O’odham Nation Open Night",
-   "summary": "<img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2623a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"Elders dancing with staff during the 2026 Tohono O’odham Nation Open Night\" />More than 90 NSF NOIRLab volunteers welcomed visitors from the Tohono…",
+   "title": "NSF Kitt Peak National Observatory Welcomes Local Community to Tohono O’odham Nation Open Night",
+   "summary": "More than 90 NSF NOIRLab volunteers welcomed visitors from the Tohono O’odham Nation to NSF Kitt Peak National Observatory to enjoy an evening of cultural performances and educational activities.",
    "topic": "cosmos",
-   "title_es": "Comunicado de la Organización: NSF Kitt Peak Observatorio Nacional da la bienvenida a la comunidad local a Tohono O'odham Nación Noche Abierta",
-   "summary_es": "■img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2623a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"Elders dance with staff during the 2026 Tohono O'odham Nation Open Night\" / Más de 90 voluntarios NOIR",
+   "title_es": "NSF Kitt Peak National Observatory da la bienvenida a la comunidad local a Tohono O'odham Nation Open Night",
+   "summary_es": "Más de 90 voluntarios del NSF NOIRLab dieron la bienvenida a visitantes de la Nación Tohono O’odham al Observatorio Nacional Kitt Peak para disfrutar de una velada de actuaciones culturales y actividades educativas.",
    "tr": "argos"
   },
   {
@@ -740,11 +740,11 @@
    "url": "https://esawebb.org/news/weic2621/",
    "source": "ESA/Webb",
    "published": "2026-10-08T18:00:00.000Z",
-   "title": "Science Release: Webb measures distance to farthest fast radio burst, suggesting origin",
-   "summary": "<img src=\"https://www.esawebb.org/media/archives/images/newsmini/weic2621a.jpg\" style=\"text-align: left; margin-left: 4px; margin-right: 4px; border: none;\" alt=\"FRB 20240304B (NIRCam image)\"/>First discovered in 2007, fast radio bursts are enigmatic, millisecond-long flashes of…",
+   "title": "Webb measures distance to farthest fast radio burst, suggesting origin",
+   "summary": "First discovered in 2007, fast radio bursts are enigmatic, millisecond-long flashes of radio emission from the distant Universe. Their origin remains uncertain, particularly since most are seen once and never again. Astronomers using the NASA/ESA/CSA James Webb Space Telescope…",
    "topic": "cosmos",
-   "title_es": "Comunicado científico: Webb mide la distancia a la radio rápida más lejana, sugiriendo el origen",
-   "summary_es": "&lt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; &gt; , &gt; &gt; &gt; &gt; &gt; &gt; &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt; , &gt;",
+   "title_es": "Webb mide la distancia a la explosión de radio rápida más lejana, sugiriendo origen",
+   "summary_es": "Primero descubierta en 2007, las ráfagas rápidas de radio son flashes enigmáticos, millisecond-long de emisión de radio del Universo distante. Su origen sigue siendo incierto, sobre todo porque la mayoría se ve una y nunca más. Los astrónomos usando el telescopio espacial NASA/ESA/CSA James Webb...",
    "tr": "argos"
   },
   {
@@ -752,11 +752,11 @@
    "url": "http://noirlab.edu/public/news/noirlab2624/",
    "source": "NOIRLab",
    "published": "2026-10-06T16:00:00.000Z",
-   "title": "Photo Release: Gemini North Reveals Pearl-Like Knots in the Remnant of a Supernova Witnessed in the Year 1181",
-   "summary": "<img src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2624a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"Supernova remnant Pa 30\" />The Gemini North telescope located on Maunakea in Hawai‘i has revealed the most detailed view yet of Pa 30, the likely…",
+   "title": "Gemini North Reveals Pearl-Like Knots in the Remnant of a Supernova Witnessed in the Year 1181",
+   "summary": "The Gemini North telescope located on Maunakea in Hawai‘i has revealed the most detailed view yet of Pa 30, the likely remnant of the historic supernova seen in the year 1181. The new observations reveal that its famous “firework” filaments are not smooth streaks, but chains of…",
    "topic": "cosmos",
-   "title_es": "Photo Release: Gemini North Reveals Pearl-Like Knots in the Remnant of a Supernova Witnessed in the Year 1181",
-   "summary_es": "יimg src=\"https://storage.noirlab.edu/media/archives/images/newsmini/noirlab2624a.jpg\" border=\"0\" hspace=\"4\" align=\"left\" alt=\"Supernova Rest Pa 30\" / prendaEl telescopio Gemini North situado en Maunakea, probablemente en Hawai, ha revelado la vista más detallada.",
+   "title_es": "Gemini North reveals Pearl-Like Knots in the Remnant of a Supernova Witnessed in the Year 1181",
+   "summary_es": "El telescopio Gemini North situado en Maunakea en Hawai'i ha revelado la vista más detallada de Pa 30, el remanente probable de la supernova histórica vista en el año 1181. Las nuevas observaciones revelan que sus famosos filamentos “fuegos” no son lisas, sino cadenas de...",
    "tr": "argos"
   }
  ]
