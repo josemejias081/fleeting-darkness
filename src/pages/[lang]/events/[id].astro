@@ -10,6 +10,7 @@ import SkyView from '../../../components/SkyView.astro';
 import SolarEclipseMap from '../../../components/SolarEclipseMap.astro';
 import LunarEclipse from '../../../components/LunarEclipse.astro';
 import FavButton from '../../../components/FavButton.astro';
+import LocationPicker from '../../../components/LocationPicker.astro';
 import LineChart from '../../../components/LineChart.astro';
 import { separation } from '../../../lib/conjunctions';
 import { moonPath } from '../../../lib/moon';
@@ -163,7 +164,7 @@ const modules = {
   alignment: [] as { phase: number; title: string; height?: string }[],
 }[e.type];
 ---
-<Base lang={lang} title={`${name} · ${fmtDate(lang, e.peak)}`} description={name} section="events">
+<Base lang={lang} title={`${name} · ${fmtDate(lang, e.peak)}`} description={`${name}, ${fmtDate(lang, e.peak)} (${fmtTime(e.peak)} UTC). ${facts.slice(1, 3).map(([k, v]) => `${k}: ${v}`).join(' · ')}`} section="events">
   <section class="wrap head">
     <Chapter num={4} label={t(`type.${e.type}` as any)} />
     <p class="mono dim"><a href={href(lang, 'events')}>← {t('nav.events')}</a></p>
@@ -180,6 +181,7 @@ const modules = {
       )}
     </dl>
     <div class="blocks">
+      {(e.type === 'solar' || e.type === 'lunar') && <LocationPicker lang={lang} />}
       {e.type === 'solar' && <SolarEclipseMap lang={lang} peak={iso} kind={e.kind} lat={typeof m.lat === 'number' ? m.lat : 0} lon={typeof m.lon === 'number' ? m.lon : 0} />}
       {e.type === 'lunar' && <LunarEclipse lang={lang} peak={iso} kind={e.kind} penumbral={m.penumbral} partial={m.partial} total={m.total} />}
       {sky && <SkyView lang={lang} mode="compact" target={sky.target} time={sky.time} caption={sky.caption} />}

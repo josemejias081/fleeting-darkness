@@ -1,31 +1,220 @@
 ---
-import Stub from '../../components/Stub.astro';
-import { langPaths, type Lang } from '../../i18n/ui';
+/**
+ * 06 — Aprende. Guías breves y glosario, en ES y EN.
+ * Para añadir una guía: un objeto más en `guides` (id, título, párrafos).
+ */
+import Base from '../../layouts/Base.astro';
+import Chapter from '../../components/Chapter.astro';
+import { useT, href, langPaths, type Lang } from '../../i18n/ui';
+
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
-const c = {
-  es: {
-    title: 'Mirar bien el cielo',
-    intro: 'Guías cortas para entender lo que ves y observarlo con seguridad.',
-    features: [
-      'Cómo mirar un eclipse solar sin dañarte la vista (filtros ISO 12312-2).',
-      'Qué es la ZHR y por qué casi nunca verás tantos meteoros.',
-      'Conjunción, alineación, oposición: diferencias con ejemplos animados.',
-      'Glosario: ascensión recta, declinación, magnitud, fecha juliana…',
+const t = useT(lang);
+const es = lang === 'es';
+
+type Guide = { id: string; title: string; lead: string; body: string[]; tips?: string[]; warn?: string; diagram?: 'eclipse' | 'conjunction' };
+const guidesEs: Guide[] = [
+  {
+    id: 'eclipse-seguro', title: 'Cómo mirar un eclipse solar sin dañarte la vista', diagram: 'eclipse',
+    lead: 'El Sol puede quemar la retina en segundos y no duele: el daño se nota horas después y puede ser permanente.',
+    body: [
+      'Durante las fases parciales y anulares hay que usar siempre un filtro solar certificado según la norma ISO 12312-2: gafas de eclipse en buen estado, sin rayas ni agujeros. Las gafas de sol normales, aunque sean muy oscuras, no sirven.',
+      'Prismáticos, telescopios y cámaras concentran la luz: solo con un filtro solar específico colocado delante del objetivo, nunca en el ocular. No mires a través de ellos con las gafas de eclipse puestas: el instrumento las atraviesa.',
+      'Solo durante la totalidad —cuando la Luna tapa el Sol por completo y se ve la corona— puede mirarse sin filtro. En cuanto reaparece el primer punto brillante, vuelve a ponerte las gafas. En un eclipse anular nunca hay totalidad: el anillo siempre exige filtro.',
+      'Una alternativa segura y sencilla es la proyección: un agujero pequeño en una cartulina (o los huecos entre las hojas de un árbol) proyecta pequeñas imágenes del Sol eclipsado en el suelo.',
     ],
-    blocks: [{ phase: 7, title: 'Guías en Markdown con diagramas SVG propios.', height: '360px' }],
+    warn: 'Los eclipses de Luna, en cambio, se pueden mirar a simple vista sin ningún riesgo.',
   },
-  en: {
-    title: 'Looking at the sky properly',
-    intro: 'Short guides to understand what you see and observe it safely.',
-    features: [
-      'How to watch a solar eclipse without harming your eyes (ISO 12312-2 filters).',
-      'What ZHR means and why you will rarely see that many meteors.',
-      'Conjunction, alignment, opposition: the differences, with animated examples.',
-      'Glossary: right ascension, declination, magnitude, Julian date…',
+  {
+    id: 'lluvias', title: 'Lluvias de estrellas: qué esperar de verdad',
+    lead: 'Los meteoros son granos de polvo dejados por un cometa (o un asteroide) que se queman al entrar en la atmósfera a decenas de kilómetros por segundo.',
+    body: [
+      'Todos parecen salir de un mismo punto del cielo, el radiante, que da nombre a la lluvia: las Perseidas parecen venir de Perseo; las Gemínidas, de Géminis. Es un efecto de perspectiva, como las vías del tren que convergen a lo lejos.',
+      'La ZHR (tasa horaria cenital) es una cifra idealizada: los meteoros que vería una persona con el radiante justo encima, un cielo perfectamente oscuro (estrellas de magnitud 6,5) y sin nubes. En la práctica se ven bastantes menos: con el radiante a 30° de altura, la mitad; con contaminación lumínica o Luna llena, muchos menos aún.',
     ],
-    blocks: [{ phase: 7, title: 'Markdown guides with custom SVG diagrams.', height: '360px' }],
+    tips: [
+      'Busca un lugar oscuro, lejos de farolas. Cuanto más oscuro, más meteoros débiles verás.',
+      'Deja que tus ojos se adapten 20–30 minutos. Una sola mirada al móvil lo estropea: usa el modo «Visión nocturna» de esta web, en rojo.',
+      'Túmbate y mira a unos 45° del radiante, no directamente a él: los meteoros allí tienen estelas más largas.',
+      'Las horas después de medianoche suelen ser las mejores: tu lado de la Tierra va «de cara» a la nube de polvo.',
+    ],
   },
-}[lang];
+  {
+    id: 'conjunciones', title: 'Conjunción, alineación y oposición', diagram: 'conjunction',
+    lead: 'Son encuentros aparentes: vistos desde la Tierra, los astros parecen juntarse, aunque en el espacio los separen cientos de millones de kilómetros.',
+    body: [
+      'Conjunción: dos astros se ven muy próximos en el cielo. En este sitio la calculamos como el mínimo de la separación angular real vista desde el centro de la Tierra, y solo incluimos las de menos de 3° (dos planetas) o 1,5° (la Luna y un planeta). Como referencia, tu dedo índice con el brazo estirado tapa aproximadamente 1°.',
+      'Alineación o «desfile de planetas»: varios planetas visibles a la vez en la misma zona del cielo. No forman una línea recta en el espacio; parecen alineados porque todos giran casi en el mismo plano, la eclíptica, y por eso se reparten a lo largo de la misma franja del cielo.',
+      'Oposición: un planeta queda en el lado opuesto al Sol visto desde la Tierra. Sale al ponerse el Sol, se ve toda la noche y está en su punto más cercano y brillante del año.',
+    ],
+  },
+];
+
+const guidesEn: Guide[] = [
+  {
+    id: 'eclipse-seguro', title: 'How to watch a solar eclipse without harming your eyes', diagram: 'eclipse',
+    lead: 'The Sun can burn the retina in seconds, and it does not hurt: the damage shows up hours later and may be permanent.',
+    body: [
+      'During the partial and annular phases always use a solar filter certified to ISO 12312-2: eclipse glasses in good condition, with no scratches or holes. Regular sunglasses, however dark, are not safe.',
+      'Binoculars, telescopes and cameras concentrate the light: use them only with a dedicated solar filter mounted in front of the lens, never at the eyepiece. Do not look through them while wearing eclipse glasses: the instrument will burn through them.',
+      'Only during totality —when the Moon completely covers the Sun and the corona is visible— is it safe to look without a filter. As soon as the first bright point reappears, put the glasses back on. An annular eclipse never reaches totality: the ring always requires a filter.',
+      'A safe and simple alternative is projection: a small hole in a card (or the gaps between tree leaves) projects little images of the eclipsed Sun onto the ground.',
+    ],
+    warn: 'Lunar eclipses, by contrast, are completely safe to watch with the naked eye.',
+  },
+  {
+    id: 'lluvias', title: 'Meteor showers: what to really expect',
+    lead: 'Meteors are grains of dust left by a comet (or asteroid) that burn up as they enter the atmosphere at tens of kilometres per second.',
+    body: [
+      'They all seem to come from one point in the sky, the radiant, which names the shower: the Perseids seem to come from Perseus, the Geminids from Gemini. It is a perspective effect, like railway tracks converging in the distance.',
+      'ZHR (zenithal hourly rate) is an idealised figure: the meteors one person would see with the radiant directly overhead, a perfectly dark sky (stars of magnitude 6.5) and no clouds. In practice you see far fewer: with the radiant 30° high, about half; with light pollution or a full Moon, fewer still.',
+    ],
+    tips: [
+      'Find a dark spot away from streetlights. The darker it is, the more faint meteors you will see.',
+      'Let your eyes adapt for 20–30 minutes. A single glance at your phone ruins it: use this site’s red “Night vision” mode.',
+      'Lie down and look about 45° away from the radiant, not straight at it: meteors there have longer trails.',
+      'The hours after midnight are usually best: your side of the Earth is facing “into” the dust stream.',
+    ],
+  },
+  {
+    id: 'conjunciones', title: 'Conjunction, alignment and opposition', diagram: 'conjunction',
+    lead: 'They are apparent encounters: seen from Earth the objects seem to come together, even though hundreds of millions of kilometres separate them in space.',
+    body: [
+      'Conjunction: two objects appear very close in the sky. Here we compute it as the minimum of the true angular separation seen from Earth’s centre, and only list those under 3° (two planets) or 1.5° (the Moon and a planet). For reference, your index finger at arm’s length covers about 1°.',
+      'Alignment or “planet parade”: several planets visible at once in the same part of the sky. They do not form a straight line in space; they look aligned because they all orbit in nearly the same plane, the ecliptic, so they spread along the same band of sky.',
+      'Opposition: a planet sits on the opposite side of the Sun as seen from Earth. It rises at sunset, is visible all night and is at its closest and brightest of the year.',
+    ],
+  },
+];
+const list = es ? guidesEs : guidesEn;
+
+const glossary: [string, string][] = es ? [
+  ['Altura y acimut', 'Coordenadas del horizonte. Altura: grados sobre el horizonte (90° es el cénit). Acimut: dirección, medida desde el norte hacia el este (90° = este, 180° = sur).'],
+  ['Ascensión recta y declinación (AR, Dec)', 'Coordenadas del cielo, como la longitud y la latitud de la Tierra proyectadas sobre la esfera celeste. La AR se mide en horas (0–24 h).'],
+  ['Eclíptica', 'Camino aparente del Sol a lo largo del año. La Luna y los planetas siempre andan cerca de ella.'],
+  ['Elongación', 'Distancia angular de un astro al Sol. Con menos de unos 12° el brillo solar lo hace invisible.'],
+  ['Magnitud', 'Brillo aparente. Cuanto menor, más brillante: Venus −4, Sirio −1,5, estrellas débiles a simple vista 6.'],
+  ['Umbra, penumbra y antumbra', 'Zonas de la sombra. En la umbra la fuente de luz queda tapada del todo (eclipse total); en la penumbra, en parte (parcial); la antumbra es la prolongación de la umbra más allá de su vértice (eclipse anular).'],
+  ['Eclipse total, anular, parcial e híbrido', 'Total: la Luna tapa el Sol por completo. Anular: la Luna está más lejos y deja un anillo. Parcial: solo tapa una parte. Híbrido: cambia de anular a total a lo largo de su recorrido.'],
+  ['Contactos', 'Instantes que marcan las fases de un eclipse: inicio y fin de la fase parcial y de la totalidad (C1–C4 en eclipses solares; P1, U1…U4, P4 en lunares).'],
+  ['ZHR', 'Tasa horaria cenital: meteoros por hora en condiciones ideales (ver la guía de lluvias).'],
+  ['Radiante', 'Punto del cielo del que parecen salir los meteoros de una lluvia.'],
+  ['UTC', 'Tiempo Universal Coordinado: la hora de referencia mundial, sin horario de verano. Los catálogos de eclipses la usan siempre.'],
+  ['Fecha juliana (DJ)', 'Recuento continuo de días desde el año 4713 a. C., usado en astronomía para calcular intervalos sin calendarios. La cabecera de esta web la muestra en vivo.'],
+] : [
+  ['Altitude and azimuth', 'Horizon coordinates. Altitude: degrees above the horizon (90° is the zenith). Azimuth: direction, measured from north through east (90° = east, 180° = south).'],
+  ['Right ascension and declination (RA, Dec)', 'Sky coordinates, like Earth’s longitude and latitude projected onto the celestial sphere. RA is measured in hours (0–24 h).'],
+  ['Ecliptic', 'The Sun’s apparent path through the year. The Moon and planets always stay close to it.'],
+  ['Elongation', 'Angular distance of an object from the Sun. Below about 12° the Sun’s glare hides it.'],
+  ['Magnitude', 'Apparent brightness. Lower is brighter: Venus −4, Sirius −1.5, faint naked-eye stars 6.'],
+  ['Umbra, penumbra and antumbra', 'Parts of a shadow. In the umbra the light source is fully blocked (total eclipse); in the penumbra, partly (partial); the antumbra extends beyond the umbra’s tip (annular eclipse).'],
+  ['Total, annular, partial and hybrid eclipse', 'Total: the Moon fully covers the Sun. Annular: the Moon is farther away and leaves a ring. Partial: it covers only part. Hybrid: it changes between annular and total along its path.'],
+  ['Contacts', 'Instants marking an eclipse’s phases: start and end of the partial phase and of totality (C1–C4 for solar eclipses; P1, U1…U4, P4 for lunar).'],
+  ['ZHR', 'Zenithal hourly rate: meteors per hour under ideal conditions (see the meteor guide).'],
+  ['Radiant', 'Point in the sky from which a shower’s meteors appear to come.'],
+  ['UTC', 'Coordinated Universal Time: the world reference time, with no daylight saving. Eclipse catalogues always use it.'],
+  ['Julian date (JD)', 'A continuous count of days since 4713 BC, used in astronomy to compute intervals without calendars. This site’s header shows it live.'],
+];
 ---
-<Stub lang={lang} section="learn" {...c} />
+<Base lang={lang} title={t('nav.learn')} description={es ? 'Guías breves para observar el cielo con seguridad y entender lo que ves.' : 'Short guides to observe the sky safely and understand what you see.'} section="learn">
+  <section class="wrap head">
+    <Chapter num={6} label={t('nav.learn')} />
+    <h1>{es ? 'Mirar bien el cielo' : 'Looking at the sky properly'}</h1>
+    <nav class="toc" aria-label={es ? 'Contenido' : 'Contents'}>
+      <ol>
+        {list.map((g, i) => <li><a href={`#${g.id}`}><span class="mono accent">{String(i + 1).padStart(2, '0')}</span> {g.title}</a></li>)}
+        <li><a href="#glosario"><span class="mono accent">{String(list.length + 1).padStart(2, '0')}</span> {es ? 'Glosario' : 'Glossary'}</a></li>
+      </ol>
+    </nav>
+  </section>
+
+  {list.map((g, i) => (
+    <article class="wrap guide" id={g.id}>
+      <p class="label"><span class="accent">{String(i + 1).padStart(2, '0')}</span> — {es ? 'Guía' : 'Guide'}</p>
+      <h2>{g.title}</h2>
+      <div class="cols">
+        <div>
+          <p class="lead">{g.lead}</p>
+          {g.body.map((p) => <p>{p}</p>)}
+          {g.tips && <ul class="tips">{g.tips.map((tip) => <li>{tip}</li>)}</ul>}
+          {g.warn && <p class="note">{g.warn}</p>}
+        </div>
+        {g.diagram === 'eclipse' && (
+          <figure>
+            <svg viewBox="0 0 320 160" role="img" aria-label={es ? 'Esquema de la sombra de la Luna: umbra y penumbra' : 'Diagram of the Moon’s shadow: umbra and penumbra'}>
+              <!-- Tangentes: exteriores (bordes de la umbra) e interiores (bordes de la penumbra) -->
+              <g stroke="var(--rule)" stroke-dasharray="2 3" fill="none">
+                <path d="M40 52 L222 80 M40 108 L222 80" />
+                <path d="M40 52 L260 113 M40 108 L260 47" />
+              </g>
+              <circle cx="262" cy="80" r="52" fill="var(--ink-2)" stroke="var(--paper-dim)" />
+              <path d="M170 72 L260 47 L260 113 L170 88 Z" fill="var(--paper)" opacity="0.12" />
+              <path d="M170 72 L222 80 L170 88 Z" fill="var(--paper)" opacity="0.45" />
+              <circle cx="40" cy="80" r="28" fill="var(--amber)" />
+              <circle cx="170" cy="80" r="8" fill="var(--paper)" />
+              <text x="40" y="140" text-anchor="middle" font-size="10" fill="var(--paper-dim)" font-family="var(--mono)">{es ? 'SOL' : 'SUN'}</text>
+              <text x="170" y="140" text-anchor="middle" font-size="10" fill="var(--paper-dim)" font-family="var(--mono)">{es ? 'LUNA' : 'MOON'}</text>
+              <text x="262" y="148" text-anchor="middle" font-size="10" fill="var(--paper-dim)" font-family="var(--mono)">{es ? 'TIERRA' : 'EARTH'}</text>
+              <text x="186" y="64" font-size="8" fill="var(--paper)" font-family="var(--mono)">UMBRA</text>
+              <text x="222" y="38" font-size="8" fill="var(--paper-dim)" font-family="var(--mono)">PENUMBRA</text>
+            </svg>
+            <figcaption class="label">{es ? 'No a escala. Dentro de la umbra el eclipse es total; en la penumbra, parcial.' : 'Not to scale. Inside the umbra the eclipse is total; in the penumbra, partial.'}</figcaption>
+          </figure>
+        )}
+        {g.diagram === 'conjunction' && (
+          <figure>
+            <svg viewBox="0 0 320 160" role="img" aria-label={es ? 'Esquema de perspectiva de una conjunción' : 'Perspective diagram of a conjunction'}>
+              <circle cx="24" cy="120" r="8" fill="var(--paper)" />
+              <line x1="24" y1="120" x2="300" y2="22" stroke="var(--rule)" stroke-dasharray="3 4" />
+              <line x1="24" y1="120" x2="300" y2="34" stroke="var(--rule)" stroke-dasharray="3 4" />
+              <circle cx="150" cy="70" r="6" fill="var(--amber)" />
+              <circle cx="290" cy="34" r="9" fill="var(--amber)" />
+              <text x="24" y="148" text-anchor="middle" font-size="10" fill="var(--paper-dim)" font-family="var(--mono)">{es ? 'TIERRA' : 'EARTH'}</text>
+              <text x="150" y="92" text-anchor="middle" font-size="10" fill="var(--paper)" font-family="var(--sans)">Venus</text>
+              <text x="282" y="62" text-anchor="middle" font-size="10" fill="var(--paper)" font-family="var(--sans)">{es ? 'Júpiter' : 'Jupiter'}</text>
+            </svg>
+            <figcaption class="label">{es ? 'Desde la Tierra ambos quedan casi en la misma dirección, aunque estén lejísimos entre sí.' : 'From Earth both lie in almost the same direction, though they are very far apart.'}</figcaption>
+          </figure>
+        )}
+      </div>
+    </article>
+  ))}
+
+  <section class="wrap guide" id="glosario">
+    <p class="label"><span class="accent">{String(list.length + 1).padStart(2, '0')}</span> — {es ? 'Referencia' : 'Reference'}</p>
+    <h2>{es ? 'Glosario' : 'Glossary'}</h2>
+    <dl class="gloss">
+      {glossary.map(([term, def]) => <div><dt>{term}</dt><dd>{def}</dd></div>)}
+    </dl>
+    <p class="dim small">
+      {es ? 'Para practicar: abre el ' : 'To practise: open the '}<a href={href(lang, 'sky')}>{es ? 'planetario' : 'planetarium'}</a>
+      {es ? ' y activa la capa «Eclíptica», o busca un eclipse en el ' : ' and turn on the “Ecliptic” layer, or look up an eclipse in the '}<a href={href(lang, 'eclipses')}>{es ? 'atlas' : 'atlas'}</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .head { margin-top: 40px; }
+  .toc ol { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 0; max-width: 720px; }
+  .toc li { border-top: 1px solid var(--rule); }
+  .toc a { display: flex; gap: 14px; padding: 12px 0; text-decoration: none; font-family: var(--serif); font-size: 1.25rem; }
+  .toc a:hover { color: var(--amber); }
+  .guide { margin-top: 72px; scroll-margin-top: 24px; }
+  .guide h2 { margin: 12px 0 24px; max-width: 24ch; }
+  .cols { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } }
+  .lead { font-family: var(--serif); font-size: 1.375rem; line-height: 1.4; }
+  .tips { padding-left: 0; list-style: none; margin: 16px 0; max-width: 64ch; }
+  .tips li { padding: 10px 0 10px 22px; border-top: 1px solid var(--rule); position: relative; }
+  .tips li::before { content: '→'; position: absolute; left: 0; color: var(--amber); }
+  .note { border-left: 2px solid var(--amber); padding-left: 14px; }
+  figure { margin: 0; border: 1px solid var(--rule); padding: 16px; max-width: 420px; }
+  figure svg { width: 100%; display: block; }
+  figcaption { margin-top: 10px; }
+  .gloss { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+  @media (min-width: 800px) { .gloss div { display: grid; grid-template-columns: 280px 1fr; gap: 24px; } }
+  .gloss div { padding: 14px 0; border-top: 1px solid var(--rule); }
+  .gloss dt { font-family: var(--serif); font-size: 1.125rem; }
+  .gloss dd { margin: 4px 0 0; color: var(--paper-dim); }
+  .small { font-size: 0.875rem; margin-top: 24px; }
+</style>

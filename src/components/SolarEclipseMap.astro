@@ -65,7 +65,7 @@ const L = {
   <div class="local" data-local hidden>
     <div>
       <p class="label">{L.here} · <span data-l="where"></span></p>
-      <h3 data-l="kind"></h3>
+      <h2 data-l="kind"></h2>
       <p class="mono" data-l="obsc"></p>
       <dl class="mono" data-l="times"></dl>
       <p class="label dim">{L.tz}</p>
@@ -191,6 +191,12 @@ const L = {
       map.request();
     };
     map.onClick = (p) => showLocal(p, '');
+    // Sin ratón: el selector de ubicación (accesible con teclado) también sirve
+    window.addEventListener('fd-location', (ev) => {
+      const pl = (ev as CustomEvent).detail;
+      Object.assign(place, pl);
+      if (path) showLocal([pl.lon, pl.lat], pl.name);
+    });
 
     /** Dibujo del Sol y la Luna en el máximo, vistos desde ese punto (norte arriba). */
     function simulate(at: Date, p: LonLat) {
@@ -254,7 +260,7 @@ const L = {
   .facts div { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
   .local { display: grid; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
   @media (min-width: 700px) { .local { grid-template-columns: 1fr 180px; align-items: center; } }
-  .local h3 { margin: 6px 0; font-size: 1.75rem; }
+  .local h2 { margin: 6px 0; font-size: 1.75rem; }
   .local dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 0.875rem; margin: 12px 0; }
   .local dd { margin: 0; }
   .sim { width: 180px; justify-self: center; }

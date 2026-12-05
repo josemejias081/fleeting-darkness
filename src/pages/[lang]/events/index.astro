@@ -26,7 +26,7 @@ const L = lang === 'es'
     <p class="intro">{L.intro}</p>
   </section>
 
-  <section class="wrap tools" aria-label="Filtros">
+  <section class="wrap tools" aria-label={lang === 'es' ? 'Filtros' : 'Filters'}>
     <label class="search">
       <span class="visually-hidden">{L.search}</span>
       <input id="fd-q" type="search" placeholder={L.search} autocomplete="off" />
@@ -39,7 +39,7 @@ const L = lang === 'es'
       <button type="button" data-type="conjunction" aria-pressed="false">{t('type.conjunction')}</button>
       <button type="button" data-type="alignment" aria-pressed="false">{t('type.alignment')}</button>
     </div>
-    <div class="seg years" role="group" aria-label="Año">
+    <div class="seg years" role="group" aria-label={lang === 'es' ? 'Año' : 'Year'}>
       {years.map((y, i) => <button type="button" data-year={y} aria-pressed={i === 0 ? 'true' : 'false'} class="mono">{y}</button>)}
     </div>
     <div class="extra">

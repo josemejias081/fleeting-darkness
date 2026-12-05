@@ -106,17 +106,20 @@ const L = {
     }
     root.querySelector('[data-diagram]')!.innerHTML = svg;
 
-    // ---------- Tabla de contactos ----------
-    const place = getPlace();
-    const obs = new A.Observer(place.lat, place.lon, 0);
-    root.querySelector('[data-althead]')!.textContent = `${L.alt} ${place.name}`;
-    const fmt = (d: Date) => new Intl.DateTimeFormat(lang, { timeZone: place.tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
-    root.querySelector('[data-rows]')!.innerHTML = contacts.map(([name, min]) => {
-      const t = at(min);
-      const eq = A.Equator(A.Body.Moon, t, obs, true, true);
-      const alt = A.Horizon(t, obs, eq.ra, eq.dec, 'normal').altitude;
-      return `<tr><td>${L[name]}</td><td class="mono">${t.toISOString().slice(11, 16)}</td><td class="mono">${fmt(t)}</td><td class="mono ${alt < 0 ? 'dim' : 'accent'}">${alt < 0 ? L.below : `${alt.toFixed(0)}°`}</td></tr>`;
-    }).join('');
+    // ---------- Tabla de contactos (se rehace al cambiar de ubicación) ----------
+    let place = getPlace();
+    const renderTable = () => {
+      const obs = new A.Observer(place.lat, place.lon, 0);
+      root.querySelector('[data-althead]')!.textContent = `${L.alt} ${place.name}`;
+      const fmt = (d: Date) => new Intl.DateTimeFormat(lang, { timeZone: place.tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
+      root.querySelector('[data-rows]')!.innerHTML = contacts.map(([name, min]) => {
+        const t = at(min);
+        const eq = A.Equator(A.Body.Moon, t, obs, true, true);
+        const alt = A.Horizon(t, obs, eq.ra, eq.dec, 'normal').altitude;
+        return `<tr><td>${L[name]}</td><td class="mono">${t.toISOString().slice(11, 16)}</td><td class="mono">${fmt(t)}</td><td class="mono ${alt < 0 ? 'dim' : 'accent'}">${alt < 0 ? L.below : `${alt.toFixed(0)}°`}</td></tr>`;
+      }).join('');
+    };
+    renderTable();
 
     // ---------- Globo de visibilidad ----------
     const map = new WorldMap(root.querySelector('canvas')!, 'globe');
@@ -128,6 +131,7 @@ const L = {
       m.circle(sublunar(at(par || pen)), 90, null, 0, m.colors.paper, [1, 3]);
       m.dot([place.lon, place.lat], 3.5, m.colors.paper, place.name);
     };
+    window.addEventListener('fd-location', (ev) => { place = (ev as CustomEvent).detail; renderTable(); map.request(); });
   });
 </script>
 

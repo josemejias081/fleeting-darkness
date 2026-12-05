@@ -29,7 +29,7 @@ en serif, filetes finos en lugar de tarjetas y sombras.
 | `--signal` | `#d9654a` | Avisos (p. ej. seguridad al mirar el Sol) |
 
 **Visión nocturna** (`html[data-night]`): todos los tokens pasan a rojos
-(`#ff3b30`, `#a3231b`, `#4a0f0b`) sobre `#000`. Las imágenes se tiñen con un filtro.
+(`#ff3b30`, `#e62d22`, `#4a0f0b`; todos los textos ≥ 4,5:1) sobre `#000`. Las imágenes se tiñen con un filtro.
 
 ## Tipografía
 - **Newsreader** (serif variable): titulares y cifras protagonistas.

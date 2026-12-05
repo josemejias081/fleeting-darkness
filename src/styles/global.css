@@ -1,6 +1,5 @@
 /* Fleeting Darkness — estilos base. Reglas de diseño en DESIGN.md */
 @import '@fontsource-variable/newsreader/opsz.css';
-@import '@fontsource-variable/newsreader/opsz-italic.css';
 @import '@fontsource/ibm-plex-sans/400.css';
 @import '@fontsource/ibm-plex-sans/500.css';
 @import '@fontsource/ibm-plex-mono/400.css';
@@ -33,7 +32,7 @@ html[data-night] {
   --ink-2: #120302;
   --rule: #4a0f0b;
   --paper: #ff3b30;
-  --paper-dim: #a3231b;
+  --paper-dim: #e62d22; /* 4,8:1 sobre negro (WCAG AA) */
   --amber: #ff3b30;
   --signal: #ff3b30;
 }
@@ -71,6 +70,9 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .accent { color: var(--amber); }
 .dim { color: var(--paper-dim); }
 .rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+/* Enlace "Saltar al contenido": invisible hasta que recibe el foco del teclado */
+.skip { position: absolute; left: 8px; top: -60px; z-index: 10; background: var(--paper); color: var(--ink); padding: 8px 12px; font: 500 0.875rem var(--sans); }
+.skip:focus { top: 8px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Encabezado de capítulo: "02 — Cielo" */

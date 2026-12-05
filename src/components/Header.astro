@@ -35,7 +35,7 @@ const other = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
       </button>
     </div>
   </div>
-  <nav class="wrap nav" aria-label="Principal">
+  <nav class="wrap nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
     <ol>
       {sections.map((s, i) => (
         <li>
