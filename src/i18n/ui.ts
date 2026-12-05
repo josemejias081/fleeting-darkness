@@ -61,7 +61,7 @@ export const ui = {
     'zhr': 'meteoros/h en el máximo',
     'soon': 'En construcción',
     'soon.phase': 'Llega en la fase',
-    'footer.data': 'Cálculos: astronomy-engine · Lluvias: IMO · Noticias: Spaceflight News API, NASA, ESA',
+    'footer.data': 'Cálculos: astronomy-engine · Estrellas: Hipparcos vía d3-celestial · Lluvias: IMO · Noticias: Spaceflight News API, NASA, ESA',
     'footer.built': 'Sin anuncios, sin rastreadores.',
   },
   en: {
@@ -108,7 +108,7 @@ export const ui = {
     'zhr': 'meteors/h at peak',
     'soon': 'Under construction',
     'soon.phase': 'Arrives in phase',
-    'footer.data': 'Computation: astronomy-engine · Showers: IMO · News: Spaceflight News API, NASA, ESA',
+    'footer.data': 'Computation: astronomy-engine · Stars: Hipparcos via d3-celestial · Showers: IMO · News: Spaceflight News API, NASA, ESA',
     'footer.built': 'No ads, no trackers.',
   },
 } as const;

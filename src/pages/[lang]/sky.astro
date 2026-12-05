@@ -1,33 +1,38 @@
 ---
-import Stub from '../../components/Stub.astro';
-import { langPaths, type Lang } from '../../i18n/ui';
+/**
+ * 02 — Cielo. Planetario a pantalla casi completa con buscador, tiempo y capas.
+ * Ejemplos de enlace: /es/sky/?q=Jupiter  ·  /es/sky/?q=radiant:PER&t=predawn:2027-08-13T00:00:00Z
+ */
+import Base from '../../layouts/Base.astro';
+import Chapter from '../../components/Chapter.astro';
+import LocationPicker from '../../components/LocationPicker.astro';
+import SkyView from '../../components/SkyView.astro';
+import { useT, langPaths, type Lang } from '../../i18n/ui';
+
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
-const c = {
-  es: {
-    title: 'El cielo, ahora mismo y desde donde estés',
-    intro: 'Un planetario en el navegador: estrellas reales, planetas en su posición exacta y una barra de tiempo para viajar horas, días o siglos.',
-    features: [
-      'Arrastra para mirar en cualquier dirección; rueda o pellizca para acercar.',
-      'Mueve la barra de tiempo y observa cómo giran el cielo y los planetas.',
-      'Busca un objeto ("Júpiter", "Sirio", "Perseidas") y el mapa te lleva hasta él.',
-      'Activa capas: constelaciones, rejilla de coordenadas, eclíptica, nombres.',
-      'Elige tu ubicación o deja que el navegador la detecte.',
-    ],
-    blocks: [{ phase: 3, title: 'Mapa del cielo interactivo (Canvas) con ~9.000 estrellas del catálogo Yale Bright Star.', height: '520px' }],
-  },
-  en: {
-    title: 'The sky, right now, from wherever you are',
-    intro: 'A planetarium in your browser: real stars, planets at their exact positions and a time slider to travel hours, days or centuries.',
-    features: [
-      'Drag to look in any direction; scroll or pinch to zoom.',
-      'Move the time slider and watch the sky and planets turn.',
-      'Search for an object ("Jupiter", "Sirius", "Perseids") and the map takes you there.',
-      'Toggle layers: constellations, coordinate grid, ecliptic, labels.',
-      'Pick your location or let the browser detect it.',
-    ],
-    blocks: [{ phase: 3, title: 'Interactive sky map (Canvas) with ~9,000 stars from the Yale Bright Star catalogue.', height: '520px' }],
-  },
-}[lang];
+const t = useT(lang);
+const es = lang === 'es';
 ---
-<Stub lang={lang} section="sky" {...c} />
+<Base lang={lang} title={t('nav.sky')} description={es ? 'Planetario interactivo con las estrellas y planetas reales para tu ubicación.' : 'Interactive planetarium with the real stars and planets for your location.'} section="sky">
+  <section class="wrap head">
+    <Chapter num={2} label={t('nav.sky')} />
+    <div class="title-row">
+      <h1>{es ? 'El cielo, ahora' : 'The sky, now'}</h1>
+      <p class="dim">{es ? '5.044 estrellas a simple vista (Hipparcos), 88 constelaciones y los planetas en su posición exacta.' : '5,044 naked-eye stars (Hipparcos), 88 constellations and the planets at their exact positions.'}</p>
+    </div>
+    <LocationPicker lang={lang} />
+  </section>
+  <section class="wrap sky-wrap">
+    <SkyView lang={lang} mode="full" />
+  </section>
+</Base>
+
+<style>
+  .head { margin-top: 32px; }
+  .title-row { display: grid; gap: 8px 32px; align-items: end; margin-bottom: 24px; }
+  @media (min-width: 900px) { .title-row { grid-template-columns: auto 1fr; } }
+  .title-row h1 { font-size: clamp(2.25rem, 5vw, 4rem); }
+  .title-row p { margin: 0; max-width: 52ch; }
+  .sky-wrap { margin-top: 16px; }
+</style>

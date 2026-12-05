@@ -24,6 +24,11 @@ al actualizar a Node 22 se puede subir.
 | `src/lib/conjunctions.ts` | Conjunciones (planeta–planeta < 3°, Luna–planeta < 1,5°) y alineaciones. |
 | `src/lib/tonight.ts` | Qué se ve esta noche desde un lugar: Sol, crepúsculos, Luna y planetas. |
 | `src/lib/location.ts` | Ubicación del usuario (guardada, deducida por zona horaria o GPS). |
+| `src/lib/sky/sky-view.ts` | **Planetario**: proyección estereográfica en Canvas, arrastre, zoom y clic. |
+| `src/lib/sky/catalog.ts` | Carga `public/data/sky.json` (estrellas, líneas, constelaciones). |
+| `src/lib/sky/targets.ts` | Buscador, objetivos (`?q=`) y horas especiales (`?t=evening:…`). |
+| `src/components/SkyView.astro` | Planetario completo (página Cielo) o compacto (fichas). |
+| `scripts/build-sky-data.py` | Regenera `public/data/sky.json` desde d3-celestial (BSD-3). |
 | `src/data/cities.json` | Ciudades del selector, con zona horaria. |
 | `src/pages/data/events/[year].json.ts` | Genera un JSON por año (2020–2035) al compilar. |
 | `src/lib/format.ts` | Fechas, coordenadas y nombres en cada idioma. |
@@ -50,6 +55,17 @@ al actualizar a Node 22 se puede subir.
   25.5° N 33.2° E a las 10:06–10:07 UTC, igual que el catálogo de la NASA.
   La conjunción Venus–Júpiter del 9 jun 2026 sale a 1,6°, como en los anuarios.
 
+## Enlazar al planetario
+`/es/sky/?q=OBJETIVO&t=HORA&fov=GRADOS`
+- `q`: `Jupiter`, `Moon`, `star:Sirius`, `con:Ori`, `radiant:PER`, `group:Venus,Jupiter`
+- `t`: una fecha ISO, o `evening:ISO`, `morning:ISO`, `night:ISO`, `predawn:ISO`
+  (relativas a la puesta/salida del Sol en la ubicación de quien mira)
+
+## Datos de estrellas
+`public/data/sky.json` sale del proyecto d3-celestial (licencia BSD-3-Clause,
+datos de Hipparcos y la IAU). Para regenerarlo, ver la cabecera de
+`scripts/build-sky-data.py`.
+
 ## Añadir un texto traducido
 1. Añade la clave en `ui.es` y `ui.en` dentro de `src/i18n/ui.ts`.
 2. Úsala en una página: `t('mi.clave')`.
@@ -57,7 +73,7 @@ al actualizar a Node 22 se puede subir.
 ## Fases
 1. ✅ Diseño, estructura bilingüe, portada con datos reales, calendario con filtros
 2. ✅ Conjunciones, alineaciones, "esta noche" con salida/puesta y ubicación
-3. Cielo interactivo (planetario)
+3. ✅ Planetario interactivo y vistas del cielo en las fichas
 4. Eclipses: mapa con franja, animación de la sombra, atlas 2000–2100
 5. Buscador avanzado, "Mi cielo", exportar a calendario
 6. Noticias diarias (GitHub Actions + Spaceflight News API + DeepL)

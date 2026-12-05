@@ -6,6 +6,7 @@
 import Base from '../../../layouts/Base.astro';
 import Chapter from '../../../components/Chapter.astro';
 import Blueprint from '../../../components/Blueprint.astro';
+import SkyView from '../../../components/SkyView.astro';
 import * as A from 'astronomy-engine';
 import { eventsForYear, toJSON, type SkyEvent } from '../../../lib/events';
 import { eventName, fmtDate, fmtTime, fmtLat, fmtLon, fmtMinutes, bodyName, listJoin } from '../../../lib/format';
@@ -98,6 +99,19 @@ if (e.type === 'alignment') {
   strip = [{ x: 0, name: bodyName(lang, 'Sun'), sun: true }, ...String(m.planets).split(',').map((p) => ({ x: -rel(p), name: bodyName(lang, p) }))];
 }
 
+/**
+ * Vista del cielo incrustada: a qué apuntar y a qué hora (relativa a la
+ * ubicación de quien mira, ver src/lib/sky/targets.ts).
+ */
+const iso = e.peak.toISOString();
+const sideSpec = (side: string) => (side === 'evening' ? 'evening' : side === 'morning' ? 'morning' : 'night');
+const sky: { target: string; time: string; caption: string } | null =
+  e.type === 'meteor' ? { target: `radiant:${e.kind}`, time: `predawn:${iso}`, caption: es ? 'Radiante, 1 h 30 min antes del amanecer de la noche del máximo' : 'Radiant, 90 min before dawn on peak night' }
+  : e.type === 'conjunction' ? { target: `group:${m.a},${m.b}`, time: `${sideSpec(m.side)}:${iso}`, caption: es ? 'El par visto desde tu ubicación, a la hora recomendada' : 'The pair from your location, at the recommended time' }
+  : e.type === 'alignment' ? { target: `group:${m.planets}`, time: `${sideSpec(m.side)}:${iso}`, caption: es ? 'Los planetas desde tu ubicación, a la hora recomendada' : 'The planets from your location, at the recommended time' }
+  : e.type === 'lunar' ? { target: 'Moon', time: iso, caption: es ? 'La Luna en el instante del máximo, desde tu ubicación' : 'The Moon at maximum, from your location' }
+  : null;
+
 const modules = {
   solar: [
     { phase: 4, title: es ? 'Mapa con la franja de totalidad/anularidad y animación de la sombra sobre la Tierra.' : 'Map with the totality/annularity path and an animation of the shadow crossing the Earth.', height: '420px' },
@@ -107,15 +121,12 @@ const modules = {
     { phase: 4, title: es ? 'Diagrama de la Luna cruzando la sombra terrestre y mapa de visibilidad.' : 'Diagram of the Moon crossing Earth’s shadow and visibility map.', height: '380px' },
   ],
   meteor: [
-    { phase: 3, title: es ? 'Radiante en el mapa del cielo y mejores horas para tu ubicación.' : 'Radiant on the sky map and best hours for your location.', height: '320px' },
     { phase: 5, title: es ? 'Curva de actividad alrededor del máximo e interferencia de la Luna.' : 'Activity curve around the peak and Moon interference.', height: '200px' },
   ],
   conjunction: [
-    { phase: 3, title: es ? 'Animación del acercamiento en el mapa del cielo y gráfico de separación día a día.' : 'Animation of the approach on the sky map and a day-by-day separation chart.', height: '240px' },
+    { phase: 5, title: es ? 'Gráfico de separación día a día alrededor del máximo.' : 'Day-by-day separation chart around the peak.', height: '160px' },
   ],
-  alignment: [
-    { phase: 3, title: es ? 'Vista del horizonte para tu ubicación a la hora recomendada.' : 'Horizon view for your location at the recommended time.', height: '240px' },
-  ],
+  alignment: [] as { phase: number; title: string; height?: string }[],
 }[e.type];
 ---
 <Base lang={lang} title={`${name} · ${fmtDate(lang, e.peak)}`} description={name} section="events">
@@ -134,6 +145,7 @@ const modules = {
       )}
     </dl>
     <div class="blocks">
+      {sky && <SkyView lang={lang} mode="compact" target={sky.target} time={sky.time} caption={sky.caption} />}
       {e.type === 'conjunction' && (
         <figure class="diagram">
           <svg viewBox="0 0 200 200" role="img" aria-label={name}>

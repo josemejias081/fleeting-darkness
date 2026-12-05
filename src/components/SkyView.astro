@@ -1,0 +1,387 @@
+---
+/**
+ * Planetario interactivo. Dos modos:
+ *  - full: página Cielo, con buscador, controles de tiempo y capas.
+ *    Lee de la URL: ?q=objetivo &t=hora &fov=campo (ver src/lib/sky/targets.ts)
+ *  - compact: incrustado en las fichas, centrado en un objetivo y una hora.
+ */
+import { useT, href, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  mode?: 'full' | 'compact';
+  target?: string;
+  time?: string;
+  height?: string;
+  caption?: string;
+}
+const { lang, mode = 'full', target = '', time = '', height, caption } = Astro.props;
+const t = useT(lang);
+const es = lang === 'es';
+const L = {
+  search: es ? 'Buscar: Júpiter, Sirio, Orión, Perseidas…' : 'Search: Jupiter, Sirius, Orion, Perseids…',
+  now: es ? 'Ahora' : 'Now',
+  play: es ? 'Reproducir' : 'Play',
+  pause: es ? 'Pausa' : 'Pause',
+  speed: es ? 'Velocidad' : 'Speed',
+  date: es ? 'Fecha' : 'Date',
+  hour: es ? 'Hora' : 'Time',
+  layers: es ? 'Capas' : 'Layers',
+  constellations: es ? 'Constelaciones' : 'Constellations',
+  names: es ? 'Nombres' : 'Labels',
+  grid: es ? 'Rejilla' : 'Grid',
+  ecliptic: es ? 'Eclíptica' : 'Ecliptic',
+  ground: es ? 'Suelo' : 'Ground',
+  zoomIn: es ? 'Acercar' : 'Zoom in',
+  zoomOut: es ? 'Alejar' : 'Zoom out',
+  field: es ? 'campo' : 'field',
+  below: es ? 'bajo el horizonte a esta hora' : 'below the horizon at this time',
+  rises: es ? 'Sale' : 'Rises',
+  sets: es ? 'Se pone' : 'Sets',
+  never: es ? 'no sale ni se pone hoy' : 'does not rise or set today',
+  mag: es ? 'Magnitud' : 'Magnitude',
+  altaz: es ? 'Altura · acimut' : 'Altitude · azimuth',
+  radec: es ? 'AR · Dec (J2000)' : 'RA · Dec (J2000)',
+  close: es ? 'Cerrar' : 'Close',
+  open: es ? 'Abrir en el planetario' : 'Open in the planetarium',
+  hint: es ? 'Arrastra para mirar alrededor · rueda o pellizca para acercar · clic en un astro para ver sus datos' : 'Drag to look around · scroll or pinch to zoom · click an object for details',
+  kinds: es ? { planet: 'Sistema Solar', star: 'Estrella', constellation: 'Constelación', radiant: 'Radiante', marker: 'Radiante' } : { planet: 'Solar System', star: 'Star', constellation: 'Constellation', radiant: 'Radiant', marker: 'Radiant' },
+  bodies: Object.fromEntries(['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'].map((b) => [b, t(`body.${b}` as any)])),
+  aria: es ? 'Mapa interactivo del cielo' : 'Interactive sky map',
+  day: es ? 'Ahora es de día: las estrellas no se verían.' : 'It is daytime: the stars would not be visible.',
+  tonight: es ? 'Ver esta noche' : 'See tonight',
+  facing: es ? 'mirando' : 'facing',
+};
+const openHref = `${href(lang, 'sky')}?q=${encodeURIComponent(target)}${time ? `&t=${encodeURIComponent(time)}` : ''}`;
+---
+<div class={`sky ${mode}`} data-sky data-mode={mode} data-target={target} data-time={time} data-l={JSON.stringify(L)}>
+  <div class="stage" style={height ? `height:${height}` : undefined}>
+    <canvas tabindex="0" aria-label={L.aria}></canvas>
+    <div class="readout mono">
+      <span data-sky-time>—</span>
+      <span class="dim" data-sky-place></span>
+      <span class="accent" data-sky-note></span>
+      <span class="dim" data-sky-dir></span>
+    </div>
+    <div class="day" data-sky-day hidden>
+      <span>{L.day}</span>
+      <button type="button" data-sky-tonight>{L.tonight} →</button>
+    </div>
+    {mode === 'full' && (
+      <div class="search">
+        <label class="visually-hidden" for="sky-q">{L.search}</label>
+        <input id="sky-q" type="search" placeholder={L.search} autocomplete="off" data-sky-q role="combobox" aria-expanded="false" aria-controls="sky-results" />
+        <ul id="sky-results" role="listbox" data-sky-results hidden></ul>
+      </div>
+    )}
+    <div class="zoom">
+      <button type="button" data-sky-zoom="in" aria-label={L.zoomIn}>+</button>
+      <button type="button" data-sky-zoom="out" aria-label={L.zoomOut}>−</button>
+      <span class="mono dim" data-sky-fov></span>
+    </div>
+    <aside class="info" data-sky-info hidden>
+      <button type="button" class="x" data-sky-close aria-label={L.close}>×</button>
+      <p class="label" data-i="kind"></p>
+      <h3 data-i="name"></h3>
+      <dl class="mono">
+        <dt class="dim">{L.mag}</dt><dd data-i="mag"></dd>
+        <dt class="dim">{L.altaz}</dt><dd data-i="altaz"></dd>
+        <dt class="dim">{L.radec}</dt><dd data-i="radec"></dd>
+        <dt class="dim" data-i="riseL">{L.rises}</dt><dd data-i="rise"></dd>
+        <dt class="dim">{L.sets}</dt><dd data-i="set"></dd>
+      </dl>
+    </aside>
+  </div>
+
+  {mode === 'full' ? (
+    <div class="controls">
+      <div class="time-row">
+        <div class="seg">
+          <button type="button" data-step="-1440">−1 d</button>
+          <button type="button" data-step="-60">−1 h</button>
+          <button type="button" data-sky-play aria-pressed="false">▶ <span class="visually-hidden">{L.play}</span></button>
+          <button type="button" data-step="60">+1 h</button>
+          <button type="button" data-step="1440">+1 d</button>
+        </div>
+        <label class="speed"><span class="label">{L.speed}</span>
+          <select data-sky-speed>
+            <option value="60">1 min/s</option>
+            <option value="600" selected>10 min/s</option>
+            <option value="3600">1 h/s</option>
+            <option value="86400">1 d/s</option>
+          </select>
+        </label>
+        <button type="button" class="now" data-sky-now>{L.now}</button>
+      </div>
+      <div class="time-row">
+        <label><span class="label">{L.date}</span><input type="date" data-sky-date min="1900-01-01" max="2100-12-31" /></label>
+        <label class="slider"><span class="label">{L.hour} <span class="mono accent" data-sky-hm></span></span><input type="range" min="0" max="1439" step="5" data-sky-range /></label>
+      </div>
+      <fieldset class="layers">
+        <legend class="label">{L.layers}</legend>
+        {(['constellations', 'names', 'grid', 'ecliptic', 'ground'] as const).map((k) => (
+          <label class="chip"><input type="checkbox" data-layer={k} checked={k !== 'grid'} /><span>{L[k]}</span></label>
+        ))}
+      </fieldset>
+      <p class="hint dim">{L.hint}</p>
+    </div>
+  ) : (
+    <div class="compact-foot">
+      {caption && <p class="label">{caption}</p>}
+      <a class="label" href={openHref}>{L.open} →</a>
+    </div>
+  )}
+</div>
+
+<script>
+  import { SkyView, type Pick } from '../lib/sky/sky-view';
+  import { loadCatalog } from '../lib/sky/catalog';
+  import { buildIndex, search, resolveTarget, resolveTime, zonedToUtc, utcToZoned } from '../lib/sky/targets';
+  import { getPlace, fmtLocalTime } from '../lib/location';
+  import { cardinal } from '../lib/tonight';
+  import * as A from 'astronomy-engine';
+
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+
+  document.querySelectorAll<HTMLElement>('[data-sky]').forEach(async (root) => {
+    const L = JSON.parse(root.dataset.l!);
+    const full = root.dataset.mode === 'full';
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const view = new SkyView($('canvas') as HTMLCanvasElement, lang);
+    view.bodyNames = L.bodies;
+    let place = getPlace();
+    view.setPlace(place);
+
+    const params = new URLSearchParams(location.search);
+    const target = (full && params.get('q')) || root.dataset.target || '';
+    const timeSpec = (full && params.get('t')) || root.dataset.time || '';
+    view.time = resolveTime(timeSpec || null, place.lat, place.lon);
+
+    // ---------- Lectura de la vista ----------
+    const fmtTime = (d: Date) =>
+      new Intl.DateTimeFormat(lang, { timeZone: place.tz, dateStyle: 'medium', timeStyle: 'short' }).format(d);
+    let targetVec: [number, number, number] | null = null;
+    const refresh = () => {
+      $('[data-sky-time]').textContent = fmtTime(view.time);
+      $('[data-sky-place]').textContent = place.name;
+      $('[data-sky-fov]').textContent = `${Math.round(view.fov)}°`;
+      $('[data-sky-note]').textContent = targetVec && view.horizontal(targetVec).alt < 0 ? `· ${L.below}` : '';
+      $('[data-sky-dir]').textContent = `· ${L.facing} ${cardinal(view.az, lang)} ${Math.round(view.alt)}°`;
+      $('[data-sky-day]').hidden = !(full && view.horizontal(view.bodyVec('Sun')).alt > -6);
+      if (full) {
+        const z = utcToZoned(view.time, place.tz);
+        ($('[data-sky-date]') as HTMLInputElement).value = z.date;
+        ($('[data-sky-range]') as HTMLInputElement).value = String(z.minutes);
+        $('[data-sky-hm]').textContent = `${String(Math.floor(z.minutes / 60)).padStart(2, '0')}:${String(z.minutes % 60).padStart(2, '0')}`;
+      }
+    };
+    view.onChange = refresh;
+    refresh();
+
+    const cat = await loadCatalog();
+    view.setCatalog(cat);
+
+    // ---------- Apuntar a un objetivo ----------
+    const goTo = (q: string, animate = true) => {
+      const r = resolveTarget(view, cat, q);
+      if (!r) return;
+      targetVec = r.vec;
+      view.markers = r.marker ? [{ vec: r.vec, label: r.label }] : [];
+      view.highlight = /^[A-Z]/.test(q) ? q : null;
+      const h = view.horizontal(r.vec);
+      // Para grupos, el campo debe abarcar el grupo también en vertical
+      // (el lienzo suele ser más ancho que alto)
+      const c = view.canvas.getBoundingClientRect();
+      const aspect = Math.max(1, c.width / Math.max(1, c.height));
+      const fitted = r.radius !== undefined ? Math.min(200, Math.max(8, r.radius * 2.6 * aspect)) : r.fov;
+      const fov = Number(params.get('fov')) || fitted;
+      // Si está bajo el horizonte miramos hacia ese acimut, a ras de suelo
+      const alt = h.alt < 0 ? 15 : h.alt;
+      animate ? view.animateTo(h.az, alt, fov) : view.setView(h.az, alt, fov);
+    };
+    if (target) goTo(target, false);
+    else view.setView(180, 35, 110);
+
+    // ---------- Ubicación ----------
+    window.addEventListener('fd-location', (ev) => {
+      place = (ev as CustomEvent).detail;
+      view.setPlace(place);
+      refresh();
+    });
+
+    // ---------- Zoom ----------
+    root.querySelectorAll<HTMLButtonElement>('[data-sky-zoom]').forEach((b) =>
+      b.addEventListener('click', () => view.animateTo(view.az, view.alt, view.fov * (b.dataset.skyZoom === 'in' ? 0.7 : 1.4))),
+    );
+
+    // ---------- Ficha del objeto seleccionado ----------
+    const info = $('[data-sky-info]');
+    const set = (k: string, v: string) => (info.querySelector(`[data-i="${k}"]`)!.textContent = v);
+    view.onPick = (p: Pick | null) => {
+      if (!p || (!p.label && p.kind !== 'star')) { info.hidden = true; return; }
+      set('kind', L.kinds[p.kind]);
+      set('name', p.label || `★ ${p.mag?.toFixed(1)}`);
+      set('mag', p.mag !== undefined ? p.mag.toFixed(1) : '—');
+      set('altaz', `${p.alt.toFixed(1)}° · ${p.az.toFixed(0)}°`);
+      const raH = Math.floor(p.ra), raM = Math.round((p.ra - raH) * 60);
+      set('radec', `${raH}h ${String(raM).padStart(2, '0')}m · ${p.dec >= 0 ? '+' : ''}${p.dec.toFixed(1)}°`);
+      // Salida y puesta: para estrellas, astronomy-engine permite definir un "cuerpo" fijo
+      let body = A.Body[p.id as 'Sun'];
+      if (p.kind !== 'planet') { A.DefineStar(A.Body.Star1, p.ra, p.dec, 1000); body = A.Body.Star1; }
+      const obs = view.observer();
+      const from = new Date(view.time.getTime() - 12 * 3600000);
+      const rise = A.SearchRiseSet(body, obs, +1, from, 1)?.date;
+      const setT = A.SearchRiseSet(body, obs, -1, from, 1)?.date;
+      if (!rise && !setT) { set('rise', L.never); set('set', '—'); }
+      else { set('rise', fmtLocalTime(rise, place, lang)); set('set', fmtLocalTime(setT, place, lang)); }
+      info.hidden = false;
+    };
+    $('[data-sky-close]').addEventListener('click', () => { info.hidden = true; view.highlight = null; view.request(); });
+
+    if (!full) return;
+
+    // ---------- Buscador ----------
+    const index = buildIndex(cat, lang, L.bodies, L.kinds);
+    const q = $<HTMLInputElement>('[data-sky-q]');
+    const list = $('[data-sky-results]');
+    const showResults = () => {
+      const res = search(index, q.value);
+      list.innerHTML = res.map((r, i) => `<li role="option" id="sky-opt-${i}" data-q="${r.q}"><span>${r.label}</span><span class="label">${r.kind}</span></li>`).join('');
+      list.hidden = !res.length;
+      q.setAttribute('aria-expanded', String(!!res.length));
+    };
+    const choose = (val: string, label: string) => {
+      goTo(val);
+      q.value = label;
+      list.hidden = true;
+      q.setAttribute('aria-expanded', 'false');
+      const u = new URL(location.href);
+      u.searchParams.set('q', val);
+      history.replaceState(null, '', u);
+    };
+    q.addEventListener('input', showResults);
+    q.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { const first = list.querySelector<HTMLElement>('li'); if (first) choose(first.dataset.q!, first.querySelector('span')!.textContent!); }
+      if (e.key === 'Escape') { list.hidden = true; }
+    });
+    list.addEventListener('click', (e) => {
+      const li = (e.target as HTMLElement).closest<HTMLElement>('li');
+      if (li) choose(li.dataset.q!, li.querySelector('span')!.textContent!);
+    });
+
+    // ---------- Tiempo ----------
+    const shift = (min: number) => view.setTime(new Date(view.time.getTime() + min * 60000));
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => shift(Number(b.dataset.step))));
+    $('[data-sky-now]').addEventListener('click', () => view.setTime(new Date()));
+    $('[data-sky-tonight]').addEventListener('click', () => view.setTime(resolveTime(`evening:${new Date(Date.now() + 12 * 3600000).toISOString()}`, place.lat, place.lon)));
+    const applyLocal = () => {
+      const [y, mo, d] = ($<HTMLInputElement>('[data-sky-date]').value || '').split('-').map(Number);
+      const min = Number($<HTMLInputElement>('[data-sky-range]').value);
+      if (y) view.setTime(zonedToUtc(y, mo, d, Math.floor(min / 60), min % 60, place.tz));
+    };
+    $('[data-sky-date]').addEventListener('change', applyLocal);
+    $('[data-sky-range]').addEventListener('input', applyLocal);
+
+    let playing = false, last = 0;
+    const playBtn = $('[data-sky-play]');
+    const loop = (now: number) => {
+      if (!playing) return;
+      const speed = Number($<HTMLSelectElement>('[data-sky-speed]').value);
+      if (last) view.setTime(new Date(view.time.getTime() + (now - last) * speed));
+      last = now;
+      requestAnimationFrame(loop);
+    };
+    playBtn.addEventListener('click', () => {
+      playing = !playing; last = 0;
+      playBtn.setAttribute('aria-pressed', String(playing));
+      playBtn.firstChild!.textContent = playing ? '❚❚ ' : '▶ ';
+      if (playing) requestAnimationFrame(loop);
+    });
+
+    // ---------- Capas ----------
+    root.querySelectorAll<HTMLInputElement>('[data-layer]').forEach((cb) =>
+      cb.addEventListener('change', () => { (view.layers as any)[cb.dataset.layer!] = cb.checked; view.request(); }),
+    );
+  });
+</script>
+
+<style>
+  .stage { position: relative; height: min(72vh, 720px); border: 1px solid var(--rule); background: var(--ink); overflow: hidden; }
+  .compact .stage { height: 360px; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  canvas:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+
+  .readout {
+    position: absolute; left: 12px; top: 10px; right: 12px;
+    display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.8125rem;
+    pointer-events: none;
+  }
+  /* Móvil: buscador arriba y lectura debajo; escritorio: lado a lado */
+  .full .readout { top: 54px; }
+  .search { position: absolute; top: 8px; left: 12px; right: 12px; z-index: 1; }
+  @media (min-width: 760px) {
+    .full .readout { top: 10px; right: auto; max-width: calc(100% - 360px); }
+    .search { left: auto; width: 320px; }
+  }
+  .search input {
+    width: 100%; font: 0.9375rem var(--sans); color: var(--paper);
+    background: var(--ink); border: 1px solid var(--rule); padding: 8px 10px; border-radius: 0;
+  }
+  .search input:focus { outline: none; border-color: var(--amber); }
+  .search ul { list-style: none; margin: 0; padding: 0; background: var(--ink); border: 1px solid var(--rule); border-top: 0; }
+  .search li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; cursor: pointer; }
+  .search li:hover { background: var(--ink-2); color: var(--amber); }
+
+  .day {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    background: var(--ink); border: 1px solid var(--rule); padding: 14px 18px;
+    display: grid; gap: 10px; justify-items: center; text-align: center; max-width: 80%;
+  }
+  .day[hidden], .info[hidden], .search ul[hidden] { display: none; }
+  .day button { font: 0.875rem var(--sans); color: var(--amber); background: none; border: 1px solid var(--amber); padding: 6px 12px; cursor: pointer; }
+  .zoom { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; }
+  .zoom span { order: -1; font-size: 0.75rem; margin-right: 6px; }
+  .zoom button, .x {
+    width: 32px; height: 32px; font: 1.125rem var(--mono); line-height: 1;
+    color: var(--paper); background: var(--ink); border: 1px solid var(--rule); cursor: pointer;
+  }
+  .zoom button:hover, .x:hover { border-color: var(--amber); color: var(--amber); }
+
+  .info {
+    position: absolute; left: 12px; bottom: 12px; width: min(300px, calc(100% - 24px));
+    background: var(--ink); border: 1px solid var(--rule); padding: 14px 16px;
+  }
+  .info h3 { margin: 4px 0 10px; }
+  .info dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 0.8125rem; }
+  .info dd { margin: 0; }
+  .x { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; font-size: 1rem; }
+
+  .controls { display: grid; gap: 16px; padding-top: 16px; }
+  .time-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+  .seg { display: flex; border: 1px solid var(--rule); }
+  .seg button, .now {
+    font: 0.8125rem var(--mono); color: var(--paper); background: none; cursor: pointer;
+    border: 0; padding: 8px 12px; min-width: 44px;
+  }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button:hover, .now:hover { color: var(--amber); }
+  .seg button[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+  .now { border: 1px solid var(--paper-dim); }
+  label { display: grid; gap: 6px; }
+  select, input[type='date'] {
+    font: 0.875rem var(--mono); color: var(--paper); background: var(--ink);
+    border: 1px solid var(--rule); padding: 7px 8px; border-radius: 0; color-scheme: dark;
+  }
+  .slider { flex: 1 1 260px; }
+  input[type='range'] { width: 100%; accent-color: var(--amber); }
+  .layers { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .layers legend { float: left; margin-right: 8px; padding: 0; }
+  .chip { display: inline-flex; grid-auto-flow: column; align-items: center; gap: 6px; border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; font-size: 0.8125rem; }
+  .chip input { accent-color: var(--amber); margin: 0; }
+  .chip:has(input:checked) { border-color: var(--paper-dim); }
+  .hint { font-size: 0.8125rem; margin: 0; }
+  .compact-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 10px; }
+  .compact-foot p { margin: 0; }
+  .compact-foot a { text-decoration: none; color: var(--amber); }
+</style>
