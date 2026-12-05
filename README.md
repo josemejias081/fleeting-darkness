@@ -18,7 +18,14 @@ al actualizar a Node 22 se puede subir.
 |---|---|
 | `src/pages/[lang]/` | Una página por sección. `[lang]` se convierte en `es` o `en`. |
 | `src/pages/[lang]/events/[id].astro` | Ficha de cada fenómeno (eclipses 2020–2035, lluvias 2025–2030). |
-| `src/lib/events.ts` | **Motor astronómico**: eclipses y lluvias con astronomy-engine. |
+| `src/lib/events.ts` | **Motor astronómico**: reúne eclipses, lluvias, conjunciones y alineaciones por año. |
+| `src/lib/events-types.ts` | Tipos de los fenómenos (ligero, sin el motor). |
+| `src/lib/events-client.ts` | En el navegador: descarga `/data/events/AAAA.json`. |
+| `src/lib/conjunctions.ts` | Conjunciones (planeta–planeta < 3°, Luna–planeta < 1,5°) y alineaciones. |
+| `src/lib/tonight.ts` | Qué se ve esta noche desde un lugar: Sol, crepúsculos, Luna y planetas. |
+| `src/lib/location.ts` | Ubicación del usuario (guardada, deducida por zona horaria o GPS). |
+| `src/data/cities.json` | Ciudades del selector, con zona horaria. |
+| `src/pages/data/events/[year].json.ts` | Genera un JSON por año (2020–2035) al compilar. |
 | `src/lib/format.ts` | Fechas, coordenadas y nombres en cada idioma. |
 | `src/lib/moon.ts` | Dibujo SVG de la fase lunar. |
 | `src/data/meteor-showers.json` | Parámetros de las lluvias (IMO). |
@@ -27,13 +34,21 @@ al actualizar a Node 22 se puede subir.
 | `src/styles/global.css` | Colores, tipografía y utilidades. Reglas en `DESIGN.md`. |
 
 ## Cómo funcionan los datos
-- Los fenómenos se calculan **dos veces**: al compilar (para que la página tenga
-  contenido sin JavaScript y Google la indexe) y en el navegador (para que la
-  lista siempre empiece "hoy", aunque el sitio se compilara hace días).
+- Los fenómenos se calculan **al compilar** y se guardan en
+  `/data/events/AAAA.json`. El navegador descarga esos archivos y filtra
+  desde "hoy". Así no tiene que recalcular conjunciones (≈1 s por año).
+- Lo que depende del lugar (esta noche, salida/puesta) se calcula **en el
+  navegador**, porque cada visitante tiene su ubicación.
+- La ubicación nunca sale del navegador: se guarda en `localStorage`.
+- Conjunción: mínimo de la separación angular real vista desde el centro de la
+  Tierra; se descartan las que ocurren a menos de 12° del Sol (invisibles).
+- Alineación: días en que ≥ 4 planetas a simple vista, a más de 15° del Sol y
+  del mismo lado (anochecer o amanecer), caben en ≤ 100° de eclíptica.
 - Lluvias de estrellas: el máximo ocurre cuando el Sol alcanza cierta longitud
   eclíptica; `SearchSunLongitude` encuentra ese instante para cada año.
 - Verificado: el eclipse total del 2 ago 2027 sale con máximo en
   25.5° N 33.2° E a las 10:06–10:07 UTC, igual que el catálogo de la NASA.
+  La conjunción Venus–Júpiter del 9 jun 2026 sale a 1,6°, como en los anuarios.
 
 ## Añadir un texto traducido
 1. Añade la clave en `ui.es` y `ui.en` dentro de `src/i18n/ui.ts`.
@@ -41,7 +56,7 @@ al actualizar a Node 22 se puede subir.
 
 ## Fases
 1. ✅ Diseño, estructura bilingüe, portada con datos reales, calendario con filtros
-2. Motor: conjunciones, alineaciones, salida/puesta, ubicación del usuario
+2. ✅ Conjunciones, alineaciones, "esta noche" con salida/puesta y ubicación
 3. Cielo interactivo (planetario)
 4. Eclipses: mapa con franja, animación de la sombra, atlas 2000–2100
 5. Buscador avanzado, "Mi cielo", exportar a calendario

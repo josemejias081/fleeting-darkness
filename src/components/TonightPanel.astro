@@ -1,0 +1,86 @@
+---
+/**
+ * Panel "Esta noche desde…": puesta/salida del Sol, crepúsculos y qué
+ * planetas (y la Luna) se ven, cuándo, a qué altura y hacia dónde.
+ * Todo se calcula en el navegador con la ubicación del usuario.
+ */
+import LocationPicker from './LocationPicker.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = lang === 'es'
+  ? { sunset: 'Puesta de Sol', dusk: 'Noche cerrada', dawn: 'Empieza a clarear', sunrise: 'Salida del Sol', body: 'Astro', mag: 'Magnitud', con: 'Constelación', when: 'Visible', best: 'Mejor momento', none: 'no visible esta noche', noDark: 'no llega a oscurecer del todo', calc: 'Calculando…', noscript: 'Activa JavaScript para calcular el cielo de tu ubicación.', magHint: 'Cuanto menor, más brillante: −4 es Venus, 0 una estrella brillante, 6 el límite a simple vista.' }
+  : { sunset: 'Sunset', dusk: 'Full dark', dawn: 'First light', sunrise: 'Sunrise', body: 'Body', mag: 'Magnitude', con: 'Constellation', when: 'Visible', best: 'Best time', none: 'not visible tonight', noDark: 'never gets fully dark', calc: 'Computing…', noscript: 'Enable JavaScript to compute the sky for your location.', magHint: 'Lower is brighter: −4 is Venus, 0 a bright star, 6 the naked-eye limit.' };
+---
+<div class="tonight" data-tonight data-l={JSON.stringify(L)}>
+  <LocationPicker lang={lang} />
+  <dl class="sun mono">
+    <div><dt class="label">{L.sunset}</dt><dd data-t="sunset">—</dd></div>
+    <div><dt class="label">{L.dusk}</dt><dd data-t="dusk">—</dd></div>
+    <div><dt class="label">{L.dawn}</dt><dd data-t="dawn">—</dd></div>
+    <div><dt class="label">{L.sunrise}</dt><dd data-t="sunrise">—</dd></div>
+  </dl>
+  <div class="table-scroll">
+    <table class="ledger">
+      <thead class="label">
+        <tr><th>{L.body}</th><th title={L.magHint}>{L.mag}</th><th>{L.con}</th><th>{L.when}</th><th>{L.best}</th></tr>
+      </thead>
+      <tbody data-t="rows"><tr><td colspan="5" class="dim">{L.calc}</td></tr></tbody>
+    </table>
+  </div>
+  <noscript><p class="dim">{L.noscript}</p></noscript>
+</div>
+
+<script>
+  import { tonight, cardinal } from '../lib/tonight';
+  import { getPlace, fmtLocalTime } from '../lib/location';
+  import { bodyName } from '../lib/format';
+  import type { Place } from '../lib/tonight';
+  import type { Lang } from '../i18n/ui';
+
+  const lang = document.documentElement.lang as Lang;
+
+  function render(root: HTMLElement, place: Place) {
+    const L = JSON.parse(root.dataset.l!);
+    const n = tonight(place);
+    const time = (d: Date | null | undefined) => fmtLocalTime(d, place, lang);
+    const set = (k: string, v: string) => (root.querySelector(`[data-t="${k}"]`)!.textContent = v);
+    set('sunset', time(n.sunset));
+    set('sunrise', time(n.sunrise));
+    set('dusk', n.dusk ? time(n.dusk) : L.noDark);
+    set('dawn', n.dawn ? time(n.dawn) : '—');
+
+    root.querySelector('[data-t="rows"]')!.innerHTML = n.bodies
+      .map((b) => {
+        const name = bodyName(lang, b.body);
+        if (!b.best) {
+          return `<tr class="off"><td>${name}</td><td class="mono">${b.mag.toFixed(1)}</td><td>${b.constellation}</td><td colspan="2" class="dim">${L.none}</td></tr>`;
+        }
+        return `<tr>
+          <td>${name}</td>
+          <td class="mono">${b.mag.toFixed(1)}</td>
+          <td>${b.constellation}</td>
+          <td class="mono">${time(b.from) === time(b.to) ? `≈ ${time(b.from)}` : `${time(b.from)}–${time(b.to)}`}</td>
+          <td class="mono"><span class="accent">${time(b.best)}</span> · ${Math.round(b.alt!)}° ${cardinal(b.az!, lang)}</td>
+        </tr>`;
+      })
+      .join('');
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-tonight]').forEach((root) => {
+    // Cedemos un instante para que la página se pinte antes del cálculo (~0,5 s)
+    setTimeout(() => render(root, getPlace()), 0);
+    window.addEventListener('fd-location', (ev) => render(root, (ev as CustomEvent).detail));
+  });
+</script>
+
+<style>
+  .sun { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 24px; margin: 20px 0 28px; }
+  @media (min-width: 700px) { .sun { grid-template-columns: repeat(4, 1fr); } }
+  .sun div { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .sun dd { margin: 6px 0 0; font-size: 1.375rem; }
+  .table-scroll { overflow-x: auto; }
+  .ledger { min-width: 640px; }
+  .tonight :global(tr.off td) { color: var(--paper-dim); }
+</style>

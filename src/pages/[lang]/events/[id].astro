@@ -1,22 +1,21 @@
 ---
 /**
- * 04 — Ficha de fenómeno. Una página por evento (eclipses 2020–2035,
- * lluvias 2025–2030). Los módulos interactivos llegan en fases posteriores.
+ * 04 — Ficha de fenómeno. Una página por evento: eclipses 2020–2035 y el
+ * resto (lluvias, conjunciones, alineaciones) 2025–2030.
  */
 import Base from '../../../layouts/Base.astro';
 import Chapter from '../../../components/Chapter.astro';
 import Blueprint from '../../../components/Blueprint.astro';
-import { allEvents, solarEclipses, lunarEclipses, toJSON, type SkyEvent } from '../../../lib/events';
-import { eventName, fmtDate, fmtTime, fmtLat, fmtLon, fmtMinutes } from '../../../lib/format';
+import * as A from 'astronomy-engine';
+import { eventsForYear, toJSON, type SkyEvent } from '../../../lib/events';
+import { eventName, fmtDate, fmtTime, fmtLat, fmtLon, fmtMinutes, bodyName, listJoin } from '../../../lib/format';
 import { useT, href, languages, type Lang } from '../../../i18n/ui';
 
 export function getStaticPaths() {
-  const d = (y: number) => new Date(Date.UTC(y, 0, 1));
-  const events = [
-    ...solarEclipses(d(2020), d(2036)),
-    ...lunarEclipses(d(2020), d(2036)),
-    ...allEvents(d(2025), d(2031)).filter((e) => e.type === 'meteor'),
-  ];
+  const events: SkyEvent[] = [];
+  for (let y = 2020; y <= 2035; y++) {
+    events.push(...eventsForYear(y).filter((e) => e.type === 'solar' || e.type === 'lunar' || (y >= 2025 && y <= 2030)));
+  }
   return (Object.keys(languages) as Lang[]).flatMap((lang) =>
     events.map((e) => ({ params: { lang, id: e.id }, props: { event: toJSON(e) } })),
   );
@@ -31,9 +30,10 @@ const es = lang === 'es';
 const m = e.meta as Record<string, any>;
 
 // Filas de datos según el tipo de fenómeno
-const facts: [string, string][] = [
-  [es ? 'Máximo (UTC)' : 'Peak (UTC)', `${fmtDate(lang, e.peak)} · ${fmtTime(e.peak)}`],
-];
+// Las alineaciones se calculan por días: no tiene sentido darles hora
+const facts: [string, string][] = e.type === 'alignment'
+  ? [[es ? 'Día de máxima concentración' : 'Tightest day', fmtDate(lang, e.peak)]]
+  : [[es ? 'Máximo (UTC)' : 'Peak (UTC)', `${fmtDate(lang, e.peak)} · ${fmtTime(e.peak)}`]];
 if (e.type === 'solar') {
   facts.push([es ? 'Tipo' : 'Type', t(`kind.${e.kind}` as any)]);
   if (typeof m.lat === 'number') facts.push([es ? 'Punto de máximo eclipse' : 'Greatest eclipse', `${fmtLat(m.lat)} ${fmtLon(m.lon)}`]);
@@ -52,6 +52,52 @@ if (e.type === 'meteor') {
   facts.push([es ? 'Cuerpo progenitor' : 'Parent body', m.parent]);
 }
 
+if (e.type === 'conjunction') {
+  facts.push([t('sep'), `${Number(m.sep).toFixed(2)}°`]);
+  facts.push([es ? 'Cuándo mirar' : 'When to look', t(`side.${m.side}` as any)]);
+  facts.push([es ? 'Distancia al Sol' : 'Distance from the Sun', `${Number(m.elong).toFixed(0)}°`]);
+}
+// La Luna está tan cerca que su posición cambia según desde dónde se mire (paralaje)
+const moonNote = e.type === 'conjunction' && m.a === 'Moon'
+  ? (es ? 'Separación vista desde el centro de la Tierra: desde tu ciudad puede variar hasta 1° y la hora de máximo acercamiento, unas horas. En algunos lugares la Luna llega a tapar al planeta (ocultación).' : 'Separation as seen from Earth’s centre: from your city it can differ by up to 1°, and the closest-approach time by a few hours. In some places the Moon even covers the planet (occultation).')
+  : '';
+if (e.type === 'alignment') {
+  facts.push([es ? 'Planetas' : 'Planets', listJoin(lang, String(m.planets).split(',').map((p) => bodyName(lang, p)))]);
+  facts.push([es ? 'Cuándo mirar' : 'When to look', t(`side.${m.side}` as any)]);
+  facts.push([es ? 'Ventana' : 'Window', `${fmtDate(lang, new Date(m.start))} – ${fmtDate(lang, new Date(m.end))}`]);
+  facts.push([es ? 'Arco que ocupan' : 'Arc they span', `${Number(m.span).toFixed(0)}°`]);
+}
+
+/**
+ * Esquemas propios (SVG) calculados al compilar:
+ * - conjunción: campo de visión con los dos cuerpos a escala real
+ * - alineación: la eclíptica desplegada con el Sol y los planetas
+ */
+let field: { x: number; y: number; name: string; r: number }[] = [];
+let fieldScale = 0;
+if (e.type === 'conjunction') {
+  const obs = new A.Observer(0, 0, 0);
+  const eqs = [m.a, m.b].map((b: string) => A.Equator(A.Body[b as 'Moon'], e.peak, obs, true, true));
+  // Diferencia de AR con signo, corrigiendo el salto 24h → 0h
+  const dRA = ((eqs[1].ra - eqs[0].ra + 36) % 24) - 12;
+  const ra0 = eqs[0].ra + dRA / 2, dec0 = (eqs[0].dec + eqs[1].dec) / 2;
+  fieldScale = Math.max(1, Math.ceil(Number(m.sep) * 1.6)); // grados que abarca el campo
+  field = eqs.map((q, i) => {
+    const dx = -(((q.ra - ra0 + 36) % 24) - 12) * 15 * Math.cos((dec0 * Math.PI) / 180); // el este queda a la izquierda, como en el cielo
+    const dy = -(q.dec - dec0);
+    const body = i === 0 ? m.a : m.b;
+    return { x: 100 + (dx / fieldScale) * 90, y: 100 + (dy / fieldScale) * 90, name: bodyName(lang, body), r: body === 'Moon' ? Math.max(3, (0.52 / fieldScale) * 90) : 3 };
+  });
+}
+let strip: { x: number; name: string; sun?: boolean }[] = [];
+if (e.type === 'alignment') {
+  const lonOf = (b: string) => A.Ecliptic(A.GeoVector(A.Body[b as 'Sun'], e.peak, true)).elon;
+  const sun = lonOf('Sun');
+  const rel = (b: string) => ((lonOf(b) - sun + 540) % 360) - 180; // −180…180, Sol en 0
+  // x negativo = a la izquierda = al este del Sol (planetas del anochecer)
+  strip = [{ x: 0, name: bodyName(lang, 'Sun'), sun: true }, ...String(m.planets).split(',').map((p) => ({ x: -rel(p), name: bodyName(lang, p) }))];
+}
+
 const modules = {
   solar: [
     { phase: 4, title: es ? 'Mapa con la franja de totalidad/anularidad y animación de la sombra sobre la Tierra.' : 'Map with the totality/annularity path and an animation of the shadow crossing the Earth.', height: '420px' },
@@ -63,6 +109,12 @@ const modules = {
   meteor: [
     { phase: 3, title: es ? 'Radiante en el mapa del cielo y mejores horas para tu ubicación.' : 'Radiant on the sky map and best hours for your location.', height: '320px' },
     { phase: 5, title: es ? 'Curva de actividad alrededor del máximo e interferencia de la Luna.' : 'Activity curve around the peak and Moon interference.', height: '200px' },
+  ],
+  conjunction: [
+    { phase: 3, title: es ? 'Animación del acercamiento en el mapa del cielo y gráfico de separación día a día.' : 'Animation of the approach on the sky map and a day-by-day separation chart.', height: '240px' },
+  ],
+  alignment: [
+    { phase: 3, title: es ? 'Vista del horizonte para tu ubicación a la hora recomendada.' : 'Horizon view for your location at the recommended time.', height: '240px' },
   ],
 }[e.type];
 ---
@@ -76,11 +128,49 @@ const modules = {
   <section class="wrap body">
     <dl class="facts">
       {facts.map(([k, v]) => <div><dt class="label">{k}</dt><dd class="mono">{v}</dd></div>)}
+      {moonNote && <p class="note dim">{moonNote}</p>}
       {e.type === 'solar' && (
         <p class="warn">{es ? 'Nunca mires al Sol sin un filtro certificado ISO 12312-2, salvo durante la totalidad.' : 'Never look at the Sun without an ISO 12312-2 certified filter, except during totality.'}</p>
       )}
     </dl>
     <div class="blocks">
+      {e.type === 'conjunction' && (
+        <figure class="diagram">
+          <svg viewBox="0 0 200 200" role="img" aria-label={name}>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="var(--rule)" />
+            <line x1="100" y1="8" x2="100" y2="192" stroke="var(--rule)" stroke-dasharray="2 4" />
+            <line x1="8" y1="100" x2="192" y2="100" stroke="var(--rule)" stroke-dasharray="2 4" />
+            {field.map((f) => (
+              <g>
+                <circle cx={f.x} cy={f.y} r={f.r} fill="var(--paper)" />
+                <text x={f.x + f.r + 4} y={f.y - f.r - 2} fill="var(--paper-dim)" font-size="8" font-family="var(--mono)">{f.name}</text>
+              </g>
+            ))}
+            <text x="12" y="196" fill="var(--paper-dim)" font-size="7" font-family="var(--mono)">N ↑ · E ←</text>
+          </svg>
+          <figcaption class="label">{es ? `Campo de ${fieldScale * 2}° de diámetro, a escala (un dedo índice a brazo extendido ≈ 1°)` : `${fieldScale * 2}° wide field, to scale (index finger at arm’s length ≈ 1°)`}</figcaption>
+        </figure>
+      )}
+      {e.type === 'alignment' && (
+        <figure class="diagram">
+          <svg viewBox="0 0 400 90" role="img" aria-label={name}>
+            <line x1="10" y1="45" x2="390" y2="45" stroke="var(--rule)" />
+            {[-180, -90, 0, 90, 180].map((d) => (
+              <g>
+                <line x1={200 + d * (170 / 180)} y1="40" x2={200 + d * (170 / 180)} y2="50" stroke="var(--rule)" />
+                <text x={200 + d * (170 / 180)} y="66" fill="var(--paper-dim)" font-size="8" text-anchor="middle" font-family="var(--mono)">{d === 0 ? '0°' : `${Math.abs(d)}° ${d < 0 ? 'E' : es ? 'O' : 'W'}`}</text>
+              </g>
+            ))}
+            {strip.map((p, i) => (
+              <g>
+                <circle cx={200 + p.x * (170 / 180)} cy="45" r={p.sun ? 6 : 3.5} fill={p.sun ? 'var(--amber)' : 'var(--paper)'} />
+                <text x={200 + p.x * (170 / 180)} y={i % 2 ? 84 : 28} fill="var(--paper)" font-size="9" text-anchor="middle" font-family="var(--sans)">{p.name}</text>
+              </g>
+            ))}
+          </svg>
+          <figcaption class="label">{es ? 'La eclíptica desplegada: distancia de cada planeta al Sol (este a la izquierda)' : 'The ecliptic unrolled: each planet’s distance from the Sun (east to the left)'}</figcaption>
+        </figure>
+      )}
       {modules.map((b) => <Blueprint lang={lang} phase={b.phase} title={b.title} height={b.height} />)}
     </div>
   </section>
@@ -91,11 +181,15 @@ const modules = {
   .head a { text-decoration: none; font-size: 0.8125rem; }
   .head h1 { margin-top: 16px; max-width: 16ch; }
   .date { font-size: 1.25rem; margin-top: 16px; }
-  .body { margin-top: 48px; display: grid; gap: 40px; }
+  .body { margin-top: 48px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 900px) { .body { grid-template-columns: 340px 1fr; } }
   .facts { margin: 0; }
   .facts div { padding: 12px 0; border-top: 1px solid var(--rule); }
   .facts dd { margin: 4px 0 0; font-size: 1.0625rem; }
+  .note { margin-top: 20px; font-size: 0.8125rem; }
   .warn { margin-top: 24px; padding: 12px 0 0 14px; border-left: 2px solid var(--signal); color: var(--signal); font-size: 0.875rem; }
-  .blocks { display: grid; gap: 24px; align-content: start; }
+  .blocks { display: grid; gap: 24px; align-content: start; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .diagram { margin: 0; border: 1px solid var(--rule); padding: 16px; }
+  .diagram svg { width: 100%; max-height: 420px; display: block; }
+  .diagram figcaption { margin-top: 12px; }
 </style>

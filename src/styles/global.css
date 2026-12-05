@@ -91,6 +91,7 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .tag[data-type='solar'] { color: var(--amber); }
 .tag[data-type='lunar'] { color: var(--paper); }
 .tag[data-type='meteor'] { color: var(--paper-dim); }
+.tag[data-type='conjunction'], .tag[data-type='alignment'] { color: var(--paper-dim); }
 
 /* Bloque "en construcción" con aspecto de plano técnico */
 .blueprint {

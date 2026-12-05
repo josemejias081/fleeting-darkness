@@ -17,8 +17,8 @@ const year = new Date().getUTCFullYear();
 const years = Array.from({ length: 6 }, (_, i) => year + i);
 const events = allEvents(new Date(Date.UTC(year, 0, 1)), new Date(Date.UTC(year + 1, 0, 1)));
 const L = lang === 'es'
-  ? { title: 'Calendario de fenómenos', intro: 'Eclipses y lluvias de estrellas calculados para cualquier año. Elige un año, filtra por tipo o escribe lo que buscas.', search: 'Buscar: “Perseidas”, “total”, “anular”…', all: 'Todos', empty: 'Ningún fenómeno coincide con la búsqueda.', conj: 'Conjunciones y alineaciones planetarias, y filtro “visible desde mi ubicación”.' }
-  : { title: 'Event calendar', intro: 'Eclipses and meteor showers computed for any year. Pick a year, filter by type or type what you are looking for.', search: 'Search: “Perseids”, “total”, “annular”…', all: 'All', empty: 'No event matches your search.', conj: 'Planetary conjunctions and alignments, and a “visible from my location” filter.' };
+  ? { title: 'Calendario de fenómenos', intro: 'Eclipses, lluvias de estrellas, conjunciones y alineaciones calculados para cualquier año. Elige un año, filtra por tipo o escribe lo que buscas.', search: 'Buscar: “Perseidas”, “total”, “anular”…', all: 'Todos', empty: 'Ningún fenómeno coincide con la búsqueda.', conj: 'Filtro “visible desde mi ubicación” y exportar al calendario.' }
+  : { title: 'Event calendar', intro: 'Eclipses, meteor showers, conjunctions and alignments computed for any year. Pick a year, filter by type or type what you are looking for.', search: 'Search: “Perseids”, “total”, “annular”…', all: 'All', empty: 'No event matches your search.', conj: '“Visible from my location” filter and calendar export.' };
 ---
 <Base lang={lang} title={t('nav.events')} description={L.intro} section="events">
   <section class="wrap head">
@@ -37,6 +37,8 @@ const L = lang === 'es'
       <button type="button" data-type="solar" aria-pressed="false">{t('type.solar')}</button>
       <button type="button" data-type="lunar" aria-pressed="false">{t('type.lunar')}</button>
       <button type="button" data-type="meteor" aria-pressed="false">{t('type.meteor')}</button>
+      <button type="button" data-type="conjunction" aria-pressed="false">{t('type.conjunction')}</button>
+      <button type="button" data-type="alignment" aria-pressed="false">{t('type.alignment')}</button>
     </div>
     <div class="seg years" role="group" aria-label="Año">
       {years.map((y, i) => <button type="button" data-year={y} aria-pressed={i === 0 ? 'true' : 'false'} class="mono">{y}</button>)}
@@ -60,7 +62,7 @@ const L = lang === 'es'
 </Base>
 
 <script>
-  import { allEvents } from '../../../lib/events';
+  import { loadYear } from '../../../lib/events-client';
   import { eventRowsHTML } from '../../../components/EventRows';
   import type { Lang } from '../../../i18n/ui';
 
@@ -74,11 +76,12 @@ const L = lang === 'es'
   // Quita acentos y mayúsculas para que "perseidas" encuentre "Perseidas"
   const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
-  function render() {
-    const from = new Date(Date.UTC(state.year, 0, 1));
-    const to = new Date(Date.UTC(state.year + 1, 0, 1));
+  let seq = 0; // evita que una respuesta antigua pise a una más reciente
+  async function render() {
+    const mine = ++seq;
     const terms = norm(q.value).split(/\s+/).filter(Boolean);
-    const rows = allEvents(from, to).filter((e) => !state.type || e.type === state.type);
+    const rows = (await loadYear(state.year)).filter((e) => !state.type || e.type === state.type);
+    if (mine !== seq) return;
     tbody.innerHTML = eventRowsHTML(lang, rows);
     // Búsqueda sobre el texto visible de cada fila
     let shown = 0;

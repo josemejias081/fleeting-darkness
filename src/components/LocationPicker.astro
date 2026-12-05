@@ -1,0 +1,122 @@
+---
+/**
+ * Selector de ubicación: muestra el lugar actual y permite cambiarlo
+ * (GPS, lista de ciudades o coordenadas a mano). Se puede poner varias
+ * veces en una misma página: todos se sincronizan con el evento `fd-location`.
+ */
+import cities from '../data/cities.json';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = lang === 'es'
+  ? { from: 'Desde', change: 'Cambiar', gps: 'Usar mi ubicación', city: 'O elige una ciudad', manual: 'O escribe las coordenadas', lat: 'Latitud', lon: 'Longitud', save: 'Guardar', approx: 'aproximada por tu zona horaria', def: 'por defecto', mine: 'Mi ubicación', locating: 'Localizando…', denied: 'No se pudo obtener la ubicación.', choose: '— Ciudad —' }
+  : { from: 'From', change: 'Change', gps: 'Use my location', city: 'Or pick a city', manual: 'Or type coordinates', lat: 'Latitude', lon: 'Longitude', save: 'Save', approx: 'guessed from your time zone', def: 'default', mine: 'My location', locating: 'Locating…', denied: 'Could not get your location.', choose: '— City —' };
+const sorted = [...cities].sort((a, b) => a.name.localeCompare(b.name, lang));
+---
+<details class="loc" data-loc data-l={JSON.stringify(L)}>
+  <summary>
+    <span class="label">{L.from}</span>
+    <span class="name" data-loc-name>…</span>
+    <span class="mono dim coords" data-loc-coords></span>
+    <span class="note dim" data-loc-note></span>
+    <span class="change">{L.change}</span>
+  </summary>
+  <div class="panel">
+    <button type="button" data-loc-gps>{L.gps}</button>
+    <p class="msg dim" data-loc-msg role="status"></p>
+    <label>
+      <span class="label">{L.city}</span>
+      <select data-loc-city>
+        <option value="">{L.choose}</option>
+        {sorted.map((c) => <option value={c.name}>{c.name}</option>)}
+      </select>
+    </label>
+    <fieldset>
+      <legend class="label">{L.manual}</legend>
+      <label><span class="dim">{L.lat}</span><input data-loc-lat type="number" step="0.01" min="-90" max="90" inputmode="decimal" /></label>
+      <label><span class="dim">{L.lon}</span><input data-loc-lon type="number" step="0.01" min="-180" max="180" inputmode="decimal" /></label>
+      <button type="button" data-loc-save>{L.save}</button>
+    </fieldset>
+  </div>
+</details>
+
+<script>
+  import { getPlace, setPlace, locateMe, cities, type StoredPlace } from '../lib/location';
+
+  const fmt = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? pos : neg}`;
+
+  function paint(root: HTMLElement, p: StoredPlace) {
+    const L = JSON.parse(root.dataset.l!);
+    root.querySelector('[data-loc-name]')!.textContent = p.name;
+    root.querySelector('[data-loc-coords]')!.textContent = `${fmt(p.lat, 'N', 'S')} ${fmt(p.lon, 'E', document.documentElement.lang === 'es' ? 'O' : 'W')}`;
+    root.querySelector('[data-loc-note]')!.textContent = p.source === 'tz' ? `(${L.approx})` : p.source === 'default' ? `(${L.def})` : '';
+    (root.querySelector('[data-loc-lat]') as HTMLInputElement).value = String(p.lat);
+    (root.querySelector('[data-loc-lon]') as HTMLInputElement).value = String(p.lon);
+  }
+
+  document.querySelectorAll<HTMLDetailsElement>('[data-loc]').forEach((root) => {
+    const L = JSON.parse(root.dataset.l!);
+    const msg = root.querySelector('[data-loc-msg]')!;
+    paint(root, getPlace());
+
+    root.querySelector('[data-loc-gps]')!.addEventListener('click', async () => {
+      msg.textContent = L.locating;
+      try {
+        setPlace(await locateMe(L.mine));
+        msg.textContent = '';
+        root.open = false;
+      } catch {
+        msg.textContent = L.denied;
+      }
+    });
+
+    root.querySelector('[data-loc-city]')!.addEventListener('change', (ev) => {
+      const c = cities.find((x) => x.name === (ev.target as HTMLSelectElement).value);
+      if (c) { setPlace(c); root.open = false; }
+    });
+
+    root.querySelector('[data-loc-save]')!.addEventListener('click', () => {
+      const lat = Number((root.querySelector('[data-loc-lat]') as HTMLInputElement).value);
+      const lon = Number((root.querySelector('[data-loc-lon]') as HTMLInputElement).value);
+      if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+        setPlace({ lat, lon, name: `${lat.toFixed(2)}, ${lon.toFixed(2)}`, tz: Intl.DateTimeFormat().resolvedOptions().timeZone });
+        root.open = false;
+      }
+    });
+  });
+
+  window.addEventListener('fd-location', (ev) => {
+    document.querySelectorAll<HTMLElement>('[data-loc]').forEach((r) => paint(r, (ev as CustomEvent).detail));
+  });
+</script>
+
+<style>
+  .loc { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  summary {
+    list-style: none; cursor: pointer;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
+    padding: 12px 0;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .name { font-family: var(--serif); font-size: 1.25rem; }
+  .coords, .note { font-size: 0.8125rem; }
+  .change { margin-left: auto; font-size: 0.8125rem; border-bottom: 1px solid var(--rule); }
+  summary:hover .change, .loc[open] .change { color: var(--amber); border-color: var(--amber); }
+  .panel { display: grid; gap: 18px; padding: 8px 0 20px; max-width: 520px; }
+  .msg { margin: 0; font-size: 0.8125rem; min-height: 1em; }
+  label { display: grid; gap: 6px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+  legend { margin-bottom: 8px; padding: 0; }
+  fieldset label { width: 130px; }
+  select, input {
+    font: 0.9375rem var(--mono); color: var(--paper); background: var(--ink);
+    border: 1px solid var(--rule); padding: 8px 10px; border-radius: 0; width: 100%;
+  }
+  select:focus, input:focus { outline: none; border-color: var(--amber); }
+  button {
+    font: 0.875rem var(--sans); color: var(--paper); background: none; cursor: pointer;
+    border: 1px solid var(--paper-dim); padding: 8px 14px; width: fit-content;
+  }
+  button:hover { border-color: var(--amber); color: var(--amber); }
+</style>

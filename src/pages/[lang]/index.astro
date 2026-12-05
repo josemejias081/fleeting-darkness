@@ -1,12 +1,13 @@
 ---
 /**
  * 01 — Esta noche. Portada con el próximo eclipse total, la Luna de hoy
- * y la lista de próximos fenómenos. Se calcula al compilar y se vuelve a
- * calcular en el navegador con la hora real del visitante.
+ * el cielo de esta noche para la ubicación del usuario y los próximos
+ * fenómenos (precalculados en /data/events/AAAA.json).
  */
 import Base from '../../layouts/Base.astro';
 import Chapter from '../../components/Chapter.astro';
 import Blueprint from '../../components/Blueprint.astro';
+import TonightPanel from '../../components/TonightPanel.astro';
 import { eventRowsHTML } from '../../components/EventRows';
 import { allEvents, solarEclipses, moonNow } from '../../lib/events';
 import { fmtDate, fmtTime, fmtLat, fmtLon } from '../../lib/format';
@@ -19,7 +20,7 @@ const t = useT(lang);
 
 const now = new Date();
 const yearAhead = new Date(now.getTime() + 400 * 86400000);
-const upcoming = allEvents(now, yearAhead).slice(0, 10);
+const upcoming = allEvents(now, yearAhead).slice(0, 12);
 const nextTotal = solarEclipses(now, new Date(now.getTime() + 5 * 365 * 86400000)).find((e) => e.kind === 'total')!;
 const moon = moonNow(now);
 const daysLeft = Math.floor((nextTotal.peak.getTime() - now.getTime()) / 86400000);
@@ -54,6 +55,10 @@ const daysLeft = Math.floor((nextTotal.peak.getTime() - now.getTime()) / 8640000
   </section>
 
   <section class="wrap split">
+    <div>
+      <h2>{lang === 'es' ? 'El cielo de esta noche' : 'Tonight’s sky'}</h2>
+      <TonightPanel lang={lang} />
+    </div>
     <div class="moon-block">
       <p class="label">{t('home.moon')}</p>
       <div class="moon-row">
@@ -68,8 +73,6 @@ const daysLeft = Math.floor((nextTotal.peak.getTime() - now.getTime()) / 8640000
         </dl>
       </div>
     </div>
-    <Blueprint lang={lang} phase={3} height="220px"
-      title={lang === 'es' ? 'Planetas visibles esta noche desde tu ubicación, con hora de salida y puesta.' : 'Planets visible tonight from your location, with rise and set times.'} />
   </section>
 
   <section class="wrap">
@@ -93,7 +96,8 @@ const daysLeft = Math.floor((nextTotal.peak.getTime() - now.getTime()) / 8640000
 </Base>
 
 <script>
-  import { allEvents, moonNow } from '../../lib/events';
+  import { moonNow } from '../../lib/events';
+  import { loadRange } from '../../lib/events-client';
   import { fmtDate } from '../../lib/format';
   import { moonPath } from '../../lib/moon';
   import { eventRowsHTML } from '../../components/EventRows';
@@ -103,8 +107,9 @@ const daysLeft = Math.floor((nextTotal.peak.getTime() - now.getTime()) / 8640000
   const now = new Date();
 
   // Recalcula con la fecha del visitante (la página pudo compilarse hace días)
-  const rows = allEvents(now, new Date(now.getTime() + 400 * 86400000)).slice(0, 10);
-  document.getElementById('fd-upcoming')!.innerHTML = eventRowsHTML(lang, rows);
+  loadRange(now, new Date(now.getTime() + 400 * 86400000)).then((rows) => {
+    if (rows.length) document.getElementById('fd-upcoming')!.innerHTML = eventRowsHTML(lang, rows.slice(0, 12));
+  });
 
   const m = moonNow(now);
   document.getElementById('fd-moon')!.setAttribute('d', moonPath(m.angle));
@@ -126,12 +131,11 @@ const daysLeft = Math.floor((nextTotal.peak.getTime() - now.getTime()) / 8640000
   setInterval(tick, 1000);
 
   // Las filas completas son clicables
-  document.querySelectorAll<HTMLElement>('tr[data-href]').forEach((tr) =>
-    tr.addEventListener('click', (ev) => {
-      if ((ev.target as HTMLElement).closest('a')) return;
-      location.href = tr.dataset.href!;
-    }),
-  );
+  // (delegado en la tabla, porque las filas se reemplazan al cargar los datos)
+  document.getElementById('fd-upcoming')!.addEventListener('click', (ev) => {
+    const tr = (ev.target as HTMLElement).closest<HTMLElement>('tr[data-href]');
+    if (tr && !(ev.target as HTMLElement).closest('a')) location.href = tr.dataset.href!;
+  });
 </script>
 
 <style>
@@ -146,9 +150,12 @@ const daysLeft = Math.floor((nextTotal.peak.getTime() - now.getTime()) / 8640000
   .eclipse { width: 100%; max-width: 240px; justify-self: center; }
   @media (min-width: 900px) { .eclipse { max-width: 360px; } }
 
-  .split { display: grid; gap: 32px; }
-  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } }
-  .moon-block { border-top: 1px solid var(--rule); padding-top: 14px; }
+  .split { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1000px) { .split { grid-template-columns: 1fr 300px; } }
+  .split > * { min-width: 0; }
+  .split h2 { margin-bottom: 20px; }
+  .moon-block { border-top: 1px solid var(--rule); padding-top: 14px; align-self: start; }
+  @media (min-width: 1000px) { .moon-row { flex-direction: column; align-items: flex-start; } }
   .moon-row { display: flex; gap: 28px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
   dl { display: grid; grid-template-columns: auto auto; gap: 6px 20px; margin: 0; font-size: 0.875rem; }
   dd { margin: 0; }

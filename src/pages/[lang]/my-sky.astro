@@ -1,5 +1,6 @@
 ---
 import Stub from '../../components/Stub.astro';
+import TonightPanel from '../../components/TonightPanel.astro';
 import { langPaths, type Lang } from '../../i18n/ui';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -12,7 +13,7 @@ const c = {
       'Favoritos: marca eclipses, lluvias o conjunciones.',
       'Exporta tus favoritos a tu calendario (.ics) con recordatorio.',
     ],
-    blocks: [{ phase: 5, title: 'Panel con ubicación, favoritos y exportación a calendario.', height: '320px' }],
+    blocks: [{ phase: 5, title: 'Favoritos y exportación a calendario.', height: '200px' }],
   },
   en: {
     title: 'Your sky, your events',
@@ -22,8 +23,10 @@ const c = {
       'Favourites: bookmark eclipses, showers or conjunctions.',
       'Export favourites to your calendar (.ics) with a reminder.',
     ],
-    blocks: [{ phase: 5, title: 'Panel with location, favourites and calendar export.', height: '320px' }],
+    blocks: [{ phase: 5, title: 'Favourites and calendar export.', height: '200px' }],
   },
 }[lang];
 ---
-<Stub lang={lang} section="mysky" {...c} />
+<Stub lang={lang} section="mysky" {...c}>
+  <TonightPanel lang={lang} />
+</Stub>

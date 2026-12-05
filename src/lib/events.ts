@@ -7,20 +7,13 @@
  */
 import * as A from 'astronomy-engine';
 import showersData from '../data/meteor-showers.json';
+import { conjunctions, alignments } from './conjunctions';
 
-export type EventType = 'solar' | 'lunar' | 'meteor';
+import type { SkyEvent } from './events-types';
+export * from './events-types';
 
-export interface SkyEvent {
-  /** Identificador estable, usado en la URL: p. ej. "solar-2027-08-02" */
-  id: string;
-  type: EventType;
-  /** Subtipo: total, anular, parcial, penumbral… o el código de la lluvia */
-  kind: string;
-  /** Instante del máximo (UTC) */
-  peak: Date;
-  /** Datos extra según el tipo */
-  meta: Record<string, number | string | undefined>;
-}
+/** Años para los que se generan datos y fichas al compilar. */
+export const YEAR_RANGE = { from: 2020, to: 2035 };
 
 const isoDay = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -82,10 +75,56 @@ export function meteorShowers(from: Date, to: Date): SkyEvent[] {
   return out;
 }
 
+/** Conjunciones como fenómenos del calendario. */
+export function conjunctionEvents(from: Date, to: Date): SkyEvent[] {
+  return conjunctions(from, to).map((c) => ({
+    id: `conj-${c.a.toLowerCase()}-${c.b.toLowerCase()}-${isoDay(c.peak)}`,
+    type: 'conjunction',
+    kind: c.a === 'Moon' ? 'moon' : 'planets',
+    peak: c.peak,
+    meta: { a: c.a, b: c.b, sep: c.sep, elong: c.elong, side: c.side },
+  }));
+}
+
+/** Alineaciones ("desfiles") como fenómenos del calendario. */
+export function alignmentEvents(from: Date, to: Date): SkyEvent[] {
+  return alignments(from, to).map((w) => ({
+    id: `align-${isoDay(w.peak)}`,
+    type: 'alignment',
+    kind: String(w.planets.length),
+    peak: w.peak,
+    meta: { planets: w.planets.join(','), span: w.span, side: w.side, start: w.start.toISOString(), end: w.end.toISOString() },
+  }));
+}
+
+/**
+ * Todos los fenómenos de un año, en caché: al compilar, muchas páginas piden
+ * el mismo año y así solo se calcula una vez.
+ */
+const yearCache = new Map<number, SkyEvent[]>();
+export function eventsForYear(year: number): SkyEvent[] {
+  let list = yearCache.get(year);
+  if (!list) {
+    const from = new Date(Date.UTC(year, 0, 1)), to = new Date(Date.UTC(year + 1, 0, 1));
+    list = [
+      ...solarEclipses(from, to), ...lunarEclipses(from, to), ...meteorShowers(from, to),
+      ...conjunctionEvents(from, to),
+      // Ampliamos el margen para no partir en dos una alineación que cruza el año nuevo
+      ...alignmentEvents(new Date(from.getTime() - 45 * 86400000), new Date(to.getTime() + 45 * 86400000))
+        .filter((e) => e.peak >= from && e.peak < to),
+    ].sort((a, b) => a.peak.getTime() - b.peak.getTime());
+    yearCache.set(year, list);
+  }
+  return list;
+}
+
 /** Todos los fenómenos entre dos fechas, ordenados cronológicamente. */
 export function allEvents(from: Date, to: Date): SkyEvent[] {
-  return [...solarEclipses(from, to), ...lunarEclipses(from, to), ...meteorShowers(from, to)]
-    .sort((a, b) => a.peak.getTime() - b.peak.getTime());
+  const out: SkyEvent[] = [];
+  for (let y = from.getUTCFullYear(); y <= to.getUTCFullYear(); y++) {
+    out.push(...eventsForYear(y).filter((e) => e.peak >= from && e.peak < to));
+  }
+  return out;
 }
 
 /** Fase lunar actual: ángulo (0 = nueva, 180 = llena) y fracción iluminada. */
@@ -101,6 +140,3 @@ export function moonNow(date = new Date()) {
 export function julianDate(date = new Date()) {
   return new A.AstroTime(date).ut + 2451545.0;
 }
-
-/** Serializa un evento para pasarlo al navegador como JSON. */
-export const toJSON = (e: SkyEvent) => ({ ...e, peak: e.peak.toISOString() });
