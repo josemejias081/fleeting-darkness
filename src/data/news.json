@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T14:51:16.882Z",
+ "updated": "2026-12-06T14:56:39.698Z",
  "apod": {
   "date": "2026-12-05",
   "title": "MESSENGER's First Day",
@@ -15,6 +15,24 @@
   "tr": "argos"
  },
  "items": [
+  {
+   "id": "c9448b76b5b1",
+   "url": "https://europeanspaceflight.com/launch-of-dlrs-reusable-rocket-stage-demonstrator-slips-to-may-2027/",
+   "source": "European Spaceflight",
+   "published": "2026-12-06T06:00:31Z",
+   "title": "Launch of DLR’s Reusable Rocket Stage Demonstrator Slips to May 2027",
+   "summary": "As the German aerospace agency DLR conducts a final round of testing of its Reusability Flight Experiment (ReFEx), it has announced that it is targeting May 2027 for the demonstrator’s launch. The flight had previously been expected to take place before the end of 2026. In a 3…",
+   "topic": "exploration"
+  },
+  {
+   "id": "b762fe73760f",
+   "url": "https://spaceflightnow.com/2026/12/05/live-coverage-spacex-to-launch-intelligence-gathering-satellites-for-the-nro/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-05T18:44:12Z",
+   "title": "Live coverage: SpaceX to launch intelligence-gathering satellites for the NRO",
+   "summary": "This will be the fifth mission of 2026 supporting the NRO’s low Earth orbit constellation. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled for 1 p.m. PST (4 p.m. EST / 2100 UTC).",
+   "topic": "exploration"
+  },
   {
    "id": "61f450da2bb7",
    "url": "https://europeanspaceflight.com/esa-to-redirect-e260m-from-existing-programmes-to-fund-new-exploration-projects/",
@@ -745,18 +763,6 @@
    "topic": "cosmos",
    "title_es": "Webb mide la distancia a la explosión de radio rápida más lejana, sugiriendo origen",
    "summary_es": "Primero descubierta en 2007, las ráfagas rápidas de radio son flashes enigmáticos, millisecond-long de emisión de radio del Universo distante. Su origen sigue siendo incierto, sobre todo porque la mayoría se ve una y nunca más. Los astrónomos usando el telescopio espacial NASA/ESA/CSA James Webb...",
-   "tr": "argos"
-  },
-  {
-   "id": "b91a6d8fa50e",
-   "url": "http://noirlab.edu/public/news/noirlab2624/",
-   "source": "NOIRLab",
-   "published": "2026-10-06T16:00:00.000Z",
-   "title": "Gemini North Reveals Pearl-Like Knots in the Remnant of a Supernova Witnessed in the Year 1181",
-   "summary": "The Gemini North telescope located on Maunakea in Hawai‘i has revealed the most detailed view yet of Pa 30, the likely remnant of the historic supernova seen in the year 1181. The new observations reveal that its famous “firework” filaments are not smooth streaks, but chains of…",
-   "topic": "cosmos",
-   "title_es": "Gemini North reveals Pearl-Like Knots in the Remnant of a Supernova Witnessed in the Year 1181",
-   "summary_es": "El telescopio Gemini North situado en Maunakea en Hawai'i ha revelado la vista más detallada de Pa 30, el remanente probable de la supernova histórica vista en el año 1181. Las nuevas observaciones revelan que sus famosos filamentos “fuegos” no son lisas, sino cadenas de...",
    "tr": "argos"
   }
  ]
