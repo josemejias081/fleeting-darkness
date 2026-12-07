@@ -1,20 +1,107 @@
 {
- "updated": "2026-12-06T14:56:39.698Z",
+ "updated": "2026-12-07T17:58:50.022Z",
  "apod": {
-  "date": "2026-12-05",
-  "title": "MESSENGER's First Day",
-  "explanation": "One solar day on a planet is the length of time from noon to noon. A solar day lasts 24 hours on planet Earth. On Mercury a solar day is about 176 Earth days long and beginning in April 2011 , during its first Mercury solar day in orbit, the MESSENGER spacecraft imaged nearly the entire surface of the innermost planet . The image data was used to generate a global monochrome map at 250 meters per pixel resolution and a 1 kilometer per pixel resolution color map. Shown here are examples of both monochrome (left) and color maps. The mosaics were constructed from thousands of images made under uniform lighting conditions, and centered along the planet's 75 degrees East longitude meridian . After more than 4 years in Mercury orbit, the MESSENGER spacecraft was targeted to impact the surface on April 30, 2015. That marked the end of the first Mercury orbiter's pioneering exploration of the rocky terrestrial world.",
-  "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg?w=1400&fit=clip",
-  "hdurl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg?w=1619&h=992&fit=clip",
-  "page": "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
+  "date": "2026-12-07",
+  "title": "Deep Andromeda",
+  "explanation": "What are those clouds surrounding the Andromeda galaxy? This galaxy is often imaged by planet Earth -based astronomers because it is the nearest large spiral galaxy . To many, M31 is a familiar sight, with its dark dust lane s, bright yellowish core , and spiral arms traced by clouds of bright blue stars . The featured image of Andromeda may look unfamiliar, though, because it is so deep -- taken over two years and including nearly 250 hours of sky exposure. This carefully processed deep portrait offers strikingly unfamiliar features nearby such as blue and red filaments of glowing ionized oxygen and hydrogen gas. Most of these gas clouds likely lie in the foreground, possibly associated with pervasive interstellar clouds in and around our Milky Way Galaxy . Some of the lighter clouds around the disk, though, likely result from stars actually associated with Andromeda.",
+  "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/M31Deep_Kayali_1824.jpg?w=1400&fit=clip",
+  "hdurl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/M31Deep_Kayali_1824.jpg?w=1824&h=1227&fit=clip",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-7-deep-andromeda/",
   "media_type": "image",
-  "copyright": "NASA / JHU APL / CIW",
-  "alt": "Two maps of a hemisphere of Mercury. One in black and white and one in color.",
-  "title_es": "Primer día de MESSENGER",
-  "explanation_es": "Un día solar en un planeta es la duración del tiempo del mediodía al mediodía. Un día solar dura 24 horas en el planeta Tierra. En Mercurio un día solar es alrededor de 176 días de la Tierra y a partir de abril de 2011, durante su primer día solar de Mercurio en órbita, la nave espacial MESSENGER imaginó casi toda la superficie del planeta más interior. Los datos de la imagen se utilizaron para generar un mapa monocromático global a 250 metros por resolución de píxeles y un mapa de color de resolución de 1 kilómetro por pixel. Se muestran aquí ejemplos de mapas monocromáticos (izquierda) y de color. Los mosaicos fueron construidos a partir de miles de imágenes hechas bajo condiciones uniformes de iluminación, y se centraron a lo largo de los 75 grados meridiano de longitud oriental del planeta. Después de más de 4 años en la órbita de Mercurio, la nave espacial MESSENGER fue dirigida a impactar la superficie el 30 de abril de 2015. Eso marcó el final de la primera exploración pionera del orbitador de Mercurio del mundo terrestre rocoso.",
-  "tr": "argos"
+  "copyright": "Kay Ogetay",
+  "alt": "See Explanation. Clicking on the picture will download the highest resolution version available."
  },
  "items": [
+  {
+   "id": "fe5ae0db5170",
+   "url": "https://doi.org/10.3847/PSJ/ae9f3d#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=the-highly-unusual-behavior-and-chemical-composition-of-interstellar-comet-2i-borisov",
+   "source": "AAS Nova",
+   "published": "2026-12-07T17:00:53.000Z",
+   "title": "The Highly Unusual Behavior and Chemical Composition of Interstellar Comet 2I/Borisov",
+   "summary": "Comet 2I/Borisov exhibited extremely large increases in certain production rate ratios, reaching levels unprecedented among comets observed from Lowell Observatory.",
+   "topic": "solar-system"
+  },
+  {
+   "id": "60c60683e582",
+   "url": "https://aasnova.org/2026/12/07/modeling-the-winds-of-distant-stars/?utm_source=rss&utm_medium=rss&utm_campaign=modeling-the-winds-of-distant-stars",
+   "source": "AAS Nova",
+   "published": "2026-12-07T17:00:36.000Z",
+   "title": "Modeling the Winds of Distant Stars",
+   "summary": "Almost all stars produce a stellar wind of some kind, but the winds of distant stars are difficult to constrain. New simulations examine the winds of rapidly rotating solar-type stars and the effects they might have on their planets.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "fd0a5949d702",
+   "url": "https://science.nasa.gov/svs/satellites-in-the-thermosphere/",
+   "source": "NASA",
+   "published": "2026-12-07T17:00:00Z",
+   "title": "Satellites in the Thermosphere",
+   "summary": "Visualizations by: AJ Christensen Produced by: Lacey Young and Joy Ng Scientific consulting by: Slava Merkin, Wenbin Wang, Nikhil Rao, Michael Wiltberger, and Katherine Garcia-Sage From May 7-11, 2024, multiple strong solar flares and at least seven coronal mass ejections (CMEs)…",
+   "topic": "sun"
+  },
+  {
+   "id": "e8e883b7f73b",
+   "url": "https://science.nasa.gov/svs/the-ionosphere-and-thermosphere-respond-to-may-2024-solar-storm/",
+   "source": "NASA",
+   "published": "2026-12-07T17:00:00Z",
+   "title": "The Ionosphere and Thermosphere Respond to May 2024 Solar Storm",
+   "summary": "Visualizations by: AJ Christensen Produced by: Lacey Young and Joy Ng Scientific consulting by: Slava Merkin, Wenbin Wang, Nikhil Rao, Michael Wiltberger, and Katherine Garcia-Sage From May 7-11, 2024, multiple strong solar flares and at least seven coronal mass ejections (CMEs)…",
+   "topic": "sun"
+  },
+  {
+   "id": "311f5d02a278",
+   "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-heliophysics-prize/",
+   "source": "NASA",
+   "published": "2026-12-07T15:19:57Z",
+   "title": "NASA Heliophysics Prize",
+   "summary": "The NASA Heliophysics Prize will recognize recent research breakthroughs in heliophysics and accelerate their continued development. The inaugural prize invites researchers to demonstrate significant advances across three tracks. Award: $1.5 million in planned cash prizes…",
+   "topic": "exploration"
+  },
+  {
+   "id": "630a5a8c9a35",
+   "url": "https://spaceflightnow.com/2026/12/07/live-coverage-spacex-falcon-9-launch-kicks-off-constellation-renewal-for-satellite-internet-rival-eutelsat/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-07T15:08:07Z",
+   "title": "Live coverage: SpaceX Falcon 9 launch kicks off constellation renewal for satellite internet rival, Eutelsat",
+   "summary": "The OneWeb Launch 21 mission is the first in the company’s refresh of its low Earth orbit constellation. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled for 7:50 a.m. PST (10:50 a.m. EST / 1550 UTC).",
+   "topic": "exploration"
+  },
+  {
+   "id": "c87eef000fe3",
+   "url": "https://europeanspaceflight.com/esa-astronaut-sophie-adenot-awarded-french-gold-medal-for-national-defence/",
+   "source": "European Spaceflight",
+   "published": "2026-12-07T14:52:28Z",
+   "title": "ESA Astronaut Sophie Adenot Awarded French Gold Medal for National Defence",
+   "summary": "French Minister of the Armed Forces Catherine Vautrin has awarded European Space Agency (ESA) astronaut Sophie Adenot the Gold Medal for National Defence in recognition of her record-breaking Epsilon mission aboard the International Space Station (ISS). In a 7 December social…",
+   "topic": "exploration"
+  },
+  {
+   "id": "145c700a3bb3",
+   "url": "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth/",
+   "source": "Arstechnica",
+   "published": "2026-12-07T13:20:40Z",
+   "title": "SpaceX and Tesla abandon merger, can't agree on how much Tesla is worth",
+   "summary": "Musk thinks merger \"would be a good idea,\" but Tesla's shareholders might not.",
+   "topic": "exploration"
+  },
+  {
+   "id": "096c6fe9768b",
+   "url": "https://science.nasa.gov/earth/earth-observatory/a-greener-anatahan/",
+   "source": "NASA",
+   "published": "2026-12-07T05:00:00Z",
+   "title": "A Greener Anatahan",
+   "summary": "More than 20 years after its first recorded eruption, the Northern Mariana Islands’ Anatahan volcano is green again.",
+   "topic": "other"
+  },
+  {
+   "id": "fd48c2867a32",
+   "url": "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-6-12-2026/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-06T22:40:40Z",
+   "title": "What’s Happening in Space Policy December 6-12, 2026",
+   "summary": "Here is SpacePolicyOnline.com’s list of space policy events for the week of December 6-12, 2026 and any insight we can offer about them. The House and Senate are in session…",
+   "topic": "other"
+  },
   {
    "id": "c9448b76b5b1",
    "url": "https://europeanspaceflight.com/launch-of-dlrs-reusable-rocket-stage-demonstrator-slips-to-may-2027/",
