@@ -1,17 +1,179 @@
 {
- "updated": "2026-12-07T17:58:50.022Z",
+ "updated": "2026-12-08T17:29:22.836Z",
  "apod": {
-  "date": "2026-12-07",
-  "title": "Deep Andromeda",
-  "explanation": "What are those clouds surrounding the Andromeda galaxy? This galaxy is often imaged by planet Earth -based astronomers because it is the nearest large spiral galaxy . To many, M31 is a familiar sight, with its dark dust lane s, bright yellowish core , and spiral arms traced by clouds of bright blue stars . The featured image of Andromeda may look unfamiliar, though, because it is so deep -- taken over two years and including nearly 250 hours of sky exposure. This carefully processed deep portrait offers strikingly unfamiliar features nearby such as blue and red filaments of glowing ionized oxygen and hydrogen gas. Most of these gas clouds likely lie in the foreground, possibly associated with pervasive interstellar clouds in and around our Milky Way Galaxy . Some of the lighter clouds around the disk, though, likely result from stars actually associated with Andromeda.",
-  "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/M31Deep_Kayali_1824.jpg?w=1400&fit=clip",
-  "hdurl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/M31Deep_Kayali_1824.jpg?w=1824&h=1227&fit=clip",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-7-deep-andromeda/",
+  "date": "2026-12-08",
+  "title": "Carina Nebula Complex from Roman Space Telescope",
+  "explanation": "How do stars form and die? To help answer this question, NASA 's new Nancy Grace Roman Space Telescope was deployed to image one of the busiest stellar neighborhoods visible from Earth: the Carina Nebula Complex. The featured image is one of the first taken by the new Roman telescope and reveals previously unseen details in glowing gas and dark dust near young stars. Roman's image captures a wide field that includes Carina's Cosmic Cliffs of star formation on the lower right of the central bubble, imaged in 2022 by the James Webb Space Telescope . This mostly infrared picture has been mapped to different visible colors, including the blue-colored circular arcs of gas visible on the upper left. Generally, Roman will frequently return to its wide fields to allow the exploration of the variability of our universe, being projected to reveal evidence of thousands of extrasolar planets and discover multitudes of universe -calibrating supernovas .",
+  "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg?w=1400&fit=clip",
+  "hdurl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg?w=45680&h=28406&fit=clip",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
   "media_type": "image",
-  "copyright": "Kay Ogetay",
+  "copyright": "NASA , STScI , Caltech/IPAC ; Processing: J. DePasquale (STScI), A. Pagan (STScI), R. Hurt (Caltech/IPAC), D. Fadda (STScI), M. Rizzo (NASA-GSFC)",
   "alt": "See Explanation. Clicking on the picture will download the highest resolution version available."
  },
  "items": [
+  {
+   "id": "71b43b54e06a",
+   "url": "https://aasnova.org/2026/12/08/haumea-internal-structure/?utm_source=rss&utm_medium=rss&utm_campaign=haumea-internal-structure",
+   "source": "AAS Nova",
+   "published": "2026-12-08T17:00:04.000Z",
+   "title": "Onions Have Layers, Ogres Have Layers… Dwarf Planets Have Layers?",
+   "summary": "Editor’s Note: Astrobites is a graduate-student-run organization that digests astrophysical literature for undergraduate students. As part of the partnership between the AAS and astrobites, we occasionally repost astrobites content here at AAS Nova. We hope you enjoy this post…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "68a39623b96e",
+   "url": "https://doi.org/10.3847/2041-8213/aeaee5#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=a-possible-complication-of-using-the-4-14-%25ce%25bcm-band-to-assess-d-h-ratios-on-icy-bodies",
+   "source": "AAS Nova",
+   "published": "2026-12-08T17:00:03.000Z",
+   "title": "A Possible Complication of Using the 4.14 μm Band to Assess D/H Ratios on Icy Bodies",
+   "summary": "The 4.14-micron HDO absorption band is not detected in amorphous water ice samples, and it appears to be degraded by radiative processing, complicating the estimation of the D/H ratio on certain bodies.",
+   "topic": "solar-system"
+  },
+  {
+   "id": "bc9bf12ef960",
+   "url": "https://www.nasa.gov/solar-system/planets/mars/nasas-mars-rovers-close-out-year-of-records-new-science/",
+   "source": "NASA",
+   "published": "2026-12-08T16:58:13Z",
+   "title": "NASA’s Mars Rovers Close Out Year of Records, New Science",
+   "summary": "NASA’s two Mars rovers are closing out a year of records and new science. Perseverance became the farthest-traveled vehicle on another world, while Curiosity surpassed a vertical kilometer in its ascent of Mount Sharp and is set to break a longevity record before the new year.…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "2f238b90cced",
+   "url": "https://spacenews.com/craft-prospect-builds-the-foundations-of-smart-secure-space/",
+   "source": "SpaceNews",
+   "published": "2026-12-08T16:09:19Z",
+   "title": "Craft Prospect builds the foundations of Smart, Secure, Space",
+   "summary": "The future of space is intelligent, connected and secure As satellite networks become more capable and mission requirements become increasingly complex, operators need technologies that enable greater autonomy, higher performance…",
+   "topic": "exploration"
+  },
+  {
+   "id": "1018978dad7d",
+   "url": "https://europeanspaceflight.com/arianegroup-meets-with-french-lawmaker-pushing-for-its-nationalisation/",
+   "source": "European Spaceflight",
+   "published": "2026-12-08T15:31:30Z",
+   "title": "ArianeGroup Meets With French Lawmaker Pushing for Its Nationalisation",
+   "summary": "ArianeGroup has confirmed that it requested a meeting with French lawmaker Arnaud Saint-Martin, whose political party, La France Insoumise (LFI), has proposed bringing the company under state control. French news outlet BFM Business first reported on the planned meeting on 1…",
+   "topic": "other"
+  },
+  {
+   "id": "abda9394a0a5",
+   "url": "https://science.nasa.gov/earth/earth-observatory/flooding-along-the-saint-johns-river/",
+   "source": "NASA",
+   "published": "2026-12-08T05:00:00Z",
+   "title": "Flooding Along the Saint Johns River",
+   "summary": "Two rounds of extreme November rain pushed Florida’s slow-draining river to record heights.",
+   "topic": "other"
+  },
+  {
+   "id": "2e04355190c5",
+   "url": "https://www.nasaspaceflight.com/2026/12/roman-first-images/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-08T02:45:00Z",
+   "title": "NASA unveils breathtaking first images from the Nancy Grace Roman Space Telescope",
+   "summary": "On Aug. 31, NASA’s Nancy Grace Roman Space Telescope lifted off from the Kennedy Space…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "7810113be0d9",
+   "url": "https://spacepolicyonline.com/news/nasa-rejoices-in-first-images-from-roman-space-telescope/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-07T23:27:11Z",
+   "title": "NASA Rejoices in First Images from Roman Space Telescope",
+   "summary": "NASA revealed the first images from the Nancy Grace Roman Space Telescope today, rejoicing not only in what they’ve seen so far, but what lies ahead. Roman just arrived at…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "fe97bc12234f",
+   "url": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/",
+   "source": "NASA",
+   "published": "2026-12-07T23:12:16Z",
+   "title": "NASA’s Roman Space Telescope First Images Revealed",
+   "summary": "NASA administrator Jared Isaacman presents one of the first images from NASA’s Nancy Grace Roman Space Telescope to the American Geophysical Union (AGU) audience in this Dec. 7, 2026, photo. The billion-pixel image of the Carina Nebula shows how Roman can obtain some of the…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "46d455652900",
+   "url": "https://spaceflightnow.com/2026/12/07/first-images-from-nasas-roman-telescope-capture-unprecedented-detail-of-the-cosmos/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-07T22:45:02Z",
+   "title": "First images from NASA’s Roman Telescope capture unprecedented detail of the cosmos",
+   "summary": "Roman's 2.4-meter (7.9-foot) primary mirror is the same size as the Hubble Space Telescope's, and its images are comparably sharp. But each frame from its 300-megapixel Wide Field Instrument covers more sky than the full moon — a field of view at least 100 times Hubble's, which…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "db9b358c5144",
+   "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+   "source": "NASA",
+   "published": "2026-12-07T20:37:09Z",
+   "title": "NASA Releases First Images From Nancy Grace Roman Space Telescope",
+   "summary": "Seven new views from NASA’s Nancy Grace Roman Space Telescope showcase the power of rapidly surveying the universe in high resolution and prove new technologies that ultimately will be used to directly image planets outside our solar system. These first images were unveiled…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "d0da4563dcab",
+   "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/",
+   "source": "NASA",
+   "published": "2026-12-07T20:36:30Z",
+   "title": "NASA’s Roman Image of Orion Nebula Showcases Widespread Star Birth",
+   "summary": "Explore Roman’s Orion image to learn how the observatory extends the patchwork of small, high-res windows from previous telescopes over the entire nebula, revealing more of the star factory’s cosmic ecosystem with crisp detail.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "cfb36465f7e3",
+   "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/",
+   "source": "NASA",
+   "published": "2026-12-07T20:36:13Z",
+   "title": "NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole",
+   "summary": "A new image from NASA’s Nancy Grace Roman Space Telescope showcases a large chunk of the band of the Milky Way, our edge-on view of our own spiral galaxy. The mosaic released Monday is a snapshot of future Milky Way movies Roman will make on the hunt for a dizzying array of…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "d95b39488b37",
+   "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-cosmic-confetti-sprinkled-in-distant-galaxy-cluster/",
+   "source": "NASA",
+   "published": "2026-12-07T20:34:40Z",
+   "title": "NASA’s Roman Reveals Cosmic Confetti Sprinkled in Distant Galaxy Cluster",
+   "summary": "With just a single snapshot, Roman revealed an incredibly rich new view of Abell 3128, a cluster of galaxies over 800 million light-years away.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "59066b94a3f7",
+   "url": "https://science.nasa.gov/missions/roman-space-telescope/in-single-new-image-nasas-roman-captures-galaxy-in-flux/",
+   "source": "NASA",
+   "published": "2026-12-07T20:32:40Z",
+   "title": "In Single New Image, NASA’s Roman Captures Galaxy in Flux",
+   "summary": "On the outskirts of the Fornax Cluster, a new member galaxy shows signs of a turbulent move into the cosmic neighborhood in this Roman image.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "fc3ed583d378",
+   "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae/",
+   "source": "NASA",
+   "published": "2026-12-07T20:31:28Z",
+   "title": "NASA’s Roman Successfully Masks Glare of Nearby Star Beta Carinae",
+   "summary": "See a display of the starlight suppressing prowess from NASA’s Nancy Grace Roman Space Telescope. Using the Coronagraph Instrument, astronomers cancelled out nearly all of the light from nearby star Beta Carinae.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "3a153cbea980",
+   "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-captures-oddball-stars-blinking-in-large-magellanic-cloud/",
+   "source": "NASA",
+   "published": "2026-12-07T20:31:11Z",
+   "title": "NASA’s Roman Captures Oddball Stars Blinking in Large Magellanic Cloud",
+   "summary": "The Large Magellanic Cloud, imaged here by NASA’s Nancy Grace Roman Space Telescope, is a satellite galaxy of our Milky Way. The Roman team targeted it for calibration purposes, and then spent a little extra observation time to reveal its dense “bar” of stars in all its glory.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "81041bdbea54",
+   "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-sees-stellar-melting-pot-in-carina-nebula-complex/",
+   "source": "NASA",
+   "published": "2026-12-07T20:30:27Z",
+   "title": "NASA’s Roman Sees Stellar Melting Pot in Carina Nebula Complex",
+   "summary": "Explore this billion-pixel image taken by NASA’s Nancy Grace Roman Space Telescope, capturing a star-studded section of the Carina Nebula Complex. Roman assembled this high-resolution mini mosaic in just 9 hours.",
+   "topic": "cosmos"
+  },
   {
    "id": "fe5ae0db5170",
    "url": "https://doi.org/10.3847/PSJ/ae9f3d#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=the-highly-unusual-behavior-and-chemical-composition-of-interstellar-comet-2i-borisov",
@@ -838,18 +1000,6 @@
    "topic": "cosmos",
    "title_es": "NSF Kitt Peak National Observatory da la bienvenida a la comunidad local a Tohono O'odham Nation Open Night",
    "summary_es": "Más de 90 voluntarios del NSF NOIRLab dieron la bienvenida a visitantes de la Nación Tohono O’odham al Observatorio Nacional Kitt Peak para disfrutar de una velada de actuaciones culturales y actividades educativas.",
-   "tr": "argos"
-  },
-  {
-   "id": "10a3d85b96cd",
-   "url": "https://esawebb.org/news/weic2621/",
-   "source": "ESA/Webb",
-   "published": "2026-10-08T18:00:00.000Z",
-   "title": "Webb measures distance to farthest fast radio burst, suggesting origin",
-   "summary": "First discovered in 2007, fast radio bursts are enigmatic, millisecond-long flashes of radio emission from the distant Universe. Their origin remains uncertain, particularly since most are seen once and never again. Astronomers using the NASA/ESA/CSA James Webb Space Telescope…",
-   "topic": "cosmos",
-   "title_es": "Webb mide la distancia a la explosión de radio rápida más lejana, sugiriendo origen",
-   "summary_es": "Primero descubierta en 2007, las ráfagas rápidas de radio son flashes enigmáticos, millisecond-long de emisión de radio del Universo distante. Su origen sigue siendo incierto, sobre todo porque la mayoría se ve una y nunca más. Los astrónomos usando el telescopio espacial NASA/ESA/CSA James Webb...",
    "tr": "argos"
   }
  ]
