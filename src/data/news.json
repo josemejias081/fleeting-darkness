@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T17:29:22.836Z",
+ "updated": "2026-12-09T19:46:18.476Z",
  "apod": {
   "date": "2026-12-08",
   "title": "Carina Nebula Complex from Roman Space Telescope",
@@ -12,6 +12,339 @@
   "alt": "See Explanation. Clicking on the picture will download the highest resolution version available."
  },
  "items": [
+  {
+   "id": "fdfd4874720e",
+   "url": "https://www.nasa.gov/centers-and-facilities/johnson/texas-am-university-opens-space-institute-near-nasa-johnson/",
+   "source": "NASA",
+   "published": "2026-12-09T19:26:45Z",
+   "title": "Texas A&M University Opens Space Institute Near NASA Johnson",
+   "summary": "The future of space exploration is taking shape in Houston. The Texas A&M University Space Institute opened on Nov. 20 at Exploration Park near NASA’s Johnson Space Center, bringing together academia, government, and industry partners to advance human spaceflight. The institute…",
+   "topic": "exploration"
+  },
+  {
+   "id": "1f4ff75c4ea5",
+   "url": "https://spacepolicyonline.com/news/senate-releases-cr-ndaa-as-deadline-looms/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-09T19:24:12Z",
+   "title": "Senate Releases CR, NDAA, as Deadline Looms",
+   "summary": "Last night the Senate Appropriations Committee released its version of a Continuing Resolution (CR) to keep the government operating after the current CR expires on Friday. Later in the evening,…",
+   "topic": "other"
+  },
+  {
+   "id": "cd02d9a0d5dd",
+   "url": "https://www.nasa.gov/image-article/a-colorful-view-from-the-international-space-station/",
+   "source": "NASA",
+   "published": "2026-12-09T18:50:48Z",
+   "title": "A Colorful View from the International Space Station",
+   "summary": "The colorful lights of fishing boats and cities across Southeast Asia illuminate this Nov. 28, 2026, long exposure photograph from the International Space Station as it orbited above Earth. Earth observations from the space station let us see how our planet changes over time. In…",
+   "topic": "exploration"
+  },
+  {
+   "id": "27ea6dd945b7",
+   "url": "https://www.nasa.gov/news-release/nasa-missions-benefit-us-economy-with-jobs-new-technologies/",
+   "source": "NASA",
+   "published": "2026-12-09T18:14:54Z",
+   "title": "NASA Missions Benefit US Economy with Jobs, New Technologies",
+   "summary": "NASA’s activities generated more than $73.7 billion in total economic output and supported an estimated 271,315 jobs across the United States during fiscal year 2025 (FY25), according to a new report released Wednesday. The agency’s fourth economic impact report also shows that,…",
+   "topic": "exploration"
+  },
+  {
+   "id": "4ef173e03d2d",
+   "url": "https://spacenews.com/finding-the-gaps-in-space-situational-awareness/",
+   "source": "SpaceNews",
+   "published": "2026-12-09T18:01:26Z",
+   "title": "Finding the gaps in space situational awareness",
+   "summary": "In this episode, SpaceNews’ Mike Gruss sits down with Michel Friedling, the CEO of Look Up Space. Friedling explains the demand for space surveillance data, the difference between threats and…",
+   "topic": "other"
+  },
+  {
+   "id": "233b6ec02d40",
+   "url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
+   "source": "NASA",
+   "published": "2026-12-09T17:33:54Z",
+   "title": "NASA’s Europa Clipper Snaps Earth Images on Way to Jupiter’s Icy Moon",
+   "summary": "NASA’s Europa Clipper captured images of Earth as the spacecraft flew past on Dec. 3, using our home planet’s gravity for a boost on its way to the Jupiter system. The spacecraft will conduct dozens of flybys of Jupiter’s moon Europa after entering orbit around the giant planet…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "ec800b4aa9a0",
+   "url": "https://science.nasa.gov/uncategorized/nasas-europa-clipper-spotted-by-palomar-observatory-hale-telescope/",
+   "source": "NASA",
+   "published": "2026-12-09T17:30:08Z",
+   "title": "NASA’s Europa Clipper Spotted by Palomar Observatory Hale Telescope",
+   "summary": "Description NASA’s Europa Clipper was spotted after its Dec. 3, 2026, Earth flyby, when the spacecraft used our home planet’s gravity to alter its trajectory and increase velocity on its way to the Jupiter system. This sequence of observations of the spacecraft was taken about…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "521a2769466c",
+   "url": "https://science.nasa.gov/missions/europa-clipper/nasas-europa-clipper-spotted-by-palomar-observatory-hale-telescope/",
+   "source": "NASA",
+   "published": "2026-12-09T17:30:08Z",
+   "title": "NASA’s Europa Clipper Spotted by Palomar Observatory Hale Telescope",
+   "summary": "Description NASA’s Europa Clipper was spotted after its Dec. 3, 2026, Earth flyby, when the spacecraft used our home planet’s gravity to alter its trajectory and increase velocity on its way to the Jupiter system. This sequence of observations of the spacecraft was taken about…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "2c61191ffc64",
+   "url": "https://science.nasa.gov/photojournal/nasas-europa-clipper-captures-crescent-earth/",
+   "source": "NASA",
+   "published": "2026-12-09T17:29:13Z",
+   "title": "NASA’s Europa Clipper Captures Crescent Earth",
+   "summary": "Description NASA’s Europa Clipper captured an image of crescent Earth during its flyby of our home planet on Dec. 3, 2026, using one of its two stellar reference units, also called a star tracker. The spacecraft used Earth’s gravity to alter its trajectory and increase velocity…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "fbd96c7f810b",
+   "url": "https://science.nasa.gov/photojournal/nasas-europa-clipper-captures-earth-in-infrared-during-flyby/",
+   "source": "NASA",
+   "published": "2026-12-09T17:28:00Z",
+   "title": "NASA’s Europa Clipper Captures Earth in Infrared During Flyby",
+   "summary": "Description NASA’s Europa Clipper captured this infrared image of Earth with its Europa Thermal Imaging System (E-THEMIS) on Dec. 3, 2026, when the spacecraft used our home planet’s gravity to alter its trajectory and increase velocity on the way to the Jupiter system. This…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "d23ee71cb7a1",
+   "url": "https://aasnova.org/2026/12/09/three-exomoons-possibly-detected-in-the-orion-nebula/?utm_source=rss&utm_medium=rss&utm_campaign=three-exomoons-possibly-detected-in-the-orion-nebula",
+   "source": "AAS Nova",
+   "published": "2026-12-09T17:00:13.000Z",
+   "title": "Three Exomoons Possibly Detected in the Orion Nebula",
+   "summary": "JWST recently detected a handful of dips in the light from an exoplanet. Researchers have concluded that these decreases in brightness are best explained by transits of three exomoons, though an alternative explanation involving orbiting dust clumps remains feasible.",
+   "topic": "exoplanets"
+  },
+  {
+   "id": "528b71e83bd5",
+   "url": "https://doi.org/10.3847/1538-4357/ae6c20#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=search-for-diffuse-supernova-neutrino-background-with-956-2-days-of-super-kamiokande-gadolinium-dataset",
+   "source": "AAS Nova",
+   "published": "2026-12-09T17:00:09.000Z",
+   "title": "Search for Diffuse Supernova Neutrino Background with 956.2 Days of Super-Kamiokande Gadolinium Dataset",
+   "summary": "No neutrinos from the diffuse supernova neutrino background were detected in an analysis of 2.6 years of data from a neutrino detector enhanced by the addition of gadolinium to its ultra-pure water.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "3a82ddd708ce",
+   "url": "https://science.nasa.gov/missions/scientific-balloons/nasas-excite-balloon-mission-ready-for-antarctic-flight/",
+   "source": "NASA",
+   "published": "2026-12-09T15:37:07Z",
+   "title": "NASA’s EXCITE Balloon Mission Ready for Antarctic Flight",
+   "summary": "NASA’s EXCITE scientific balloon mission has completed preparations for a multiday flight from Antarctica.",
+   "topic": "exploration"
+  },
+  {
+   "id": "7d32a00063ac",
+   "url": "https://spaceflightnow.com/2026/12/09/california-nonprofit-bioastra-reserves-astronaut-seat-onboard-starlabs-space-station/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-09T14:03:21Z",
+   "title": "California nonprofit, BioAstra, reserves astronaut seat onboard Starlab’s space station",
+   "summary": "The position is the first seat to be reserved for a future, long-duration flight onboard the commercial space station.",
+   "topic": "exploration"
+  },
+  {
+   "id": "e9e9ac978e72",
+   "url": "https://spacenews.com/anysignal-launches-astromodem-s1-the-first-sdn-compatible-radio-available-at-commercial-scale/",
+   "source": "SpaceNews",
+   "published": "2026-12-09T14:00:00Z",
+   "title": "AnySignal Launches AstroModem S1, the First SDN-Compatible Radio Available at Commercial Scale",
+   "summary": "The AnySignal AstroModem S1 radio enables both commercial communications and secure military waveforms in a compact, reconfigurable radio for missions across all domains. AnySignal, a U.S.-based aerospace company expands its…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "a76202b31d46",
+   "url": "https://europeanspaceflight.com/iceye-moves-forward-with-avio-takeover-bid-submitting-key-regulatory-filing/",
+   "source": "European Spaceflight",
+   "published": "2026-12-09T07:16:54Z",
+   "title": "ICEYE Moves Forward with Avio Takeover Bid, Submitting Key Regulatory Filing",
+   "summary": "Finnish satellite builder and operator ICEYE has officially submitted its €2.05 billion takeover offer for Italian rocket builder Avio to the country’s financial markets regulator. In a 7 December announcement, ICEYE confirmed that its Italian subsidiary, Iris 2, had submitted…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "594b60ff63c2",
+   "url": "https://science.nasa.gov/earth/earth-observatory/hunting-for-hidden-fires-in-the-amazon/",
+   "source": "NASA",
+   "published": "2026-12-09T05:01:00Z",
+   "title": "Hunting for Hidden Fires in the Amazon",
+   "summary": "NASA scientists are supplementing key fire-monitoring systems by digging deep into satellite data and finding fires that are smaller, cooler, and harder-to-spot.",
+   "topic": "exploration"
+  },
+  {
+   "id": "1e680d9cde03",
+   "url": "https://spacepolicyonline.com/news/house-and-senate-committees-release-new-nasa-authorization-bill/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-09T04:31:48Z",
+   "title": "House and Senate Committees Release New NASA Authorization Bill",
+   "summary": "The House and Senate committees that oversee NASA released the final text of a new 2026 NASA authorization bill today. The bipartisan bill reaffirms support for the Artemis program to…",
+   "topic": "exploration"
+  },
+  {
+   "id": "195fd5ffa549",
+   "url": "https://spacepolicyonline.com/news/hasc-releases-final-fy2027-ndaa/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-09T02:42:43Z",
+   "title": "HASC Releases Final FY2027 NDAA",
+   "summary": "The House Armed Services Committee released the final version of the FY2027 National Defense Authorization Act (NDAA) today. The 4,110 page bill includes other legislation, but in terms of funding…",
+   "topic": "other"
+  },
+  {
+   "id": "809c20e3f6ea",
+   "url": "https://science.nasa.gov/blog/perseverance-update-when-hearing-hoofbeats-think-zebras/",
+   "source": "NASA",
+   "published": "2026-12-09T02:03:37Z",
+   "title": "Perseverance Update: When Hearing Hoofbeats, Think… Zebras",
+   "summary": "Written by Hayley O’Vell, Ph.D. student at Purdue University Date: Dec. 7, 2026 In March of this year, Perseverance discovered stripes on several tiny grains exposed on the “Arathusa” outcrop. At the time, the rover was investigating Arathusa as a part of its exploration of the…",
+   "topic": "exploration"
+  },
+  {
+   "id": "27e5c82674d6",
+   "url": "https://spacepolicyonline.com/news/house-appropriators-introduce-cr-through-march-19-2027/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-08T23:12:05Z",
+   "title": "House Appropriators Introduce CR Through March 19, 2027",
+   "summary": "The bipartisan leadership of the House Appropriations Committee introduced a Continuing Resolution today to keep the government funded through March 19, 2027. The existing CR expires on Friday at midnight.…",
+   "topic": "other"
+  },
+  {
+   "id": "60e717f1e4a6",
+   "url": "https://www.nasaspaceflight.com/2026/12/aitech-apl-sr-1-freedom-nasa-update/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-08T22:30:22Z",
+   "title": "Aitech and APL join SR-1 Freedom ahead of NASA update",
+   "summary": "NASA’s nuclear-powered SR-1 Freedom mission is moving into hardware, with Aitech set to build the…",
+   "topic": "exploration"
+  },
+  {
+   "id": "4d1623d07404",
+   "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/",
+   "source": "NASA",
+   "published": "2026-12-08T22:09:10Z",
+   "title": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat",
+   "summary": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation module. NASA Administrator Jared Isaacman and ASI Special…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "370416f07cf0",
+   "url": "https://science.nasa.gov/earth/earth-observatory/december-2026-satellite-puzzler/",
+   "source": "NASA",
+   "published": "2026-12-08T22:08:54Z",
+   "title": "December 2026 Satellite Puzzler",
+   "summary": "Your challenge is to tell us the location of the satellite image and why it is interesting.",
+   "topic": "exploration"
+  },
+  {
+   "id": "b3544c88f6f3",
+   "url": "https://www.nasa.gov/news-release/nasa-selects-first-vendors-for-space-weather-constellation/",
+   "source": "NASA",
+   "published": "2026-12-08T21:00:31Z",
+   "title": "NASA Selects First Vendors for Space Weather Constellation",
+   "summary": "The first vendors to work with NASA’s reformulated Geospace Dynamics Constellation mission are Rocket Lab and Impulse Space, the agency announced Tuesday. Two complementary projects called Sword and Shield will take measurements of space weather as it manifests in very low Earth…",
+   "topic": "sun"
+  },
+  {
+   "id": "90dad5cae3ef",
+   "url": "https://www.nasaspaceflight.com/2026/12/launch-preview-120826/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-08T19:55:38Z",
+   "title": "Launch Preview: Falcon 9, CZ-4B, and Electron launches scheduled",
+   "summary": "Six orbital launches are scheduled for the week of Dec. 7, headlined by a trio…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "9e5253bccfa8",
+   "url": "https://science.nasa.gov/photojournal/nasas-perseverance-views-layered-slopes-of-singing-canyon/",
+   "source": "NASA",
+   "published": "2026-12-08T18:04:11Z",
+   "title": "NASA’s Perseverance Views Layered Slopes of ‘Singing Canyon’",
+   "summary": "Description NASA’s Perseverance Mars rover captured this mosaic looking toward the layered slopes of an area nicknamed “Singing Canyon.” Bands of light-toned rocky outcrops and boulders trace across the broad, rising hillside above a darker, wind-rippled lower slope, where a…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "6df8c2adbdca",
+   "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/",
+   "source": "NASA",
+   "published": "2026-12-08T18:00:51Z",
+   "title": "NASA’s IMAP Reveals New Structures at Solar System’s Edge",
+   "summary": "Summary Results from the first six months of NASA’s IMAP (Interstellar Mapping and Acceleration Probe) mission reveal new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble created by the Sun that protects our solar system from…",
+   "topic": "sun"
+  },
+  {
+   "id": "6da5f385dba8",
+   "url": "https://science.nasa.gov/photojournal/nasas-perseverance-views-boulder-strewn-idubi-region/",
+   "source": "NASA",
+   "published": "2026-12-08T17:50:34Z",
+   "title": "NASA’s Perseverance Views Boulder-Strewn ‘Idubi’ Region",
+   "summary": "Description NASA’s Perseverance Mars rover captured this mosaic looking toward a rocky area nicknamed “Idubi.” The composite was generated using 88 images taken by the rover’s Mastcam-Z instrument on Feb. 5, 2026, the 1,764th Martian day, or sol, of the mission. This is an…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "e2006abbf6b4",
+   "url": "https://science.nasa.gov/photojournal/perseverance-captures-close-up-of-mafotini-impact-breccia/",
+   "source": "NASA",
+   "published": "2026-12-08T17:49:50Z",
+   "title": "Perseverance Captures Close-Up of ‘Mafotini’ Impact Breccia",
+   "summary": "Description NASA’s Perseverance Mars rover captured this close-up view of a rock target nicknamed “Mafotini” on Oct. 4, 2026, the 1,999th Martian day, or sol, of the mission. The image was taken by the WATSON (Wide Angle Topographic Sensor for Operations and eNgineering) camera…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "cdc49a861a52",
+   "url": "https://science.nasa.gov/photojournal/perseverances-close-up-of-pumbe-abrasion-patch/",
+   "source": "NASA",
+   "published": "2026-12-08T17:49:08Z",
+   "title": "Perseverance’s Close-Up of ‘Pumbe’ Abrasion Patch",
+   "summary": "Description NASA’s Perseverance Mars rover captured this close-up view of a rock abrasion patch nicknamed “Pumbe” on Oct. 17, 2026, the 2,011th Martian day, or sol, of the mission. The image was taken by the WATSON (Wide Angle Topographic Sensor for Operations and eNgineering)…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "fa2897244d29",
+   "url": "https://science.nasa.gov/photojournal/technicians-prepare-electra-lite-radio-for-nasas-perseverance/",
+   "source": "NASA",
+   "published": "2026-12-08T17:48:26Z",
+   "title": "Technicians Prepare Electra-Lite Radio for NASA’s Perseverance",
+   "summary": "Description Clean room technicians clean and inspect an Electra-Lite UHF radio transceiver on Dec. 6, 2018, during pre-launch preparations for NASA’s Perseverance Mars rover. Measuring about 8 by 5.2 by 4.3 inches (20.3 by 13.1 by 10.8 centimeters) and weighing about 6.6 pounds…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "aa23acf359ab",
+   "url": "https://science.nasa.gov/photojournal/perseverance-captures-a-record-breaking-drive/",
+   "source": "NASA",
+   "published": "2026-12-08T17:47:41Z",
+   "title": "Perseverance Captures a Record-Breaking Drive",
+   "summary": "Description NASA’s Perseverance Mars rover captured this movie showing the landscape where it set the record for greatest distance ever driven on another world. The rover reached a distance of 28.10 miles (45.22 kilometers) on Oct. 11, 2026, eclipsing the record of 28.06 miles…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "9652222ce8a4",
+   "url": "https://science.nasa.gov/photojournal/curiositys-close-up-of-the-nazca-drill-hole/",
+   "source": "NASA",
+   "published": "2026-12-08T17:46:49Z",
+   "title": "Curiosity’s Close-Up of the ‘Nazca’ Drill Hole",
+   "summary": "Description NASA’s Curiosity Mars rover captured this close-up of the 49th successful hole it drilled on the Red Planet. The image of the hole and rock target, nicknamed “Nazca,” was captured Nov. 7, 2026, the 5,065th Martian day, or sol, of the mission. The rock surface…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "6ca90901a4ce",
+   "url": "https://science.nasa.gov/photojournal/curiositys-close-up-of-crystal-forms-on-nazca/",
+   "source": "NASA",
+   "published": "2026-12-08T17:46:07Z",
+   "title": "Curiosity’s Close-up of Crystal Forms on ‘Nazca’",
+   "summary": "Description NASA’s Curiosity Mars rover captured this close-up look at bumpy crystal forms on a rock target nicknamed “Nazca” on Nov. 7, 2026, the 5,067th Martian day, or sol, of the mission. These crystal forms are not like the sparkling gemstones one sees in a cave on Earth.…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "8dd3b13003b1",
+   "url": "https://science.nasa.gov/photojournal/curiositys-panorama-of-mishe-mokwa-butte/",
+   "source": "NASA",
+   "published": "2026-12-08T17:45:19Z",
+   "title": "Curiosity’s Panorama of ‘Mishe Mokwa’ Butte",
+   "summary": "Description NASA’s Curiosity Mars rover captured this view of a butte nicknamed “Mishe Mokwa” on May 29, 2025, the 4,554th Martian day, or sol, of the mission. The butte is estimated to be 650 feet (200 meters) tall. On the far right-hand side of the panorama is a separate butte…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "3cc104555e35",
+   "url": "https://www.nasa.gov/image-article/webbs-near-infrared-view-highlights-heavyweight-stars/",
+   "source": "NASA",
+   "published": "2026-12-08T17:39:48Z",
+   "title": "Webb’s Near-infrared View Highlights Heavyweight Stars",
+   "summary": "Webb’s near-infrared panorama, released on Dec. 3, 2026, is of a region of the Carina Nebula that spans more than 40 light-years. Within, a huge column of thick gas and dust (shown in orange at far right) is being dissipated by the combined force of the ultraviolet radiation and…",
+   "topic": "cosmos"
+  },
   {
    "id": "71b43b54e06a",
    "url": "https://aasnova.org/2026/12/08/haumea-internal-structure/?utm_source=rss&utm_medium=rss&utm_campaign=haumea-internal-structure",
