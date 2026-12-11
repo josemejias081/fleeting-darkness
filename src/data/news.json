@@ -1,17 +1,404 @@
 {
- "updated": "2026-12-10T21:42:31.990Z",
+ "updated": "2026-12-11T22:42:35.457Z",
  "apod": {
-  "date": "2026-12-10",
-  "title": "Toward the Galactic Center with Roman",
-  "explanation": "There are 300 million stars in the full resolution version of this image from the Galactic Center . It is one of the first seven images from NASA 's Roman Space Telescope released this week . After its launch in August 30, 2026 , Roman completed its three-month journey to L2, an Earth-Sun Lagrange point . The first images , obtained during its commissioning phase, showcase its remarkable capabilities. For example, Roman will search for exoplanets in two main ways. One is studying how detected stellar light is affected by a planet transiting in front of the star. Another is using a foreground star as a lens to magnify a more distant star, and looking for a planet signature in the lens. The best way to discover new planets is to survey many stars, and the Galactic Center is the most crowded stellar field in the sky. One of Roman's programs is to repeatedly image this field, where it is expected to discover around 100 thousand new worlds .",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
+  "date": "2026-12-11",
+  "title": "Galaxies in the Furnace",
+  "explanation": "An example of violence on a cosmic scale, enormous lenticular galaxy NGC 1316 lies about 60 million light-years away toward Fornax , the southern constellation of the Furnace. Captured here in exquisite detail by the Nancy Grace Roman Space Telescope , astronomers suspect the giant galaxy of colliding with smaller neighbor NGC 1317 just above and left of the large galaxy's center, and producing far flung star streams in loops and shells. Light from their close encounter would have reached Earth some 100 million years ago. In the sharp Roman image , the central regions of NGC 1316 and NGC 1317 appear separated by over 100,000 light-years. Complex dust lanes visible within also indicate that NGC 1316 is itself the result of a merger of galaxies in the distant past. Found on the outskirts of the Fornax galaxy cluster , NGC 1316 is known as Fornax A. One of the visually brightest of the Fornax cluster galaxies it is one of the strongest and largest celestial radio sources with radio emission extending well beyond this nearly one degree wide field-of-view. Brighter, foreground stars in the field are marked by Roman's characteristic 12 spike diffraction pattern.",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2000x1321NGRST_Fornax.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2000x1321NGRST_Fornax.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-11-galaxies-in-the-furnace/",
   "media_type": "image",
-  "copyright": "Image: NASA , STScI , Caltech / IPAC ; Image Processing: Alyssa Pagan ( STScI ), Joseph DePasquale ( STScI ), Robert Hurt ( Caltech / IPAC ), Dario Fadda ( STScI ), Maxime Rizzo ( NASA - GSFC )",
-  "alt": "The region surrounding the center of our galaxy is shown in this image, where bright dots are individual stars and darker gas structures and filaments are also visible."
+  "copyright": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+  "alt": "Two galaxies are merging in this image from Nancy Grace Roman Space Telescope."
  },
  "items": [
+  {
+   "id": "7c9047acc5f9",
+   "url": "http://noirlab.edu/public/news/noirlab2631/",
+   "source": "NOIRLab",
+   "published": "2026-12-11T21:56:33.000Z",
+   "title": "DOE and NSF Mark Inauguration of Vera C. Rubin Observatory in Chile",
+   "summary": "NSF–DOE Vera C. Rubin Observatory was officially inaugurated today at its mountaintop site in Chile, celebrating a major milestone for the international effort behind the observatory and its decade-long survey of the southern sky. The celebration of recent successes includes the…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "31c73558b44a",
+   "url": "https://www.nasa.gov/general/rise-of-rise-nasas-artemis-ii-missions-beloved-zgi-moon-mascot/",
+   "source": "NASA",
+   "published": "2026-12-11T21:39:41Z",
+   "title": "Rise of “Rise”: NASA’s Artemis II Mission’s Beloved ZGI, Moon Mascot",
+   "summary": "NASA’s historic Artemis II mission, which took place in April 2026, flew astronauts around the Moon for the first time since NASA’s Apollo program ended more than fifty years ago. These crew members included NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch and CSA…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "ca0ca932a416",
+   "url": "https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/",
+   "source": "Arstechnica",
+   "published": "2026-12-11T20:07:30Z",
+   "title": "Voyager 1 stopped communicating, so NASA tried turning it off and on again",
+   "summary": "Voyager 1 is now more than one light-day from Earth.",
+   "topic": "exploration"
+  },
+  {
+   "id": "5da5767a60c8",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/historical-wind-tunnel-gallery/",
+   "source": "NASA",
+   "published": "2026-12-11T19:22:28Z",
+   "title": "Historical Wind Tunnel Gallery",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS As an additional feature for the Beginner’s Guide to Wind Tunnels, we are including a gallery of photographs of wind tunnels. These are historical photographs of wind tunnels currently used by NASA. Historical Wind Tunnel Gallery Wind Tunnels…",
+   "topic": "exploration"
+  },
+  {
+   "id": "18c507a324d2",
+   "url": "https://aasnova.org/2026/12/11/analyzing-the-afterglow-from-the-longest-known-gamma-ray-burst/?utm_source=rss&utm_medium=rss&utm_campaign=analyzing-the-afterglow-from-the-longest-known-gamma-ray-burst",
+   "source": "AAS Nova",
+   "published": "2026-12-11T19:00:31.000Z",
+   "title": "Analyzing the Afterglow from the Longest Known Gamma-Ray Burst",
+   "summary": "Since its discovery in 2025, GRB 250702B has baffled astronomers with its extremely long duration, enormous energy output, and massive host galaxy. New research looks to uncover its secrets by studying the faint glow it may have left behind.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "a33f0d863b4e",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/",
+   "source": "NASA",
+   "published": "2026-12-11T17:05:34Z",
+   "title": "Basic Object Motion",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object…",
+   "topic": "other"
+  },
+  {
+   "id": "eff0be95d6ba",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/",
+   "source": "NASA",
+   "published": "2026-12-11T17:04:57Z",
+   "title": "Motion of Free Falling Object",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. An object that is moving only because of the action of…",
+   "topic": "other"
+  },
+  {
+   "id": "e38876faaafc",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/free-fall-without-air-resistance/",
+   "source": "NASA",
+   "published": "2026-12-11T17:04:40Z",
+   "title": "Free Fall without Air Resistance",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Free Fall without Air Resistance Weight Equation An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. The weight equation defines the weight W to be equal to…",
+   "topic": "other"
+  },
+  {
+   "id": "e2073fb23252",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/falling-object-with-air-resistance/",
+   "source": "NASA",
+   "published": "2026-12-11T17:04:24Z",
+   "title": "Falling Object with Air Resistance",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Falling Object with Air Resistance Force An object that is falling through the atmosphere is subjected to two external forces. The first force is the gravitational force, expressed as the weight of the object, and the second force is the…",
+   "topic": "other"
+  },
+  {
+   "id": "d6cdd79b7c82",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-motion-newtons-first-law/",
+   "source": "NASA",
+   "published": "2026-12-11T17:03:30Z",
+   "title": "Aircraft Motion – Newton’s first law",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Motion – Newton’s First Law Newton’s Laws of Motion Sir Isaac Newton first presented his three laws of motion in the “Principia Mathematica Philosophiae Naturalis” in 1686. His first law states that every object remains at rest or in…",
+   "topic": "other"
+  },
+  {
+   "id": "c2535ec05fef",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-translations/",
+   "source": "NASA",
+   "published": "2026-12-11T17:03:11Z",
+   "title": "Aircraft Translations",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Translations Object We live in world that is defined by three spatial dimensions and one time dimension. Objects can move within this domain in two ways. An object can translate, or change location, from one point to another. And an…",
+   "topic": "other"
+  },
+  {
+   "id": "7fa4b0340397",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/airplane-parts-and-function/",
+   "source": "NASA",
+   "published": "2026-12-11T17:02:03Z",
+   "title": "Airplane Parts and Function",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Airplane Parts and Function This page shows the parts of an airplane and their functions. Airplanes are transportation devices which are designed to move people and cargo from one place to another. Airplanes come in many different shapes and sizes…",
+   "topic": "exploration"
+  },
+  {
+   "id": "0105148a60f0",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/fuselage/",
+   "source": "NASA",
+   "published": "2026-12-11T17:01:46Z",
+   "title": "Fuselage",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Fuselage Airplane Airplanes are transportation devices which are designed to move people and cargo from one place to another. Airplanes come in many different shapes and sizes depending on the mission of the aircraft. The airplane shown on this…",
+   "topic": "exploration"
+  },
+  {
+   "id": "4921b025a7c5",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/winglets/",
+   "source": "NASA",
+   "published": "2026-12-11T17:01:11Z",
+   "title": "Winglets",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Winglets Factors of Aerodynamic Drag There are many factors which influence the amount of aerodynamic drag which a body generates. Drag depends on the shape, size, and inclination, of the object, and on flow conditions of the air passing the…",
+   "topic": "other"
+  },
+  {
+   "id": "4c211700b648",
+   "url": "https://doi.org/10.3847/1538-3881/ae521f#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=the-vera-c-rubin-observatory-data-preview-1",
+   "source": "AAS Nova",
+   "published": "2026-12-11T17:00:43.000Z",
+   "title": "The Vera C. Rubin Observatory Data Preview 1",
+   "summary": "The Vera C. Rubin Observatory is up and running, and data are already becoming available; Data Preview 1 consists of 3.5 terabytes of information about 2.3 million sources, including 93 newly discovered solar system objects.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "ba4b027195f9",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/ailerons/",
+   "source": "NASA",
+   "published": "2026-12-11T17:00:31Z",
+   "title": "Ailerons",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Ailerons Ailerons can be used to generate a rolling motion for an aircraft. Ailerons are small hinged sections on the outboard portion of a wing. Ailerons usually work in opposition: as the right aileron is deflected upward, the left is deflected…",
+   "topic": "other"
+  },
+  {
+   "id": "7a440001b977",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-weight/",
+   "source": "NASA",
+   "published": "2026-12-11T16:59:22Z",
+   "title": "What is Weight?",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS What is Weight? Weight Weight is the force generated by the gravitational attraction of the earth on the airplane. We are more familiar with weight than with the other forces acting on an airplane, because each of us have our own weight which we…",
+   "topic": "other"
+  },
+  {
+   "id": "f6ae0c65258a",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-lift/",
+   "source": "NASA",
+   "published": "2026-12-11T16:59:08Z",
+   "title": "What is Lift?",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS What is Lift? Lift is the force that directly opposes the weight of an airplane and holds the airplane in the air. Lift is generated by every part of the airplane, but most of the lift on a normal airliner is generated by the wings. Lift is a…",
+   "topic": "other"
+  },
+  {
+   "id": "9c8076d5d33b",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-drag/",
+   "source": "NASA",
+   "published": "2026-12-11T16:58:52Z",
+   "title": "What is Drag?",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Drag Drag is the aerodynamic force that opposes an aircraft’s motion through the air. Drag is generated by every part of the airplane (even the engines!). How is drag generated? Drag is a mechanical force. It is generated by the interaction and…",
+   "topic": "other"
+  },
+  {
+   "id": "f6d16334fa73",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/what-is-thrust/",
+   "source": "NASA",
+   "published": "2026-12-11T16:58:36Z",
+   "title": "What is Thrust",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Thrust Thrust is the force which moves an aircraft through the air. Thrust is used to overcome the drag of an airplane, and to overcome the weight of a rocket. Thrust is generated by the engines of the aircraft through some kind of propulsion…",
+   "topic": "exploration"
+  },
+  {
+   "id": "ac599eecad67",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/lift-to-drag-ratio/",
+   "source": "NASA",
+   "published": "2026-12-11T16:58:19Z",
+   "title": "Lift to Drag Ratio",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Lift to Drag Four Forces There are four forces that act on an aircraft in flight: lift, weight, thrust, and drag. Forces are vector quantities having both a magnitude and a direction. The motion of the aircraft through the air depends on the…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "a1fb5b4f5ded",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/trimmed-aircraft/",
+   "source": "NASA",
+   "published": "2026-12-11T16:57:12Z",
+   "title": "Trimmed Aircraft",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Trimmed Aircraft Lift As described on the forces slide, the aircraft lift is the sum of the lift of all of the parts of the airplane and acts through the aircraft center of pressure. Each part of the aircraft has its own lift component and its own…",
+   "topic": "other"
+  },
+  {
+   "id": "e11064a8441e",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/momentum-effects/",
+   "source": "NASA",
+   "published": "2026-12-11T16:56:57Z",
+   "title": "Momentum Effects",
+   "summary": "Momentum Effects Lift Lift is created by deflecting a flow of air, and drag is generated on a body in a wide variety of ways. From Newton’s second law of motion, the aerodynamic force F on the body is directly related to the change in momentum of the fluid with time t. The fluid…",
+   "topic": "other"
+  },
+  {
+   "id": "31768c689575",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/thrust-equation/",
+   "source": "NASA",
+   "published": "2026-12-11T16:56:12Z",
+   "title": "Thrust Equation",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Thrust Equation Thrust Thrust is the force which moves an aircraft through the air. Thrust is used to overcome the drag of an airplane, and to overcome the weight of a rocket. Thrust is generated by the engines of the aircraft through some kind of…",
+   "topic": "exploration"
+  },
+  {
+   "id": "aba639efbaed",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/determining-aircraft-weight/",
+   "source": "NASA",
+   "published": "2026-12-11T16:55:56Z",
+   "title": "Determining Aircraft Weight",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Determining Aircraft Weight Weight Weight is the force generated by the gravitational attraction of the earth on the airplane. Each part of the aircraft has a unique weight and mass, and for some problems it is important to know the distribution.…",
+   "topic": "other"
+  },
+  {
+   "id": "ee90ac3d9a7f",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aircraft-center-of-gravity/",
+   "source": "NASA",
+   "published": "2026-12-11T16:55:29Z",
+   "title": "Aircraft Center of Gravity",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Aircraft Center of Gravity Aerodynamic Control Surfaces An airplane in flight can be maneuvered by the pilot using the aerodynamic control surfaces; the elevator, rudder, or ailerons. As the control surfaces change the amount of force that each…",
+   "topic": "other"
+  },
+  {
+   "id": "742e0efee3a7",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/factors-that-affect-lift/",
+   "source": "NASA",
+   "published": "2026-12-11T16:49:36Z",
+   "title": "Factors That Affect Lift",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Factors That Affect Lift Lift All that is necessary to create lift is to turn a flow of air. An aerodynamic, curved airfoil will turn a flow. But so will a simple flat plate, if it is inclined to the flow. The fuselage of an airplane will also…",
+   "topic": "other"
+  },
+  {
+   "id": "937aad742977",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/downwash-effects-on-lift/",
+   "source": "NASA",
+   "published": "2026-12-11T16:48:46Z",
+   "title": "Downwash Effects on Lift",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Downwash Effects on Lift Aerodynamic Lift There are many factors which influence the amount of aerodynamic lift which a body generates. Lift depends on the shape, size, inclination, and flow conditions of the air passing the object. For a three…",
+   "topic": "other"
+  },
+  {
+   "id": "70f20cf6503a",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/factors-that-affect-drag/",
+   "source": "NASA",
+   "published": "2026-12-11T16:47:52Z",
+   "title": "Factors that Affect Drag",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Factors that Affect Drag Aerodynamic Force When a solid body is moved through a fluid (gas or liquid), the fluid resists the motion. The object is subjected to an aerodynamic force in a direction opposed to the motion which we call drag. As with…",
+   "topic": "other"
+  },
+  {
+   "id": "8171b9f06d8d",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/size-effects-on-drag/",
+   "source": "NASA",
+   "published": "2026-12-11T16:47:19Z",
+   "title": "Size Effects on Drag",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Size Effects on Drag Drag The amount of drag generated by an object depends on the size of the object. Drag is an aerodynamic force and therefore depends on the pressure variation of the air around the body as it moves through the air. The total…",
+   "topic": "other"
+  },
+  {
+   "id": "a50d348d4560",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/inclination-effects-on-drag/",
+   "source": "NASA",
+   "published": "2026-12-11T16:47:01Z",
+   "title": "Inclination Effects on Drag",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Inclination Effects on Drag Angle of Attack As a wing moves through the air, the airfoil is inclined to the flight direction at an angle. The angle between the chord line and the flight direction is called the angle of attack and has a large…",
+   "topic": "other"
+  },
+  {
+   "id": "96e42483e36f",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/induced-drag-coefficient/",
+   "source": "NASA",
+   "published": "2026-12-11T16:46:36Z",
+   "title": "Induced Drag Coefficient",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Induced Drag Coefficient Aerodynamic Drag There are many factors which influence the amount of aerodynamic drag which a body generates. Drag depends on the shape, size, and inclination, of the object, and on flow conditions of the air passing the…",
+   "topic": "other"
+  },
+  {
+   "id": "829266a77919",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/gliders/",
+   "source": "NASA",
+   "published": "2026-12-11T16:46:00Z",
+   "title": "Gliders",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS What is a glider? A glider is a special kind of aircraft that has no engine. There are many different types of gliders. Paper airplanes are the simplest gliders to build and fly. Balsa wood or Styrofoam toy gliders are an inexpensive vehicle for…",
+   "topic": "other"
+  },
+  {
+   "id": "30c4666e24f1",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/paper-airplane-plans/",
+   "source": "NASA",
+   "published": "2026-12-11T16:45:41Z",
+   "title": "Paper Airplane Plans",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Paper Airplane Plans Glider A glider is a special kind of aircraft that has no engine. In flight, a glider has three forces acting on it as compared to the four forces that act on a powered aircraft. Both types of aircraft are subjected to the…",
+   "topic": "other"
+  },
+  {
+   "id": "d870e62fdcfe",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/fun-with-gliders/",
+   "source": "NASA",
+   "published": "2026-12-11T16:45:24Z",
+   "title": "Fun with Gliders",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Glider A glider is a special kind of aircraft that has no engine. In flight, a glider has three forces acting on it as compared to the four forces that act on a powered aircraft. Both types of aircraft are subjected to the forces of lift, drag,…",
+   "topic": "other"
+  },
+  {
+   "id": "3341955d9b3d",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/space-shuttle-as-a-glider/",
+   "source": "NASA",
+   "published": "2026-12-11T16:45:07Z",
+   "title": "Space Shuttle as a Glider",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Space Shuttle as a Glider Glider A glider is a special kind of aircraft that has no engine. In flight, a glider has three forces acting on it as compared to the four forces that act on a powered aircraft. Both types of aircraft are subjected to…",
+   "topic": "other"
+  },
+  {
+   "id": "dd5c5e7fcd23",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/equal-transit-theory-interactive/",
+   "source": "NASA",
+   "published": "2026-12-11T16:39:35Z",
+   "title": "Equal Transit Theory Interactive",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Equal Transit Theory Interactive There are many theories of how lift is generated. Unfortunately, many of the theories found in encyclopedias, on web sites, and even in some textbooks are incorrect, causing unnecessary confusion for students.…",
+   "topic": "other"
+  },
+  {
+   "id": "f9cc6bdc2300",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/conformal-mapping/",
+   "source": "NASA",
+   "published": "2026-12-11T16:38:45Z",
+   "title": "Conformal Mapping",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Conformal Mapping Conformal mapping is a mathematical technique used to convert (or map) one mathematical problem and solution into another. It involves the study of complex variables. Complex variables are combinations of real and imaginary…",
+   "topic": "other"
+  },
+  {
+   "id": "2a02af82c6a3",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/elementary-airfoil-interactive/",
+   "source": "NASA",
+   "published": "2026-12-11T16:38:26Z",
+   "title": "Elementary Airfoil Interactive",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Elementary Airfoil Interactive Lift and Drag With this simulator you can investigate how an airplane wing produces lift and drag. You can change the values of different factors that determine lift and drag by using the colored buttons located…",
+   "topic": "other"
+  },
+  {
+   "id": "805738e2a0e6",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/effect-of-size-on-lift/",
+   "source": "NASA",
+   "published": "2026-12-11T16:38:07Z",
+   "title": "Effect of Size on Lift",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Effect of Size on Lift Lift The amount of lift generated by an object depends on the size of the object. Lift is an aerodynamic force and therefore depends on the pressure variation of the air around the body as it moves through the air. The total…",
+   "topic": "other"
+  },
+  {
+   "id": "ae172a650725",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/skipping-stone-theory/",
+   "source": "NASA",
+   "published": "2026-12-11T16:37:30Z",
+   "title": "Skipping Stone Theory Interactive",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Skipping Stone Theory Interactive Incorrect Theories of Lift There are many theories of how lift is generated. Unfortunately, many of the theories found in encyclopedias, on web sites, and even in some textbooks are incorrect, causing unnecessary…",
+   "topic": "other"
+  },
+  {
+   "id": "91aedf4ad177",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/hit-kiosk-interactive-simulator/",
+   "source": "NASA",
+   "published": "2026-12-11T16:36:59Z",
+   "title": "Hit Kiosk Interactive Simulator",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Hit Kiosk Interactive Simulator Aerodynamic Forces With this software you can investigate how a baseball flies through the air by changing the values of the factors that affect the aerodynamic forces on the ball. These are the same forces that…",
+   "topic": "other"
+  },
+  {
+   "id": "11f167a72147",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/pitch-interactive/",
+   "source": "NASA",
+   "published": "2026-12-11T16:36:13Z",
+   "title": "Pitch Interactive",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Pitch Interactive Horizontal Stabilizer At the rear of the fuselage of most aircraft one finds a horizontal stabilizer and an elevator. The stabilizer is a fixed wing section whose job is to provide stability for the aircraft, to keep it flying…",
+   "topic": "other"
+  },
   {
    "id": "0a9c34b12573",
    "url": "https://doi.org/10.3847/2041-8213/aeb126#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=unravelling-the-nature-of-at2025abao-from-precursor-to-final-fate",
