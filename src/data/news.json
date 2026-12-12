@@ -1,17 +1,44 @@
 {
- "updated": "2026-12-11T22:42:35.457Z",
+ "updated": "2026-12-12T21:21:51.444Z",
  "apod": {
-  "date": "2026-12-11",
-  "title": "Galaxies in the Furnace",
-  "explanation": "An example of violence on a cosmic scale, enormous lenticular galaxy NGC 1316 lies about 60 million light-years away toward Fornax , the southern constellation of the Furnace. Captured here in exquisite detail by the Nancy Grace Roman Space Telescope , astronomers suspect the giant galaxy of colliding with smaller neighbor NGC 1317 just above and left of the large galaxy's center, and producing far flung star streams in loops and shells. Light from their close encounter would have reached Earth some 100 million years ago. In the sharp Roman image , the central regions of NGC 1316 and NGC 1317 appear separated by over 100,000 light-years. Complex dust lanes visible within also indicate that NGC 1316 is itself the result of a merger of galaxies in the distant past. Found on the outskirts of the Fornax galaxy cluster , NGC 1316 is known as Fornax A. One of the visually brightest of the Fornax cluster galaxies it is one of the strongest and largest celestial radio sources with radio emission extending well beyond this nearly one degree wide field-of-view. Brighter, foreground stars in the field are marked by Roman's characteristic 12 spike diffraction pattern.",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2000x1321NGRST_Fornax.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2000x1321NGRST_Fornax.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-11-galaxies-in-the-furnace/",
+  "date": "2026-12-12",
+  "title": "Phaethon's Brood",
+  "explanation": "Based on its well-measured orbit, 3200 Phaethon (sounds like FAY-eh-thon) is recognized as the source of the meteoroid stream responsible for the annual Geminid Meteor Shower . Even though most meteor shower parents are comets, 3200 Phaethon is a known and closely tracked near-Earth asteroid with a 1.4 year orbital period. Rocky and sun-baked , its perihelion or closest approach to the Sun is well within the orbit of innermost planet Mercury. In this telescopic field of view, the asteroid's rapid motion against background stars of the heroic constellation Perseus left a short trail during the two minute total exposure time. The faint parallel streaks of its meteoric children flashed much more quickly across the scene. The family portrait was recorded near the Geminid meteor shower's very active peak on 2017 December 13. That was just three days before 3200 Phaethon's historic close approach to planet Earth. This year, the night of December 13/14 should again see the peak of the Geminid Meteor Shower. But the next similar close approach of 3200 Phaethon to our fair planet isn't expected until 2093 . Watch: Geminid Meteor Shower",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/MSato_Phaethon-and-Geminids-v1.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/MSato_Phaethon-and-Geminids-v1.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
   "media_type": "image",
-  "copyright": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
-  "alt": "Two galaxies are merging in this image from Nancy Grace Roman Space Telescope."
+  "copyright": "Mikiya Sato ( Nippon Meteor Society )",
+  "alt": "A field of stars is in the background of the image, with a short bright streak from an asteroid and two meteors in the foreground."
  },
  "items": [
+  {
+   "id": "0bc5b8133e01",
+   "url": "https://europeanspaceflight.com/esa-confirms-first-themis-flight-test-will-not-take-place-in-2026/",
+   "source": "European Spaceflight",
+   "published": "2026-12-12T06:00:24Z",
+   "title": "ESA Confirms First Themis Flight Test Will Not Take Place in 2026",
+   "summary": "The European Space Agency has confirmed that the first flight of its Themis reusable rocket demonstrator will not take place in 2026. On 22 October, ESA Director of Space Transportation Géraldine Naja explained that ArianeGroup and SSC Space would make a go/no-go decision before…",
+   "topic": "exploration"
+  },
+  {
+   "id": "6038685fe7f6",
+   "url": "https://spacepolicyonline.com/news/shutdown-averted-as-senate-approves-cr-through-march-19-2027/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-12T03:58:54Z",
+   "title": "Shutdown Averted as Senate Approves CR Through March 19, 2027",
+   "summary": "Tonight the Senate approved the House-passed Continuing Resolution (CR) to fund the government through March 19, 2027. The bill was held up most of the day by Sen. Rick Scott…",
+   "topic": "other"
+  },
+  {
+   "id": "36483b33ea67",
+   "url": "https://spacenews.com/what-comes-next-for-the-space-development-agency/",
+   "source": "SpaceNews",
+   "published": "2026-12-12T01:10:18Z",
+   "title": "What comes next for the Space Development Agency",
+   "summary": "In this episode of Space Minds at Spacepower in Orlando, SpaceNews’ Mike Gruss sits down with GP Sandhoo, the director of the Space Development Agency and the U.S. Space Force…",
+   "topic": "other"
+  },
   {
    "id": "7c9047acc5f9",
    "url": "http://noirlab.edu/public/news/noirlab2631/",
@@ -1888,18 +1915,6 @@
    "topic": "cosmos",
    "title_es": "Nebulosa de gaviota a través de los ojos de NSF–DOE Vera C. Rubin Observatorio Comisión Cámara",
    "summary_es": "Hace dos años este mes, la cámara de pruebas de ingeniería del Observatorio NSF–DOE Vera C. Rubin, llamada Cámara de Comisión LSST (ComCam), comenzó a capturar imágenes del cielo para prepararse para la encuesta revolucionaria de Legacy sobre el espacio y el tiempo, que comenzó a principios de este año. Esta imagen...",
-   "tr": "argos"
-  },
-  {
-   "id": "41692e65a3b2",
-   "url": "http://noirlab.edu/public/news/noirlab2623/",
-   "source": "NOIRLab",
-   "published": "2026-10-13T20:52:57.000Z",
-   "title": "NSF Kitt Peak National Observatory Welcomes Local Community to Tohono O’odham Nation Open Night",
-   "summary": "More than 90 NSF NOIRLab volunteers welcomed visitors from the Tohono O’odham Nation to NSF Kitt Peak National Observatory to enjoy an evening of cultural performances and educational activities.",
-   "topic": "cosmos",
-   "title_es": "NSF Kitt Peak National Observatory da la bienvenida a la comunidad local a Tohono O'odham Nation Open Night",
-   "summary_es": "Más de 90 voluntarios del NSF NOIRLab dieron la bienvenida a visitantes de la Nación Tohono O’odham al Observatorio Nacional Kitt Peak para disfrutar de una velada de actuaciones culturales y actividades educativas.",
    "tr": "argos"
   }
  ]
