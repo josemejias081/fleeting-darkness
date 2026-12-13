@@ -1,17 +1,53 @@
 {
- "updated": "2026-12-12T21:21:51.444Z",
+ "updated": "2026-12-13T20:41:28.924Z",
  "apod": {
-  "date": "2026-12-12",
-  "title": "Phaethon's Brood",
-  "explanation": "Based on its well-measured orbit, 3200 Phaethon (sounds like FAY-eh-thon) is recognized as the source of the meteoroid stream responsible for the annual Geminid Meteor Shower . Even though most meteor shower parents are comets, 3200 Phaethon is a known and closely tracked near-Earth asteroid with a 1.4 year orbital period. Rocky and sun-baked , its perihelion or closest approach to the Sun is well within the orbit of innermost planet Mercury. In this telescopic field of view, the asteroid's rapid motion against background stars of the heroic constellation Perseus left a short trail during the two minute total exposure time. The faint parallel streaks of its meteoric children flashed much more quickly across the scene. The family portrait was recorded near the Geminid meteor shower's very active peak on 2017 December 13. That was just three days before 3200 Phaethon's historic close approach to planet Earth. This year, the night of December 13/14 should again see the peak of the Geminid Meteor Shower. But the next similar close approach of 3200 Phaethon to our fair planet isn't expected until 2093 . Watch: Geminid Meteor Shower",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/MSato_Phaethon-and-Geminids-v1.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/MSato_Phaethon-and-Geminids-v1.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
+  "date": "2026-12-13",
+  "title": "Geminid Meteors over MAGIC Telescopes",
+  "explanation": "What's crashing into Earth's atmosphere? Last December it was gamma rays from across the universe and asteroid dust from across our Solar System . The dust grains originated from asteroid 3200 Phaethon , which produced last year's remarkably active Geminid meteor shower . This week, this year's Geminids should also be quite active. The featured composite wide-angle image collected meteors from thousands of exposures over five mid-December nights last year. The flashing meteor streak s can be traced back to the shower's sky radiant in the constellation Gemini . Also visible are the central band of our Milky Way Galaxy and iconic nebulas in the adjacent constellation Orion. Conversely , traveling at the speed of light , cosmic gamma rays impacting Earth's atmosphere generated showers too, but showers of high-energy particles. Like with meteors, these even briefer flashes of light can also be traced back to the direction of the initial incoming gamma ray. Tracking these faster flashes are the foreground dishes of the LST -1 and MAGIC telescope s, Earth-based gamma-ray observatories on the Canary Island of La Palma , Spain .",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
   "media_type": "image",
-  "copyright": "Mikiya Sato ( Nippon Meteor Society )",
-  "alt": "A field of stars is in the background of the image, with a short bright streak from an asteroid and two meteors in the foreground."
+  "copyright": "Marcin Rosadziński",
+  "alt": "A starry sky filled with meteors is seen above a foreground that includes three telescopes. The band of the Milky Way Galaxy curves overhead."
  },
  "items": [
+  {
+   "id": "0af38d83549e",
+   "url": "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-13-19-2026/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-13T17:08:30Z",
+   "title": "What’s Happening in Space Policy December 13-19, 2026",
+   "summary": "Here is SpacePolicyOnline.com’s list of space policy events for the week of December 13-19, 2026 and any insight we can offer about them. The House and Senate are in session…",
+   "topic": "other"
+  },
+  {
+   "id": "4965e00c215b",
+   "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+   "source": "NASA",
+   "published": "2026-12-13T16:59:26Z",
+   "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+   "summary": "The Republic of Kazakhstan became the 79th signatory to the Artemis Accords Sunday, expanding the coalition of like-minded nations working alongside the United States to advance safe and transparent space exploration. This signature brought the number of countries joining the…",
+   "topic": "exploration"
+  },
+  {
+   "id": "e29e3585e70f",
+   "url": "https://www.nasaspaceflight.com/2026/12/flight-16-testing-booster-24-arrives-ksc/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-13T13:23:52Z",
+   "title": "Starship Flight 16 completes pre-flight testing as Booster 24 Arrives at KSC",
+   "summary": "SpaceX is pushing for Flight 16 to launch before the end of the year, with…",
+   "topic": "exploration"
+  },
+  {
+   "id": "f932f359ab0f",
+   "url": "https://spaceflightnow.com/2026/12/13/watch-live-first-starship-booster-bound-for-a-florida-launch-rolls-off-at-kennedy/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-13T12:59:40Z",
+   "title": "Watch live: First Starship booster bound for a Florida launch rolls off at Kennedy",
+   "summary": "SpaceX crews on Sunday morning were readying the first Super Heavy booster bound for a Florida launch to roll off its transport barge at Kennedy Space Center for the move to the company's new Gigabay processing building.",
+   "topic": "exploration"
+  },
   {
    "id": "0bc5b8133e01",
    "url": "https://europeanspaceflight.com/esa-confirms-first-themis-flight-test-will-not-take-place-in-2026/",
@@ -424,6 +460,105 @@
    "published": "2026-12-11T16:36:13Z",
    "title": "Pitch Interactive",
    "summary": "BEGINNER’S GUIDE TO AERONAUTICS Pitch Interactive Horizontal Stabilizer At the rear of the fuselage of most aircraft one finds a horizontal stabilizer and an elevator. The stabilizer is a fixed wing section whose job is to provide stability for the aircraft, to keep it flying…",
+   "topic": "other"
+  },
+  {
+   "id": "90c7574248eb",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/effects-of-shape-on-lift/",
+   "source": "NASA",
+   "published": "2026-12-11T16:35:46Z",
+   "title": "Effects of Shape on Lift Interactive",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Effects of Shape on Lift Interactive Shape The amount of lift generated by an object depends on how much the flow is turned, which depends on the shape of the object. In general, the lift is a very complex function of the shape. Aerodynamicists…",
+   "topic": "other"
+  },
+  {
+   "id": "e4ed51c9f1bf",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/spoilers-interactive/",
+   "source": "NASA",
+   "published": "2026-12-11T16:35:24Z",
+   "title": "Spoilers Interactive",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Spoilers Interactive Spoilers are small, hinged plates on the top portion of wings. Spoilers can be used to slow an aircraft, or to make an aircraft descend, if they are deployed on both wings. Spoilers can also be used to generate a rolling…",
+   "topic": "other"
+  },
+  {
+   "id": "aff18e6b3b47",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/stabilator-simulator/",
+   "source": "NASA",
+   "published": "2026-12-11T16:34:54Z",
+   "title": "Stabilator Interactive Simulator",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Stabilator Interactive Simulator Stabilator At the rear of the fuselage of most aircraft one finds a horizontal stabilizer and an elevator to provide stability and control of the up-and-down, or pitching, motion of the aircraft nose. On many…",
+   "topic": "other"
+  },
+  {
+   "id": "051b3cf81d37",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/jet-engine-interactive/",
+   "source": "NASA",
+   "published": "2026-12-11T16:29:29Z",
+   "title": "Jet Engine Interactive Simulator",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Jet Engine Interactive Simulator With this simulation you can investigate how a jet (or turbine) engine produces thrust by interactively changing the values of different engine parameters. General Instructions This program is designed to be…",
+   "topic": "other"
+  },
+  {
+   "id": "c6a5c7628f1c",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/wind-tunnel-wing-test-interactive/",
+   "source": "NASA",
+   "published": "2026-12-11T16:27:33Z",
+   "title": "Wind Tunnel Wing Test Interactive",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Wind Tunnel Wing Test Interactive With this simulation you can investigate the design of a wind tunnel model by changing the geometry of a representative wing model. General Instructions This program is designed to be interactive, so you have to…",
+   "topic": "other"
+  },
+  {
+   "id": "b6a1261c827d",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/propeller-propulsion/",
+   "source": "NASA",
+   "published": "2026-12-11T16:24:53Z",
+   "title": "Propeller Propulsion",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Propeller Propulsion Figure 1 showcases the use of propellers on the P-51 Mustang, a World War II-era fighter-bomber that gained a reputation as an incredibly effective aircraft in combat. An internal combustion engine powers the propeller that…",
+   "topic": "other"
+  },
+  {
+   "id": "3b1238add2ab",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/gen-thrust-equation/",
+   "source": "NASA",
+   "published": "2026-12-11T16:24:02Z",
+   "title": "General Thrust Equation",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS General Thrust Equation How is Thrust Generated? Thrust is a mechanical force which is generated through the reaction of accelerating a mass of gas, as explained by Newton’s third law of motion. A gas or working fluid is accelerated to the rear…",
+   "topic": "exploration"
+  },
+  {
+   "id": "225858a2fe53",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-thrust/",
+   "source": "NASA",
+   "published": "2026-12-11T16:23:25Z",
+   "title": "Turbofan Thrust",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Turbofan Thrust A turbofan engine is the most modern variation of the basic gas turbine engine. As with other gas turbines, there is a core engine, whose parts and operation are discussed on a separate page. In the turbofan engine, the core engine…",
+   "topic": "other"
+  },
+  {
+   "id": "d0b0056262f3",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turboprop-thrust/",
+   "source": "NASA",
+   "published": "2026-12-11T16:23:10Z",
+   "title": "Turboprop Thrust",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Turboprop Thrust There are two main parts to a turboprop propulsion system, the core engine and the propeller. The core is very similar to a basic turbojet having a compressor, burner, and turbine. However, at the exit of the main turbine the hot…",
+   "topic": "other"
+  },
+  {
+   "id": "b0d52b68cd5e",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/types-of-gas-turbines/",
+   "source": "NASA",
+   "published": "2026-12-11T16:21:42Z",
+   "title": "Types of Gas Turbines",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Types of Gas Turbines To move an airplane through the air, we have to use some kind of propulsion system to generate thrust. The most widely used form of propulsion system for modern aircraft is the gas turbine engine. Turbine engines come in a…",
+   "topic": "other"
+  },
+  {
+   "id": "7ef62ca30188",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbojet-engine/",
+   "source": "NASA",
+   "published": "2026-12-11T16:21:27Z",
+   "title": "Turbojet Engine",
+   "summary": "BEGINNER’S GUIDE TO AERONAUTICS Turbojet Engine Most modern passenger and military aircraft are powered by gas turbine engines, which are also called jet engines. The first and simplest type of gas turbine is the turbojet. How does a turbojet work? Engine Parts On this page we…",
    "topic": "other"
   },
   {
