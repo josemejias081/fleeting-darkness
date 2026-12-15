@@ -1,17 +1,35 @@
 {
- "updated": "2026-12-13T20:41:28.924Z",
+ "updated": "2026-12-15T00:00:38.429Z",
  "apod": {
-  "date": "2026-12-13",
-  "title": "Geminid Meteors over MAGIC Telescopes",
-  "explanation": "What's crashing into Earth's atmosphere? Last December it was gamma rays from across the universe and asteroid dust from across our Solar System . The dust grains originated from asteroid 3200 Phaethon , which produced last year's remarkably active Geminid meteor shower . This week, this year's Geminids should also be quite active. The featured composite wide-angle image collected meteors from thousands of exposures over five mid-December nights last year. The flashing meteor streak s can be traced back to the shower's sky radiant in the constellation Gemini . Also visible are the central band of our Milky Way Galaxy and iconic nebulas in the adjacent constellation Orion. Conversely , traveling at the speed of light , cosmic gamma rays impacting Earth's atmosphere generated showers too, but showers of high-energy particles. Like with meteors, these even briefer flashes of light can also be traced back to the direction of the initial incoming gamma ray. Tracking these faster flashes are the foreground dishes of the LST -1 and MAGIC telescope s, Earth-based gamma-ray observatories on the Canary Island of La Palma , Spain .",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GeminidsMagic2_Rosadzinski_6000.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
+  "date": "2026-12-14",
+  "title": "Wings of the Seagull Nebula",
+  "explanation": "This celestial seagull seems to have two sets of wings. The most famous wings are colored yellow, visible near the top of the frame, and prominent in many other images of the Seagull Nebula . Dubbed Sh2-296 , these wings are thought to be part of a star-forming collision between a wall of existing gas and an expanding shockwave driven by supernovas that occurred only millions of years ago. But the featured deep and wide exposure brings up much more expansive wings that extend to over 10 times the diameter of the full Moon . They are colored red from the glow of hydrogen gas. These wings were likely caused by an older and now fading shockwave driven by supernova s that occurred perhaps millions of years earlier. On the lower right, in blue, is another famous nebula that is, perhaps surprisingly, much smaller: Thor's Helmet .",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Seagull_Wan_4718.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Seagull_Wan_4718.jpg",
+  "page": "https://science.nasa.gov/image-article/apod/apod-2026-december-14-wings-of-the-seagull-nebula/",
   "media_type": "image",
-  "copyright": "Marcin Rosadziński",
-  "alt": "A starry sky filled with meteors is seen above a foreground that includes three telescopes. The band of the Milky Way Galaxy curves overhead."
+  "copyright": "Yaguang Wan",
+  "alt": "See Explanation. Clicking on the picture will download the highest resolution version available."
  },
  "items": [
+  {
+   "id": "cbffef53af3b",
+   "url": "https://doi.org/10.3847/1538-4365/ae9b02#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=survival-probabilities-of-heliospheric-energetic-neutral-atoms-observed-by-the-interstellar-mapping-and-acceleration-probe-imap",
+   "source": "AAS Nova",
+   "published": "2026-12-14T17:00:47.000Z",
+   "title": "Survival Probabilities of Heliospheric Energetic Neutral Atoms Observed by the Interstellar Mapping and Acceleration Probe (IMAP)",
+   "summary": "Energetic neutral atoms can be lost via ionization as they travel from their birthplaces into the heliosphere; this work examines the survival probability of these atoms as a function of energy and viewing geometry.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "fd746b1ff05f",
+   "url": "https://aasnova.org/2026/12/14/cloudy-with-a-chance-of-coronal-mass-ejections/?utm_source=rss&utm_medium=rss&utm_campaign=cloudy-with-a-chance-of-coronal-mass-ejections",
+   "source": "AAS Nova",
+   "published": "2026-12-14T17:00:17.000Z",
+   "title": "Cloudy with a Chance of Coronal Mass Ejections",
+   "summary": "You might not need to check the space weather before you go outside, but the forecast has direct impacts on spacecraft, astronauts, and telecommunications. New simulations seek to model space weather phenomena more holistically.",
+   "topic": "sun"
+  },
   {
    "id": "0af38d83549e",
    "url": "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-13-19-2026/",
