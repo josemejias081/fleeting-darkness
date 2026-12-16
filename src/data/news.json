@@ -1,17 +1,197 @@
 {
- "updated": "2026-12-15T00:00:38.429Z",
+ "updated": "2026-12-16T01:46:33.734Z",
  "apod": {
-  "date": "2026-12-14",
-  "title": "Wings of the Seagull Nebula",
-  "explanation": "This celestial seagull seems to have two sets of wings. The most famous wings are colored yellow, visible near the top of the frame, and prominent in many other images of the Seagull Nebula . Dubbed Sh2-296 , these wings are thought to be part of a star-forming collision between a wall of existing gas and an expanding shockwave driven by supernovas that occurred only millions of years ago. But the featured deep and wide exposure brings up much more expansive wings that extend to over 10 times the diameter of the full Moon . They are colored red from the glow of hydrogen gas. These wings were likely caused by an older and now fading shockwave driven by supernova s that occurred perhaps millions of years earlier. On the lower right, in blue, is another famous nebula that is, perhaps surprisingly, much smaller: Thor's Helmet .",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Seagull_Wan_4718.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Seagull_Wan_4718.jpg",
-  "page": "https://science.nasa.gov/image-article/apod/apod-2026-december-14-wings-of-the-seagull-nebula/",
+  "date": "2026-12-15",
+  "title": "Filaments on the Rotating Sun",
+  "explanation": "Why does the Sun look like a fuzzy tennis ball? Today’s hydrogen-light image is a 12-day composite from May 2026, inverted in brightness to highlight cooler, typically dark filaments of plasma in the Sun’s magnetically active chromosphere . As the Sun rotates from left to right, a pattern emerges: the fuzzy, ribbon-like filaments near the equator stretch. Why? Because the Sun isn't solid. Earth’s crust keeps every piece moving at the same rate. Unlike Earth, the Sun is a huge ball of fluid-like plasma subject to “ differential rotation ,” meaning different parts rotate at different speeds . The Sun’s equator spins every 25 days, faster than its poles spinning every 35 days. The uneven spinning shears the plasma and twists the Sun's magnetic fields, powering flares and eruptions . By comparing how filaments and other magnetic features move, we learn more about how these structures connect to each other and shape the Sun’s complex magnetic field.",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2026-05-16-28_Sequence.jpgHighRes_low1.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2026-05-16-28_Sequence.jpgHighRes_low1.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
   "media_type": "image",
-  "copyright": "Yaguang Wan",
-  "alt": "See Explanation. Clicking on the picture will download the highest resolution version available."
+  "copyright": "Alessandro Ravagnin ( Unione Astrofili Italiani )",
+  "alt": "The Sun takes up most of the image. Bright fuzzy ribbons are all over the Sun. They stretch out towards the right side of the Sun. The line of ribbons above and below the Sun's equator makes the Sun look a little like a tennis ball."
  },
  "items": [
+  {
+   "id": "5b27956bf32d",
+   "url": "https://spacepolicyonline.com/news/esa-makes-historic-decision-for-future-spaceflight/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-16T00:57:43Z",
+   "title": "ESA Makes “Historic Decision” For Future Spaceflight",
+   "summary": "In a “historic decision,” the European Space Agency’s 23 Member States agreed today to develop their own capability to put astronauts in space and pursue other human and robotic spaceflight…",
+   "topic": "exploration"
+  },
+  {
+   "id": "ba32abca45be",
+   "url": "https://spaceflightnow.com/2026/12/16/live-coverage-spacex-falcon-to-launch-data-satellites-for-the-u-s-space-force/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-16T00:39:49Z",
+   "title": "Live coverage: SpaceX Falcon to launch data satellites for the U.S. Space Force",
+   "summary": "The USSF-491 mission is the eighth mission supporting the the U.S. Space Force’s Space Data Network (SDN) Backbone constellation. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled during a four-hour window that opens at 6:21 p.m. PST (9:21 p.m. EST / 0221 UTC).",
+   "topic": "exploration"
+  },
+  {
+   "id": "54cc80fcf1b6",
+   "url": "https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/",
+   "source": "NASA",
+   "published": "2026-12-16T00:30:35Z",
+   "title": "Making an Impact: Johnson Recognizes Fall 2026 Interns and Mentors",
+   "summary": "Through NASA’s Office of STEM Engagement, interns contribute to agency projects while learning from NASA mentors and gaining the technical skills and hands-on experience needed to pursue careers in space exploration. The JSC Intern Impact Award and Inspiring Mentor Award…",
+   "topic": "exploration"
+  },
+  {
+   "id": "5a2b14dc2aae",
+   "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
+   "source": "NASA",
+   "published": "2026-12-15T18:21:41Z",
+   "title": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation",
+   "summary": "Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcoming spacecraft operations. Port relocation coverage will stream live beginning at 6…",
+   "topic": "exploration"
+  },
+  {
+   "id": "3734d0a72150",
+   "url": "https://europeanspaceflight.com/europes-bid-for-independent-human-spaceflight-faces-its-real-test-in-2028/",
+   "source": "European Spaceflight",
+   "published": "2026-12-15T18:06:07Z",
+   "title": "Europe’s Bid for Independent Human Spaceflight Faces Its Real Test in 2028",
+   "summary": "The European Space Agency has secured support from its Member States to begin preparatory work on the development of a sovereign European crew transportation capability. However, whether that political commitment will be matched by the financial commitment needed to realise the…",
+   "topic": "exploration"
+  },
+  {
+   "id": "e30b8b97f2ee",
+   "url": "https://doi.org/10.3847/PSJ/aea909#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=new-insights-into-venuss-volatile-cycles-revealed-by-the-formation-of-magnesite-and-fluoro-micas",
+   "source": "AAS Nova",
+   "published": "2026-12-15T17:00:51.000Z",
+   "title": "New Insights into Venus’s Volatile Cycles Revealed by the Formation of Magnesite and Fluoro–Micas",
+   "summary": "By exposing six rock-forming minerals to simulated Venus conditions, researchers have identified compounds that, if seen on Venus’s surface, could help to disentangle the planet’s geological history.",
+   "topic": "solar-system"
+  },
+  {
+   "id": "c2f8137e1c81",
+   "url": "https://aasnova.org/2026/12/15/tis-the-season-to-lose-an-atmosphere/?utm_source=rss&utm_medium=rss&utm_campaign=tis-the-season-to-lose-an-atmosphere",
+   "source": "AAS Nova",
+   "published": "2026-12-15T17:00:14.000Z",
+   "title": "’Tis the Season to Lose an Atmosphere",
+   "summary": "Editor’s Note: Astrobites is a graduate-student-run organization that digests astrophysical literature for undergraduate students. As part of the partnership between the AAS and astrobites, we occasionally repost astrobites content here at AAS Nova. We hope you enjoy this post…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "7d170328690c",
+   "url": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
+   "source": "NASA",
+   "published": "2026-12-15T16:32:13Z",
+   "title": "Great Egret at NASA Kennedy",
+   "summary": "A great egret takes flight on Nov. 24, 2026, over the wetlands of the Merritt Island Wildlife Refuge. The refuge shares a border with NASA’s Kennedy Space Center in Florida. Commonly seen wading birds like the great egret, snowy egret, and herons are some of the more than 330…",
+   "topic": "exploration"
+  },
+  {
+   "id": "7116208a0331",
+   "url": "https://spacenews.com/the-space-industrys-next-giant-leap-starts-at-purdue/",
+   "source": "SpaceNews",
+   "published": "2026-12-15T15:36:14Z",
+   "title": "Protected: The Space Industry’s Next Giant Leap Starts at Purdue",
+   "summary": "There is no excerpt because this is a protected post.",
+   "topic": "other"
+  },
+  {
+   "id": "d09b3346da39",
+   "url": "https://arstechnica.com/space/2026/12/so-many-satellites-so-few-rockets-6-ideas-to-fix-the-launch-crisis/",
+   "source": "Arstechnica",
+   "published": "2026-12-15T14:55:42Z",
+   "title": "So many satellites, so few rockets: 6 ideas to fix the launch crisis",
+   "summary": "Despite a glut of satellites, no one is ready to step in for SpaceX.",
+   "topic": "exploration"
+  },
+  {
+   "id": "5afab52ddb04",
+   "url": "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/",
+   "source": "NASA",
+   "published": "2026-12-15T14:49:30Z",
+   "title": "Multimedia: NASA Finds New Structures at Solar System’s Edge",
+   "summary": "During the first six months of its mission, NASA’s IMAP (Interstellar Mapping and Acceleration Probe) found new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble created by the Sun that protects our solar system from the dangerous…",
+   "topic": "sun"
+  },
+  {
+   "id": "7a06db869210",
+   "url": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/",
+   "source": "NASA",
+   "published": "2026-12-15T13:25:33Z",
+   "title": "Hubble Reveals the Darker Side of Star Formation",
+   "summary": "This Hubble image features a rarely seen site of star formation, the Coalsack Nebula.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "aba2bfe562c1",
+   "url": "https://europeanspaceflight.com/inaugural-flight-of-callisto-reusable-rocket-demonstrator-slips-to-2028/",
+   "source": "European Spaceflight",
+   "published": "2026-12-15T06:00:49Z",
+   "title": "Inaugural Flight of Callisto Reusable Rocket Demonstrator Slips to 2028",
+   "summary": "The Japan Aerospace Exploration Agency (JAXA) has revealed that it is working with its French and German counterparts to push back the inaugural flight test of the Callisto reusable rocket demonstrator to the second quarter of 2028. In a 26 November presentation to Japan’s Space…",
+   "topic": "exploration"
+  },
+  {
+   "id": "aa0a6f1e0a6a",
+   "url": "https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/",
+   "source": "NASA",
+   "published": "2026-12-15T05:01:00Z",
+   "title": "Many Shades of Lake Magadi",
+   "summary": "The hypersaline lake in southern Kenya displays various pinks, greens, and reds.",
+   "topic": "other"
+  },
+  {
+   "id": "e5880ad4a26a",
+   "url": "https://spacepolicyonline.com/news/kazakhstan-joins-the-artemis-accords/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-14T23:41:13Z",
+   "title": "Kazakhstan Joins the Artemis Accords",
+   "summary": "Kazakhstan joined the Artemis Accords yesterday in Miami on the sidelines of the G-20 summit. Home to the historic Baikonur Cosmodrome where Yuri Gagarin became the first human to orbit…",
+   "topic": "exploration"
+  },
+  {
+   "id": "99539ac80881",
+   "url": "https://www.nasaspaceflight.com/2026/12/launch-preview-121426/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-14T22:58:33Z",
+   "title": "Launch Preview: Missions for SatNet, Starlink, and Amazon Leo scheduled during busy launch week",
+   "summary": "Ten orbital launches and one suborbital launch are scheduled for the week of Dec. 14,…",
+   "topic": "exploration"
+  },
+  {
+   "id": "390fd8b0184a",
+   "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/",
+   "source": "NASA",
+   "published": "2026-12-14T21:57:22Z",
+   "title": "NASA Invites Media to Boeing’s Starliner Launch",
+   "summary": "Media accreditation now is open for the launch of NASA’s Boeing Starliner-1 mission to the International Space Station. NASA and Boeing are preparing to fly an uncrewed CST-100 Starliner spacecraft as early as January 2027 on an engineering mission called Starliner-1. The…",
+   "topic": "exploration"
+  },
+  {
+   "id": "9e8863d4cbef",
+   "url": "https://arstechnica.com/space/2026/12/spacex-sets-next-starship-flight-for-sunday-with-tweaks-to-catch-booster/",
+   "source": "Arstechnica",
+   "published": "2026-12-14T21:28:02Z",
+   "title": "SpaceX sets next Starship flight for Sunday, with tweaks to catch booster",
+   "summary": "\"The booster is meant to land with tiny residuals.\"",
+   "topic": "exploration"
+  },
+  {
+   "id": "91ce356abc30",
+   "url": "https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/",
+   "source": "Arstechnica",
+   "published": "2026-12-14T20:12:41Z",
+   "title": "Two of NASA’s next three private astronaut missions have no ride to space",
+   "summary": "Only Vast Space has secured transportation for its mission to the ISS.",
+   "topic": "exploration"
+  },
+  {
+   "id": "7cc44b529646",
+   "url": "https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/",
+   "source": "NASA",
+   "published": "2026-12-14T19:08:48Z",
+   "title": "Cyclones Spinning in Opposite Directions",
+   "summary": "The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026. In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean. Kaani, north of the equator, turned counterclockwise, while…",
+   "topic": "exploration"
+  },
   {
    "id": "cbffef53af3b",
    "url": "https://doi.org/10.3847/1538-4365/ae9b02#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=survival-probabilities-of-heliospheric-energetic-neutral-atoms-observed-by-the-interstellar-mapping-and-acceleration-probe-imap",
@@ -29,6 +209,78 @@
    "title": "Cloudy with a Chance of Coronal Mass Ejections",
    "summary": "You might not need to check the space weather before you go outside, but the forecast has direct impacts on spacecraft, astronauts, and telecommunications. New simulations seek to model space weather phenomena more holistically.",
    "topic": "sun"
+  },
+  {
+   "id": "d024a481af4e",
+   "url": "https://arstechnica.com/space/2026/12/the-soviet-space-program-was-born-there-now-its-part-of-nasas-new-moon-program/",
+   "source": "Arstechnica",
+   "published": "2026-12-14T14:59:03Z",
+   "title": "The Soviet space program was born there—now it's part of NASA's new Moon program",
+   "summary": "\"We look forward to working with NASA.\"",
+   "topic": "solar-system"
+  },
+  {
+   "id": "9cc9f502a4d0",
+   "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+   "source": "NASA",
+   "published": "2026-12-14T14:44:48Z",
+   "title": "NASA Data to Discovery Challenge",
+   "summary": "The NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "74b6d1800b94",
+   "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments",
+   "source": "ESA",
+   "published": "2026-12-14T14:00:00Z",
+   "title": "How did a secret dust help blindly test BepiColombo’s instruments?",
+   "summary": "From the ESA Blogs.",
+   "topic": "exploration"
+  },
+  {
+   "id": "929a60ed0525",
+   "url": "https://europeanspaceflight.com/italy-and-nasa-formalise-agreement-to-build-and-launch-lunar-habitat/",
+   "source": "European Spaceflight",
+   "published": "2026-12-14T11:57:58Z",
+   "title": "Italy and NASA Formalise Agreement to Build and Launch Lunar Habitat",
+   "summary": "The Italian Space Agency (ASI) and NASA have formalised an agreement that will see Italy develop a lunar habitat for the US space agency’s planned base on the surface of the Moon. Signed on 8 December at the Italian Embassy in Washington, the agreement formalises a Statement of…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "908ba1bc4bc6",
+   "url": "https://europeanspaceflight.com/eu-preparing-to-award-arianespace-22-launch-contract-for-iris2/",
+   "source": "European Spaceflight",
+   "published": "2026-12-14T06:00:26Z",
+   "title": "EU Preparing to Award Arianespace 22-Launch Contract for IRIS2",
+   "summary": "The European Commission has signed an initial agreement with Arianespace for 22 launches aboard Ariane 6 rockets to deploy the European Union’s IRIS2 secure satellite communications constellation. Speaking during a 10 December webinar, European Commission IRIS2 Critical…",
+   "topic": "exploration"
+  },
+  {
+   "id": "15b37a160d4d",
+   "url": "https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/",
+   "source": "NASA",
+   "published": "2026-12-14T05:01:00Z",
+   "title": "Record Heat in California’s Coastal Waters",
+   "summary": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.",
+   "topic": "other"
+  },
+  {
+   "id": "a0b2253f2a6d",
+   "url": "https://spaceflightnow.com/2026/12/14/spacexs-starship-super-heavy-booster-arrives-in-florida-for-pre-launch-testing/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-14T03:15:41Z",
+   "title": "SpaceX’s Starship Super Heavy booster arrives in Florida for pre-launch testing",
+   "summary": "SpaceX crews transported the Starship Super Heavy booster targeted for a Florida launch in early 2027 to the company's new Gigabay facility at Kennedy Space Center Sunday morning after rolling the more than 200-foot-tall partially assembled rocket off its transport barge.",
+   "topic": "exploration"
+  },
+  {
+   "id": "fdf9c8817644",
+   "url": "https://spaceflightnow.com/2026/12/14/live-coverage-spacex-to-launch-satellites-for-the-space-force-to-aid-tracking-airborne-targets/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-14T01:15:02Z",
+   "title": "Live coverage: SpaceX to launch satellites for the Space Force to aid tracking airborne targets",
+   "summary": "The mission is the fourth in support of the U.S. Space Force’s Space-Based Airborne Moving Target Indicator (SB-AMTI) program. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled at 6:10 p.m. PST (9:10 p.m. EST / 0210 UTC).",
+   "topic": "exploration"
   },
   {
    "id": "0af38d83549e",
@@ -578,6 +830,15 @@
    "title": "Turbojet Engine",
    "summary": "BEGINNER’S GUIDE TO AERONAUTICS Turbojet Engine Most modern passenger and military aircraft are powered by gas turbine engines, which are also called jet engines. The first and simplest type of gas turbine is the turbojet. How does a turbojet work? Engine Parts On this page we…",
    "topic": "other"
+  },
+  {
+   "id": "492fa6716201",
+   "url": "https://europeanspaceflight.com/leonardo-to-boost-stake-in-italian-rocket-builder-avio-from-18-to-nearly-30/",
+   "source": "European Spaceflight",
+   "published": "2026-12-11T06:00:47Z",
+   "title": "Leonardo to Boost Stake in Italian Rocket Builder Avio From 18% to Nearly 30%",
+   "summary": "Italian aerospace and defence giant Leonardo has announced plans to increase its stake in Avio from 18.04% to as much as 29.9%. Despite the move, the company has expressed support for Finnish satellite operator ICEYE’s interest in acquiring Avio and ruled out launching a…",
+   "topic": "solar-system"
   },
   {
    "id": "0a9c34b12573",
