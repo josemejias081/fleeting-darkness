@@ -1,17 +1,80 @@
 {
- "updated": "2026-12-16T01:46:33.734Z",
+ "updated": "2026-12-16T16:31:48.168Z",
  "apod": {
-  "date": "2026-12-15",
-  "title": "Filaments on the Rotating Sun",
-  "explanation": "Why does the Sun look like a fuzzy tennis ball? Today’s hydrogen-light image is a 12-day composite from May 2026, inverted in brightness to highlight cooler, typically dark filaments of plasma in the Sun’s magnetically active chromosphere . As the Sun rotates from left to right, a pattern emerges: the fuzzy, ribbon-like filaments near the equator stretch. Why? Because the Sun isn't solid. Earth’s crust keeps every piece moving at the same rate. Unlike Earth, the Sun is a huge ball of fluid-like plasma subject to “ differential rotation ,” meaning different parts rotate at different speeds . The Sun’s equator spins every 25 days, faster than its poles spinning every 35 days. The uneven spinning shears the plasma and twists the Sun's magnetic fields, powering flares and eruptions . By comparing how filaments and other magnetic features move, we learn more about how these structures connect to each other and shape the Sun’s complex magnetic field.",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2026-05-16-28_Sequence.jpgHighRes_low1.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2026-05-16-28_Sequence.jpgHighRes_low1.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
+  "date": "2026-12-16",
+  "title": "LBN 777: the Baby Eagle Nebula",
+  "explanation": "From Baby Eagle to baby stars! Today’s image reveals LBN 777 , also known as the Baby Eagle Nebula . Despite being relatively faint, this nebula is listed in Beverly Lynds ’ Catalogue of Bright Nebulas . Its yellow-brown glow is not produced by the cloud itself. Instead, starlight scatters off of tiny dust grains, turning an otherwise dark region of space into a reflection nebula . It is fitting that the Baby Eagle is located in the Taurus Molecular Cloud , a network of cold clouds of dust and molecular hydrogen that clump together to form baby stars . The Baby Eagle Nebula is also known as the Vulture Head Nebula. The habit of seeing familiar forms in the sky connects modern astrophotography with humanity’s oldest sky stories. The Orion Nebula , for example, was seen by the Mayans as a cosmic fire of creation . The Coal Sack Nebula forms the head of the Celestial Emu in some Aboriginal cultures. What creature do you see ?",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/11499.png",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/11499.png",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/",
   "media_type": "image",
-  "copyright": "Alessandro Ravagnin ( Unione Astrofili Italiani )",
-  "alt": "The Sun takes up most of the image. Bright fuzzy ribbons are all over the Sun. They stretch out towards the right side of the Sun. The line of ribbons above and below the Sun's equator makes the Sun look a little like a tennis ball."
+  "copyright": "Nicola Bugin",
+  "alt": "Clouds of dust and gas trail across the image. The densest region is shaped like the head of a bird, with a dark spot forming its eye. The background is peppered with stars and other celestial objects."
  },
  "items": [
+  {
+   "id": "b3f798a44693",
+   "url": "http://noirlab.edu/public/news/noirlab2632/",
+   "source": "NOIRLab",
+   "published": "2026-12-16T16:00:00.000Z",
+   "title": "Astronomers Discover Most Chemically Pristine Galaxy Ever Observed",
+   "summary": "Using the Gemini South telescope in Chile, an international team of astronomers has discovered the most chemically pristine galaxy ever. Named UMP-DLA-1, this galaxy has a chemical composition consisting almost entirely of hydrogen and helium created in the Big Bang. This makes…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "eca5cf12511e",
+   "url": "https://spacenews.com/seagate-space-and-leap-partner-to-expand-offshore-launch-capabilities/",
+   "source": "SpaceNews",
+   "published": "2026-12-16T15:00:00Z",
+   "title": "Seagate Space and LEAP Partner to Expand Offshore Launch Capabilities",
+   "summary": "PETERSBURG, FL – December 16, 2026 – Seagate Space Corporation and LEAP have signed a Memorandum of Understanding (MoU) to advance offshore launch capabilities, expanding the geographic reach and operational…",
+   "topic": "exploration"
+  },
+  {
+   "id": "af7e9de724f6",
+   "url": "https://arstechnica.com/space/2026/12/everyones-pivoting-to-military-space-except-this-deep-space-startup/",
+   "source": "Arstechnica",
+   "published": "2026-12-16T14:43:16Z",
+   "title": "Everyone's pivoting to military space—except this deep space startup",
+   "summary": "Can one build a profitable space company whose primary purpose is space exploration?",
+   "topic": "other"
+  },
+  {
+   "id": "8b93f40c120b",
+   "url": "https://www.nasa.gov/centers-and-facilities/stennis/contractor-to-civil-servant-micah-jones/",
+   "source": "NASA",
+   "published": "2026-12-16T13:16:11Z",
+   "title": "Contractor to Civil Servant: NASA Welcomes Micah Jones",
+   "summary": "What does a highly specialized plumber for rockets look like? Meet Micah Jones. He will humbly tell you he, “puts tubing and components together to make things work” at NASA’s Stennis Space Center near Bay St. Louis, Mississippi. For nearly three decades, he has helped build and…",
+   "topic": "exploration"
+  },
+  {
+   "id": "b1c23290e0d8",
+   "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/",
+   "source": "NASA",
+   "published": "2026-12-16T13:06:22Z",
+   "title": "NASA’s Hubble Catches an Exploding Star",
+   "summary": "This Hubble image builds on one of the mission’s defining scientific legacies: measuring the expansion rate of the universe, or the Hubble Constant.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "e9c6e3ffbd19",
+   "url": "https://europeanspaceflight.com/is-spains-e220m-alcaraz-testing-and-launch-facility-more-ambition-than-reality/",
+   "source": "European Spaceflight",
+   "published": "2026-12-16T06:00:24Z",
+   "title": "Is Spain’s €220M Alcaraz Testing and Launch Facility More Ambition than Reality?",
+   "summary": "In early December, the regional government of Castilla-La Mancha announced its backing for a proposed €220 million testing and launch facility in inland Spain. However, with the European Space Agency denying direct involvement despite the regional government having claimed its…",
+   "topic": "exploration"
+  },
+  {
+   "id": "b380fd94a446",
+   "url": "https://science.nasa.gov/earth/earth-observatory/aqua-satellite-eyes-punjab-fires/",
+   "source": "NASA",
+   "published": "2026-12-16T05:01:00Z",
+   "title": "Aqua Satellite Eyes Punjab Fires",
+   "summary": "The aging satellite’s changing orbit provided an unusual glimpse of late-afternoon crop fires in northern India.",
+   "topic": "exploration"
+  },
   {
    "id": "5b27956bf32d",
    "url": "https://spacepolicyonline.com/news/esa-makes-historic-decision-for-future-spaceflight/",
