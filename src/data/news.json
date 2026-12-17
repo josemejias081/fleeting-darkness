@@ -1,17 +1,116 @@
 {
- "updated": "2026-12-16T16:31:48.168Z",
+ "updated": "2026-12-17T12:09:17.492Z",
  "apod": {
-  "date": "2026-12-16",
-  "title": "LBN 777: the Baby Eagle Nebula",
-  "explanation": "From Baby Eagle to baby stars! Today’s image reveals LBN 777 , also known as the Baby Eagle Nebula . Despite being relatively faint, this nebula is listed in Beverly Lynds ’ Catalogue of Bright Nebulas . Its yellow-brown glow is not produced by the cloud itself. Instead, starlight scatters off of tiny dust grains, turning an otherwise dark region of space into a reflection nebula . It is fitting that the Baby Eagle is located in the Taurus Molecular Cloud , a network of cold clouds of dust and molecular hydrogen that clump together to form baby stars . The Baby Eagle Nebula is also known as the Vulture Head Nebula. The habit of seeing familiar forms in the sky connects modern astrophotography with humanity’s oldest sky stories. The Orion Nebula , for example, was seen by the Mayans as a cosmic fire of creation . The Coal Sack Nebula forms the head of the Celestial Emu in some Aboriginal cultures. What creature do you see ?",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/11499.png",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/11499.png",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/",
+  "date": "2026-12-17",
+  "title": "Geminids Between Winter Walnut Trees",
+  "explanation": "Do you make a wish when you see a shooting star? You could have made about fifty wishes per hour when the Geminids meteor shower peaked this year on the night of December 13. This composite image was taken in Torraño , Spain , one day before the peak. It combines almost three hours of total exposure time and nearly one thousand frames. The walnut trees in the foreground are bare, as suits them approaching the Northern Hemisphere 's winter . If you missed the peak, you may still be able to catch some stragglers tonight coming from the direction of the constellation of Gemini, the Twins , or you might look out for one of the next opportunities . Unusually for meteor showers , the Geminids are caused by dust grains from an asteroid , not by a comet . Asteroid 3200 Phaethon was named after the son of the sun god in Greek mythology, whose wish it was to drive the chariot of the sun for one day, with rather unfortunate results . Gallery: Geminids Meteor Shower of 2026 Tomorrow's picture: what's next?",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Nogales_Geminidas.jpeg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Nogales_Geminidas.jpeg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
   "media_type": "image",
-  "copyright": "Nicola Bugin",
-  "alt": "Clouds of dust and gas trail across the image. The densest region is shaped like the head of a bird, with a dark spot forming its eye. The background is peppered with stars and other celestial objects."
+  "copyright": "Eder Galway",
+  "alt": "Colorful meteors streak the night sky, seemingly coming from the same point, between two bare trees in winter."
  },
  "items": [
+  {
+   "id": "784046702c74",
+   "url": "https://europeanspaceflight.com/italian-regulator-suspends-review-of-iceyes-e2-billion-avio-takeover-bid/",
+   "source": "European Spaceflight",
+   "published": "2026-12-17T05:50:01Z",
+   "title": "Italian Regulator Suspends Review of ICEYE’s €2 Billion Avio Takeover Bid",
+   "summary": "The Italian financial markets regulator CONSOB has temporarily suspended its review of Finnish satellite operator ICEYE’s €2.05 billion bid to acquire Italian rocket builder Avio and has requested additional information before resuming. In a 16 December announcement, ICEYE…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "f6bcb487265c",
+   "url": "https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/",
+   "source": "NASA",
+   "published": "2026-12-17T05:00:00Z",
+   "title": "Terra’s Parting Shot",
+   "summary": "The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere.",
+   "topic": "exploration"
+  },
+  {
+   "id": "83bfa808aa0d",
+   "url": "https://www.nasaspaceflight.com/2026/12/esa-imm26/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-16T23:45:12Z",
+   "title": "ESA to develop crew transport in search of increased space autonomy, seeks new use for Gateway hardware",
+   "summary": "The European Space Agency (ESA) has received a political mandate to begin developing independent human…",
+   "topic": "exploration"
+  },
+  {
+   "id": "a0926a337270",
+   "url": "https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/",
+   "source": "NASA",
+   "published": "2026-12-16T23:03:19Z",
+   "title": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim",
+   "summary": "Written by Margaret Deahn, Ph.D. candidate at Purdue University Dec. 7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero crater rim. But before the rover could begin its climb, the team needed a context map to help them identify targets of…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "3eea6106caa9",
+   "url": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
+   "source": "NASA",
+   "published": "2026-12-16T21:08:26Z",
+   "title": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!",
+   "summary": "Quick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen panoramic detail. Pushing cosmic boundaries: The telescope’s first science-quality images…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "ef44b5379c10",
+   "url": "https://spacenews.com/mvpcu-the-game-changing-centralized-power-conditioning-unit/",
+   "source": "SpaceNews",
+   "published": "2026-12-16T19:02:39Z",
+   "title": "MVPCU: The Game-Changing Centralized Power Conditioning Unit",
+   "summary": "Designed to support the full spectrum of satellite platforms from lower-cost, highly adaptable SmallGEO satellites to large-scale BigGEO telecommunications platforms, multi-orbit constellations, and complex scientific observatories the MVPCU establishes a…",
+   "topic": "exploration"
+  },
+  {
+   "id": "70e35e507419",
+   "url": "https://science.nasa.gov/svs/eic-bioscape-tracking-biodiversity-using-nasa-satellites/",
+   "source": "NASA",
+   "published": "2026-12-16T18:53:01Z",
+   "title": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites",
+   "summary": "Adapted from Fishwater Films’ The Spectrum of Life for NASA’s Earth Information Center, this short documentary features NASA’s BioSCape campaign. BioSCape is NASA’s first biodiversity airborne campaign in South Africa focused on local biodiversity, how NASA plays a role in…",
+   "topic": "exploration"
+  },
+  {
+   "id": "7ffa4a86dc74",
+   "url": "https://aasnova.org/2026/12/16/selections-from-2026-liquid-nitrogen-eruptions-on-pluto/?utm_source=rss&utm_medium=rss&utm_campaign=selections-from-2026-liquid-nitrogen-eruptions-on-pluto",
+   "source": "AAS Nova",
+   "published": "2026-12-16T17:00:58.000Z",
+   "title": "Selections from 2026: Liquid Nitrogen Eruptions on Pluto?",
+   "summary": "Editor’s Note: For the remainder of 2026, we’ll be looking at a few selections that we haven’t yet discussed on AAS Nova from among the most-downloaded articles published in AAS journals this year. The usual posting schedule will resume on 4 January 2027.",
+   "topic": "solar-system"
+  },
+  {
+   "id": "8342ed236f11",
+   "url": "https://doi.org/10.3847/2041-8213/ae9c36#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=a-possible-high-redshift-origin-for-the-short-grb-061201-implications-of-a-compact-binary-merger-beyond-cosmic-noon",
+   "source": "AAS Nova",
+   "published": "2026-12-16T17:00:17.000Z",
+   "title": "A Possible High-Redshift Origin for the Short GRB 061201: Implications of a Compact Binary Merger Beyond Cosmic Noon",
+   "summary": "GRB 061201 may have originated from a galaxy at a redshift of z > 2, which would mean that the possible compact object merger that generated the burst occurred when the universe was only two billion years old.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "1d892bd33be8",
+   "url": "https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance/",
+   "source": "NASA",
+   "published": "2026-12-16T16:45:01Z",
+   "title": "OSIRIS-APEX Sees Earth from a Distance",
+   "summary": "NASA’s OSIRIS-APEX imaged Earth on Sept. 23, 2025, as it passed about 2,100 miles above the planet’s surface. In comparison, satellites in low Earth orbit are typically at altitudes up to about 1,200 miles (2,000 kilometers). This image, captured by the spacecraft’s StowCam…",
+   "topic": "exploration"
+  },
+  {
+   "id": "de49e2f61cc0",
+   "url": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
+   "source": "NASA",
+   "published": "2026-12-16T16:00:54Z",
+   "title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt",
+   "summary": "Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid surfaces. Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral…",
+   "topic": "solar-system"
+  },
   {
    "id": "b3f798a44693",
    "url": "http://noirlab.edu/public/news/noirlab2632/",
@@ -145,6 +244,15 @@
    "published": "2026-12-15T16:32:13Z",
    "title": "Great Egret at NASA Kennedy",
    "summary": "A great egret takes flight on Nov. 24, 2026, over the wetlands of the Merritt Island Wildlife Refuge. The refuge shares a border with NASA’s Kennedy Space Center in Florida. Commonly seen wading birds like the great egret, snowy egret, and herons are some of the more than 330…",
+   "topic": "exploration"
+  },
+  {
+   "id": "cf1319a7a636",
+   "url": "https://www.esa.int/articles/esa-member-states-make-historic-decision-for-europe-s-future-in-space-exploration",
+   "source": "ESA",
+   "published": "2026-12-15T16:00:00Z",
+   "title": "ESA Member States make historic decision for Europe’s future in space exploration",
+   "summary": "From the ESA Blogs.",
    "topic": "exploration"
   },
   {
