@@ -1,17 +1,188 @@
 {
- "updated": "2026-12-17T12:09:17.492Z",
+ "updated": "2026-12-18T11:49:32.134Z",
  "apod": {
-  "date": "2026-12-17",
-  "title": "Geminids Between Winter Walnut Trees",
-  "explanation": "Do you make a wish when you see a shooting star? You could have made about fifty wishes per hour when the Geminids meteor shower peaked this year on the night of December 13. This composite image was taken in Torraño , Spain , one day before the peak. It combines almost three hours of total exposure time and nearly one thousand frames. The walnut trees in the foreground are bare, as suits them approaching the Northern Hemisphere 's winter . If you missed the peak, you may still be able to catch some stragglers tonight coming from the direction of the constellation of Gemini, the Twins , or you might look out for one of the next opportunities . Unusually for meteor showers , the Geminids are caused by dust grains from an asteroid , not by a comet . Asteroid 3200 Phaethon was named after the son of the sun god in Greek mythology, whose wish it was to drive the chariot of the sun for one day, with rather unfortunate results . Gallery: Geminids Meteor Shower of 2026 Tomorrow's picture: what's next?",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Nogales_Geminidas.jpeg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Nogales_Geminidas.jpeg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
+  "date": "2026-12-18",
+  "title": "Candidate GRB Lens Pair",
+  "explanation": "Is this one gamma-ray burst or two? On November 15, 2025, satellites in Earth orbit including NASA 's Fermi detected a gamma-ray burst (GRB) -- which is not unusual because thousands of GRBs have been detected. The next month, on December 14, satellites including NASA's Fermi and Swift missions detected four GRB s -- again not unusual. What is quite unusual is that two of these GRBs came from nearly the same location on the sky and had nearly the same pattern of brightness fluctuations. An exciting claim first made by citizen scientist Cameron Buccellato -- who found the pair using AI -- is that GRB 251115A and GRB 251214B are really images of the same GRB being gravitationally lensed . If so, this would be the first clear case for the gravitational lensing of GRBs , although independent checking is ongoing. Gravitational lensing of GRBs could, in principle, enable science that includes calibrations of the expansion rate and composition of our universe.",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GrbLensB_FermiSwift_3200.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GrbLensB_FermiSwift_3200.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/",
   "media_type": "image",
-  "copyright": "Eder Galway",
-  "alt": "Colorful meteors streak the night sky, seemingly coming from the same point, between two bare trees in winter."
+  "copyright": "NASA , Fermi Mission , Swift Mission ; h/t : D. Palmer",
+  "alt": "See Explanation. Clicking on the picture will download the highest resolution version available."
  },
  "items": [
+  {
+   "id": "81fc97f60ea7",
+   "url": "https://www.eso.org/public/news/eso2616/",
+   "source": "ESO",
+   "published": "2026-12-18T11:00:00.000Z",
+   "title": "Ancient star with unique chemistry gives clues about first stars in the Universe",
+   "summary": "Using a fleet of telescopes, including the European Southern Observatory’s Very Large Telescope (ESO’s VLT), astronomers have identified an ancient star with a peculiar composition. The star, named DESI 1917, contains less than one-millionth of the Sun’s iron, making it one of…",
+   "topic": "sun"
+  },
+  {
+   "id": "7ac3820801da",
+   "url": "https://science.nasa.gov/blog/perseverance-update-the-martian-graffiti-artist/",
+   "source": "NASA",
+   "published": "2026-12-18T06:12:30Z",
+   "title": "Perseverance Update: The Martian Graffiti Artist",
+   "summary": "Written by Alex Jones, Ph.D. student at Imperial College London Dec. 18, 2026 Ever since landing in 2021, Perseverance has used its trusty abrasion tool to expose fresh rock surfaces for scientists to analyze, and its drill bit to collect rock core samples for potential future…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "ce3b20707b42",
+   "url": "https://europeanspaceflight.com/esa-cancels-one-gateway-module-and-explores-lunar-surface-role-for-another/",
+   "source": "European Spaceflight",
+   "published": "2026-12-18T06:00:27Z",
+   "title": "ESA Cancels One Gateway Module and Explores Lunar Surface Role for Another",
+   "summary": "The European Space Agency has closed the contract for the development of its refuelling module for the NASA-led Lunar Gateway and is exploring the possibility of repurposing its habitation module for use on the lunar surface. Speaking during a media briefing following a meeting…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "16e190267dbc",
+   "url": "https://science.nasa.gov/earth/earth-observatory/a-gold-view-of-the-blue-planet/",
+   "source": "NASA",
+   "published": "2026-12-18T05:01:00Z",
+   "title": "A Gold View of the Blue Planet",
+   "summary": "After slingshotting around Earth, an ESCAPADE spacecraft snapped farewell photos as it headed off toward the Red Planet.",
+   "topic": "exploration"
+  },
+  {
+   "id": "5ba9ab79bf52",
+   "url": "https://spaceflightnow.com/2026/12/18/spacex-places-first-starship-booster-on-florida-launch-pad-ahead-of-testing/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-18T02:17:01Z",
+   "title": "SpaceX places first Starship booster on Florida launch pad ahead of testing",
+   "summary": "SpaceX moved the first Starship booster built for a Florida launch to Kennedy Space Center's Launch Complex 39A early Thursday, marking the first time a Starship booster has rolled to a launch pad outside Texas.",
+   "topic": "exploration"
+  },
+  {
+   "id": "196fbe7aa7a3",
+   "url": "https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/",
+   "source": "NASA",
+   "published": "2026-12-17T23:11:51Z",
+   "title": "NASA Leaders, Gene Kranz to Discuss Moon Base Mission Control",
+   "summary": "During a fireside chat, NASA will share the vision to support the agency’s Moon Base and Artemis Programs at 10:30 a.m. EST on Monday, Dec. 21, live from the agency’s Johnson Space Center in Houston. As NASA prepares to send Artemis astronauts to live and work on the Moon Base,…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "5cce74658dd3",
+   "url": "https://spaceflightnow.com/2026/12/17/live-coverage-european-ariane-6-rocket-to-launch-polar-orbiting-weather-satellite/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-17T22:42:01Z",
+   "title": "Live coverage: European Ariane 6 rocket to launch polar-orbiting weather satellite",
+   "summary": "The mission is the second in the first pair of Metop Second Generation satellites. Liftoff from Kourou, French Guiana, is scheduled for 9:36 p.m. Kourou time (7:36 p.m. EST / 0036 UTC).",
+   "topic": "exploration"
+  },
+  {
+   "id": "c33cadaa0039",
+   "url": "https://www.nasaspaceflight.com/2026/12/ariane-6-metop-sgb1/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-17T22:29:45Z",
+   "title": "Ariane 6 to launch MetOp-SGB1 weather satellite",
+   "summary": "Amidst a busy week for European spaceflight, Arianespace’s Ariane 6 rocket will launch EUMETSAT’s MetOp-SGB1…",
+   "topic": "exploration"
+  },
+  {
+   "id": "a24f077cf66c",
+   "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5097-5103-flaky-layers-and-a-sprinkling-of-dark-pebbles/",
+   "source": "NASA",
+   "published": "2026-12-17T22:05:52Z",
+   "title": "Curiosity Blog, Sols 5097–5103: Flaky Layers and a Sprinkling of Dark Pebbles",
+   "summary": "Written by Lucy Lim, Planetary Scientist at NASA’s Goddard Space Flight Center Earth planning date: Friday, Dec. 11, 2026 This week we had to say goodbye to one of Curiosity’s longtime data relay partners, the Mars Odyssey orbiter. Odyssey had its own very productive 25-year…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "ffc246fef499",
+   "url": "https://www.nasaspaceflight.com/2026/12/terran-r-testing-florida-pad-milestones-2027/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-17T19:47:35Z",
+   "title": "Terran R hits major testing and Florida pad milestones ahead of 2027 debut",
+   "summary": "Relativity Space is closing out 2026 with its first Terran R booster mated in Long…",
+   "topic": "other"
+  },
+  {
+   "id": "610c2ccd7f53",
+   "url": "https://www.nasaspaceflight.com/2026/12/terran-r-hits-major-testing-and-florida-pad-milestones-ahead-of-2027-debut/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-17T19:47:35Z",
+   "title": "Terran R hits major testing and Florida pad milestones ahead of 2027 debut",
+   "summary": "Relativity Space is closing out 2026 with its first Terran R booster mated in Long…",
+   "topic": "other"
+  },
+  {
+   "id": "f24ce8b102b3",
+   "url": "https://europeanspaceflight.com/arianegroup-abruptly-replaces-maiaspace-ceo-with-head-of-arianespace/",
+   "source": "European Spaceflight",
+   "published": "2026-12-17T19:31:18Z",
+   "title": "ArianeGroup Abruptly Replaces MaiaSpace CEO with Head of Arianespace",
+   "summary": "ArianeGroup has abruptly replaced long-serving MaiaSpace CEO Yohann Leroy with Arianespace CEO David Cavaillolès. Leroy had led the French rocket builder since its founding in 2022. In a 15 December announcement, ArianeGroup confirmed that the appointment would take effect…",
+   "topic": "exploration"
+  },
+  {
+   "id": "f02bab97cd28",
+   "url": "https://spacenews.com/using-space-to-fix-the-weather-forecast-with-rei-goffer/",
+   "source": "SpaceNews",
+   "published": "2026-12-17T18:31:12Z",
+   "title": "Using space to fix the weather forecast with Rei Goffer",
+   "summary": "In this episode, SpaceNews’ Jason Rainbow interviews Rei Goffer, co-founder and chief strategy officer at the space-enabled weather forecasting company Tomorrow.io. They talk about AI’s role in forecasting chaotic weather…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "c2ad49231e8f",
+   "url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
+   "source": "NASA",
+   "published": "2026-12-17T17:13:58Z",
+   "title": "Northern Coalsack Nebula",
+   "summary": "This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation. First identified in images from Hubble, this dark and dusty scene is in the constellation Cygnus (The Swan) and is inhabited by two remarkable…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "aa8ac02b59c7",
+   "url": "https://aasnova.org/2026/12/17/selections-from-2026-a-single-mysterious-emission-line/?utm_source=rss&utm_medium=rss&utm_campaign=selections-from-2026-a-single-mysterious-emission-line",
+   "source": "AAS Nova",
+   "published": "2026-12-17T17:00:56.000Z",
+   "title": "Selections from 2026: A Single Mysterious Emission Line",
+   "summary": "Editor’s Note: For the remainder of 2026, we’ll be looking at a few selections that we haven’t yet discussed on AAS Nova from among the most-downloaded articles published in AAS journals this year. The usual posting schedule will resume on 4 January 2027.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "beede9806afa",
+   "url": "https://doi.org/10.3847/1538-4357/ae9d7e#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=to-be-lensed-or-not-to-be-lensed-on-the-nature-of-the-alleged-high-z-lensed-quasars-j0109-5424-and-p17020",
+   "source": "AAS Nova",
+   "published": "2026-12-17T17:00:52.000Z",
+   "title": "To Be Lensed or Not to Be Lensed: On the Nature of the Alleged High-z Lensed Quasars J0109–5424 and P170+20",
+   "summary": "Follow-up observations of two purported high-redshift quasars have shown that one candidate is located at a more moderate redshift; the other candidate appears unlikely to be at high redshift, but the possibility is not ruled out.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "6647ef55655b",
+   "url": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
+   "source": "NASA",
+   "published": "2026-12-17T16:52:46Z",
+   "title": "NASA Updates Exploration Architecture to Align with Space Policy",
+   "summary": "NASA released key documents Thursdaythat align NASA’s human exploration architecture with National Space Policy priorities. The documents signal a need to industry, international partners, and academia for research, technology, and capability investments as NASA establishes an…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "62509a7a4394",
+   "url": "https://spacenews.com/spirit-electronics-aligns-with-forwardedge-asic-to-strengthen-its-domestic-semiconductor-ecosystem/",
+   "source": "SpaceNews",
+   "published": "2026-12-17T16:00:00Z",
+   "title": "Spirit Electronics Aligns with ForwardEdge ASIC to Strengthen Its Domestic Semiconductor Ecosystem",
+   "summary": "PHOENIX, AZ, 17 December 2026 — Spirit Electronics, a vertically integrated electronics design and manufacturing solutions provider, today announced a strategic collaboration with ForwardEdge ASIC to further expand its domestic…",
+   "topic": "other"
+  },
+  {
+   "id": "98ab83432229",
+   "url": "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission/",
+   "source": "SpaceNews",
+   "published": "2026-12-17T15:52:56Z",
+   "title": "Moog to Provide Cruise Stage Thrusters for NASA’s SkyFall Mars Mission",
+   "summary": "East Aurora, NY — Moog Inc. (NYSE: MOG.A and MOG.B) has been selected by NASA’s Jet Propulsion Laboratory (JPL) to deliver the Reaction Control System (RCS) thrusters for the agency’s…",
+   "topic": "sun"
+  },
   {
    "id": "784046702c74",
    "url": "https://europeanspaceflight.com/italian-regulator-suspends-review-of-iceyes-e2-billion-avio-takeover-bid/",
