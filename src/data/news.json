@@ -1,17 +1,278 @@
 {
- "updated": "2026-12-18T11:49:32.134Z",
+ "updated": "2026-12-19T11:16:31.669Z",
  "apod": {
-  "date": "2026-12-18",
-  "title": "Candidate GRB Lens Pair",
-  "explanation": "Is this one gamma-ray burst or two? On November 15, 2025, satellites in Earth orbit including NASA 's Fermi detected a gamma-ray burst (GRB) -- which is not unusual because thousands of GRBs have been detected. The next month, on December 14, satellites including NASA's Fermi and Swift missions detected four GRB s -- again not unusual. What is quite unusual is that two of these GRBs came from nearly the same location on the sky and had nearly the same pattern of brightness fluctuations. An exciting claim first made by citizen scientist Cameron Buccellato -- who found the pair using AI -- is that GRB 251115A and GRB 251214B are really images of the same GRB being gravitationally lensed . If so, this would be the first clear case for the gravitational lensing of GRBs , although independent checking is ongoing. Gravitational lensing of GRBs could, in principle, enable science that includes calibrations of the expansion rate and composition of our universe.",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GrbLensB_FermiSwift_3200.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GrbLensB_FermiSwift_3200.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/",
+  "date": "2026-12-19",
+  "title": "Pinhole Panorama Solargraph",
+  "explanation": "The annual drift of the Sun's daily arc through planet Earth's sky is captured in this remarkable fisheye solargraph. The result of an ambitious all-sky panorama project, it compresses 354 days of the Sun's journey above the horizon at Saint Petersburg, Russia into a single frame. A metal can divided into four sections, each section consisting of a pinhole projecting an image on photographic paper, was used to make the 354 day long continuous exposure, running from 2025 February 2 through 2026 January 22. Of course, the Sun's track closest to the zenith, centered in the digitized frame, corresponds to the northern summer solstice. The track closest to the horizon is at the solstice that marks the beginning of northern winter. In 2025 and again In 2026 the northern winter solstice will fall on December 21.",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/FisheyeSolargraphyPanorama360Milovanova.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/FisheyeSolargraphyPanorama360Milovanova.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
   "media_type": "image",
-  "copyright": "NASA , Fermi Mission , Swift Mission ; h/t : D. Palmer",
-  "alt": "See Explanation. Clicking on the picture will download the highest resolution version available."
+  "copyright": "Anna Milovanova",
+  "alt": "Fisheye projection of allsky solargraph."
  },
  "items": [
+  {
+   "id": "041997da8579",
+   "url": "https://www.nasaspaceflight.com/2026/12/starship-flight-16-pad-2-24-completes-first-tanking-39a/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-19T06:01:22Z",
+   "title": "Starship Flight 16 moves to Pad 2 as Booster 24 completes first tanking test at 39A",
+   "summary": "SpaceX has two Super Heavy boosters standing on launch mounts on two coasts, as Booster…",
+   "topic": "exploration"
+  },
+  {
+   "id": "be0b42cda081",
+   "url": "https://europeanspaceflight.com/uk-governments-ownership-stake-in-saxavord-revealed-to-be-around-35/",
+   "source": "European Spaceflight",
+   "published": "2026-12-19T06:00:22Z",
+   "title": "UK Government’s Ownership Stake in SaxaVord Revealed to Be Around 35%",
+   "summary": "The extent of the UK Government’s ownership of SaxaVord Spaceport has been revealed for the first time, almost two months after it completed a £30 million equity investment in the facility. Speaking before the Scottish Affairs Committee on 9 December, Secretary of State for…",
+   "topic": "other"
+  },
+  {
+   "id": "d44634337fd0",
+   "url": "https://spacepolicyonline.com/news/senate-clears-nasa-authorization-now-to-the-president/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-19T04:14:01Z",
+   "title": "SENATE CLEARS NASA AUTHORIZATION, NOW TO THE PRESIDENT",
+   "summary": "This evening the Senate passed the NASA Authorization Act of 2026, sending it to the President for approval. The bill endorses NASA’s plan to return astronauts to the Moon before…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "5e09d106f59b",
+   "url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
+   "source": "NASA",
+   "published": "2026-12-19T03:21:02Z",
+   "title": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data",
+   "summary": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data The development of a fleet of new aircraft that target the Advanced Air Mobility market is challenging from many perspectives. One of these challenges is that the existing design tools are not fully validated for multi-rotor…",
+   "topic": "other"
+  },
+  {
+   "id": "ad3cfad87fc2",
+   "url": "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
+   "source": "NASA",
+   "published": "2026-12-18T23:22:21Z",
+   "title": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released",
+   "summary": "The National Aeronautics and Space Administration (NASA) Headquarters has released the solicitation Early Stage Innovations – SmallSat Technology Partnerships (ESI26-STP), as an appendix to the Research and Technology Mission Directorate (RTMD) umbrella NASA Research…",
+   "topic": "exploration"
+  },
+  {
+   "id": "9a01ab93c87e",
+   "url": "https://spaceflightnow.com/2026/12/18/live-coverage-spacex-to-launch-amazon-leo-satellites-from-florida/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-18T22:46:37Z",
+   "title": "Live coverage: SpaceX to launch Amazon Leo satellites from Florida",
+   "summary": "The Leo Falcon 4 mission is the fourth out of 13 launches booked by Amazon onboard SpaceX Falcon 9 rockets. Liftoff from pad 40 at Cape Canaveral Space Force Station is scheduled during a window that opens at 3:53 a.m. EST (0853 UTC).",
+   "topic": "exploration"
+  },
+  {
+   "id": "49192e3bcbb2",
+   "url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+   "source": "NASA",
+   "published": "2026-12-18T20:21:49Z",
+   "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
+   "summary": "An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration. Known as the Liquid Oxygen Flight Demonstration (LOXSAT), the payload will test multiple cryogenic, or super-cold, fluid…",
+   "topic": "exploration"
+  },
+  {
+   "id": "51ed0d5ecf9a",
+   "url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+   "source": "NASA",
+   "published": "2026-12-18T19:22:10Z",
+   "title": "NASA Takes Quantum Communications to Skies",
+   "summary": "In a first for U.S. researchers, NASA experts sent individual particles of light between an aircraft and a ground station, advancing research aimed to help create a future of secure, quantum communications. This research, recently conducted at NASA’s Glenn Research Center in…",
+   "topic": "exploration"
+  },
+  {
+   "id": "02a2f5bd5c1a",
+   "url": "https://aasnova.org/2026/12/18/selections-from-2026-rubin-observatorys-asteroid-bonanza/?utm_source=rss&utm_medium=rss&utm_campaign=selections-from-2026-rubin-observatorys-asteroid-bonanza",
+   "source": "AAS Nova",
+   "published": "2026-12-18T19:19:20.000Z",
+   "title": "Selections from 2026: Rubin Observatory’s Asteroid Bonanza",
+   "summary": "Editor’s Note: For the remainder of 2026, we’ll be looking at a few selections that we haven’t yet discussed on AAS Nova from among the most-downloaded articles published in AAS journals this year. The usual posting schedule will resume on 4 January 2027.",
+   "topic": "solar-system"
+  },
+  {
+   "id": "721a690e87ab",
+   "url": "https://www.nasa.gov/image-article/space-station-festivities/",
+   "source": "NASA",
+   "published": "2026-12-18T17:10:13Z",
+   "title": "Space Station Festivities",
+   "summary": "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a festive holiday portrait aboard the International Space Station’s Unity module on Dec. 14, 2026. Image credit: NASA",
+   "topic": "exploration"
+  },
+  {
+   "id": "19f0cbc10da8",
+   "url": "https://doi.org/10.3847/2041-8213/aeb301#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=tess-pulsation-timing-reveals-the-jwst-calibration-star-hd-158485-as-a-double-pulsator-binary",
+   "source": "AAS Nova",
+   "published": "2026-12-18T17:00:52.000Z",
+   "title": "TESS Pulsation Timing Reveals the JWST Calibration Star HD 158485 as a Double-Pulsator Binary",
+   "summary": "Using observations from the Transiting Exoplanet Survey Satellite (TESS), researchers have measured pulsation phases of six pulsation modes, revealing the orbit of a binary system for which no orbital solution was known.",
+   "topic": "exoplanets"
+  },
+  {
+   "id": "ed5c71733373",
+   "url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+   "source": "NASA",
+   "published": "2026-12-18T16:56:28Z",
+   "title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element",
+   "summary": "Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for its trip to Saturn’s haze-covered moon, Titan. The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "f2024043651c",
+   "url": "https://science.nasa.gov/svs/eic-earth-science-technology-office/",
+   "source": "NASA",
+   "published": "2026-12-18T16:00:00Z",
+   "title": "EIC: Earth Science Technology Office",
+   "summary": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities,…",
+   "topic": "exploration"
+  },
+  {
+   "id": "a2882a89d3af",
+   "url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
+   "source": "NASA",
+   "published": "2026-12-18T15:42:24Z",
+   "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
+   "summary": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "9d876c240ddd",
+   "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/venus-atmosphere-and-cloud-particle-sample-return-for-astrobiology-2/",
+   "source": "NASA",
+   "published": "2026-12-18T15:27:54Z",
+   "title": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
+   "summary": "Christopher CarrGeorgia Tech Research Corporation Background and Motivation Venus is a natural laboratory for chemistry we can study nowhere else, with direct relevance to astrobiology and exoplanets. Its clouds are dominated by concentrated sulfuric acid, a solvent that may be…",
+   "topic": "exoplanets"
+  },
+  {
+   "id": "fd7e4a67240a",
+   "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/the-ribbon-structure-free-sail-for-solar-polar-observation-2/",
+   "source": "NASA",
+   "published": "2026-12-18T15:26:35Z",
+   "title": "The Ribbon: Structure Free Sail for Solar Polar Observation",
+   "summary": "Gyula GreschikTentGuild Engineering Co The diffractive ribbon sail concept which breaks free from the engineering constraints of all other sail paradigms is advanced on two major fronts, and hardware engineering progress towards its application is also made. On the first front…",
+   "topic": "other"
+  },
+  {
+   "id": "630e495de361",
+   "url": "https://www.nasa.gov/directorates/stmd/niac/mars-aerial-and-ground-global-intelligent-explorer-maggie/",
+   "source": "NASA",
+   "published": "2026-12-18T15:23:15Z",
+   "title": "Mars Aerial and Ground Global Intelligent Explorer (MAGGIE)",
+   "summary": "Ge-Cheng ZhaCoflow Jet Aerospace Inc. The MAGGIE concept, a compact, fixed-wing, solar-powered, electric, vertical takeoff/landing aircraft with a wing span of 14 m and a mass of 153 kg, is demonstrated to be feasible in the Phase I study to fly and land on most any location on…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "153c48c22695",
+   "url": "https://www.nasa.gov/directorates/stmd/niac/leap-legged-exploration-across-the-plume-2/",
+   "source": "NASA",
+   "published": "2026-12-18T15:22:51Z",
+   "title": "LEAP: Legged Exploration Across the Plume",
+   "summary": "Justin YimUniversity of Illinois, Urbana-Champaign This project aims to refine the concept for small jumping and rolling robots to explore the surface of small bodies like Saturn’s icy moon Enceladus. In phase I of this work, we identified scientific objectives for studying…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "8c0fade8e935",
+   "url": "https://www.nasa.gov/directorates/stmd/niac/a-revolutionary-approach-to-interplanetary-space-travel-a-multi-use-physiologic-suite-for-studying-torpor-in-animals-for-space-health-in-humans-stash/",
+   "source": "NASA",
+   "published": "2026-12-18T15:22:33Z",
+   "title": "A Revolutionary Approach to Interplanetary Space Travel: A Multi-use Physiologic Suite for Studying Torpor in Animals for Space-health in Humans [STASH]",
+   "summary": "Ryan SprengerFauna Bio Inc. The overall purpose of this program is to apply hibernation in space travel while concurrently enhancing real-time physiological recording capabilities in space. The necessity of whole-organism, physiological recording for countermeasure development…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "36f06751314b",
+   "url": "https://www.nasa.gov/directorates/stmd/niac/agnostic-life-finder-autonomous-extraction-concentration-and-analysis-of-polyelectrolytes-from-mars-ice/",
+   "source": "NASA",
+   "published": "2026-12-18T15:22:12Z",
+   "title": "Agnostic Life Finder: Autonomous Extraction, Concentration, and Analysis of Polyelectrolytes from Mars Ice",
+   "summary": "Jan SpacekFoundation for Applied Molecular Evolution The Agnostic Life Finder, or ALF, provides a new way to search for life in Martian ice by including unknown life forms in the search and improving detection sensitivity by orders of magnitude. ALF is based on the…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "bbcde4987de7",
+   "url": "https://www.nasa.gov/directorates/stmd/niac/hybrid-observatory-for-earthlike-exoplanets-hoee/",
+   "source": "NASA",
+   "published": "2026-12-18T15:21:17Z",
+   "title": "Hybrid Observatory for Earthlike Exoplanets (HOEE)",
+   "summary": "John MatherNASA Goddard Space Flight Center The objective of this Phase II study is to advance the mission architecture for the Hybrid Observatory for Earthlike Exoplanets (HOEE). HOEE combines a 100-meter-diameter deployable starshade in space with the world’s largest upcoming…",
+   "topic": "exoplanets"
+  },
+  {
+   "id": "0b77da38c143",
+   "url": "https://www.nasa.gov/directorates/stmd/niac/thinkplatform-an-autonomous-orbital-megastructure-architecture-for-construction-reuse-and-logistics-beyond-launchvehicle-constraints/",
+   "source": "NASA",
+   "published": "2026-12-18T15:20:37Z",
+   "title": "ThinkPlatform: An Autonomous Orbital Megastructure Architecture for Construction, Reuse, and Logistics Beyond LaunchVehicle Constraints",
+   "summary": "Dakota LabineThinkOrbital Incorporated ThinkOrbital proposes continuing feasibility development of ThinkPlatform, a Space DryDock concept for constructing very large spacecraft and orbital infrastructure in space. The Phase I study found that in-space welded construction is not…",
+   "topic": "exploration"
+  },
+  {
+   "id": "1f4e26dfb2f0",
+   "url": "https://www.nasa.gov/general/mitomars-phase-ii-targeted-mitochondria-replacement-therapy-to-boost-deep-space-endurance/",
+   "source": "NASA",
+   "published": "2026-12-18T15:19:55Z",
+   "title": "MitoMars Phase II: Targeted Mitochondria Replacement Therapy to Boost Deep Space Endurance",
+   "summary": "Robert Hinshaw NASA Ames Research Center MitoMars Phase II aims to further establish the biological and engineering feasibility of mitochondrial replacement therapy as a reactive countermeasure to space radiation exposure enabling sustained human space exploration. Astronauts on…",
+   "topic": "exploration"
+  },
+  {
+   "id": "1acf41aa9e2c",
+   "url": "https://www.nasa.gov/directorates/stmd/niac/exploring-venus-with-electrolysis-eve-2/",
+   "source": "NASA",
+   "published": "2026-12-18T15:17:31Z",
+   "title": "Exploring Venus with Electrolysis (EVE)",
+   "summary": "Michael HechtPlanetary Science Institute In Phase I studies of Exploring Venus with Electrolysis (EVE), we demonstrated the viability of using solid oxide electrolysis (SOE) to replenish buoyant gases in a Venus balloon as they leak from pinholes in the balloon envelope, and…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "db21f7924c4e",
+   "url": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/a-lunar-long-baseline-optical-imaging-interferometer-artemis-enabled-stellar-imager-aesi/",
+   "source": "NASA",
+   "published": "2026-12-18T15:16:46Z",
+   "title": "A Lunar Long-Baseline Optical Imaging Interferometer: Artemis-enabled Stellar Imager (AeSI)",
+   "summary": "Kenneth CarpenterNASA Goddard Space Flight Center The Artemis-enabled Stellar Imager (AeSI) represents a transformative opportunity to advance astrophysical imaging through the unique advantages of a lunar-based UV/optical interferometer. Building on the findings of our NIAC…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "e724e6ec5c6f",
+   "url": "https://www.esa.int/articles/about-us/directorates/science/webb/evidence-stacks-up-webb-details-some-of-first-stars-to-form",
+   "source": "ESA",
+   "published": "2026-12-18T13:00:00Z",
+   "title": "Evidence stacks up: Webb details some of first stars to form",
+   "summary": "From the ESA Blogs.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "50a90c2d0cd6",
+   "url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
+   "source": "NASA",
+   "published": "2026-12-18T13:00:00Z",
+   "title": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form",
+   "summary": "NASA’s James Webb Space Telescope may have provided the first look at some of the earliest stars to form in the universe — “pristine” stars without elements heavier than hydrogen and helium. Researchers have long waited for direct evidence about the universe’s oldest stars,…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "a0d0ba0e680b",
+   "url": "https://esawebb.org/news/weic2623/",
+   "source": "ESA/Webb",
+   "published": "2026-12-18T13:00:00.000Z",
+   "title": "Evidence stacks up: Webb details some of first stars to form",
+   "summary": "Astronomers have long theorised that vast, “leftover” primordial gas clouds — made of hydrogen and helium — hung out, undisturbed, for hundreds of millions of years after the big bang. Only later did these clouds collapse to form their own stars. For the first time, evidence…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "41ba6ab6a94e",
+   "url": "https://arstechnica.com/space/2026/12/rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-launch-crisis/",
+   "source": "Arstechnica",
+   "published": "2026-12-18T12:00:01Z",
+   "title": "Rocket Report: Europe reuse plans keep flailing, Can we fix the launch crisis?",
+   "summary": "\"Could there be a spot that could do that without putting the population at risk?\"",
+   "topic": "exploration"
+  },
   {
    "id": "81fc97f60ea7",
    "url": "https://www.eso.org/public/news/eso2616/",
