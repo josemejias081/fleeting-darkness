@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:53:53.071Z",
+ "updated": "2026-12-22T13:15:28.979Z",
  "apod": {
   "date": "2026-12-21",
   "title": "NGC 1365: The Great Barred Spiral Galaxy",
@@ -12,6 +12,141 @@
   "alt": "A colorful spiral galaxy with a central bar stands out in the middle of a dark field of stars."
  },
  "items": [
+  {
+   "id": "b5f97cd085a4",
+   "url": "https://europeanspaceflight.com/uk-government-confirms-it-has-no-plans-to-join-eus-iris2-programme/",
+   "source": "European Spaceflight",
+   "published": "2026-12-22T06:00:50Z",
+   "title": "UK Government Confirms It Has No Plans to Join EU’s IRIS2 Programme",
+   "summary": "The UK Government has confirmed that it will not seek to participate in the European Union’s €15.6 billion IRIS2 secure satellite communications programme, despite indications from the European Space Agency that it would welcome the UK’s participation. In an 18 December written…",
+   "topic": "exploration"
+  },
+  {
+   "id": "25668e029c2c",
+   "url": "https://www.nasaspaceflight.com/2026/12/iss-coolant-loop-1226/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-22T05:26:53Z",
+   "title": "International Space Station down to one coolant loop after failure",
+   "summary": "The International Space Station (ISS) lost one of its two coolant loops on Monday, Dec.…",
+   "topic": "exploration"
+  },
+  {
+   "id": "9c6d38979381",
+   "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+   "source": "NASA",
+   "published": "2026-12-21T23:43:48Z",
+   "title": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at ‘Valle Grande’",
+   "summary": "Written by Benjamin Tutolo, Professor, University of Calgary Earth planning date: Friday, Dec. 18, 2026 This week, we continued our climb up the “Valle Grande” feature in our continued quest for discovery in Gale crater. It is winter on Mars, so we must consider the amount of…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "84fd55425a7e",
+   "url": "https://spacepolicyonline.com/news/starship-flight-16-lifts-off-booster-returns-for-a-catch/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-21T22:43:02Z",
+   "title": "Starship Flight 16 Lifts Off, Booster Returns for a Catch",
+   "summary": "The 16th flight of SpaceX’s Starship lifted off almost on time today from Starbase, Texas for a planned 22 hour mission orbiting Earth. Flight 16 is the third Starship to…",
+   "topic": "exploration"
+  },
+  {
+   "id": "bd01c2ae5899",
+   "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+   "source": "NASA",
+   "published": "2026-12-21T22:06:50Z",
+   "title": "NASA Awards Contracts to Expand Moon Base Development",
+   "summary": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as part of the first phase of Moon Base development. The contract, including two options, is valued at…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "902666763456",
+   "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
+   "source": "NASA",
+   "published": "2026-12-21T21:27:20Z",
+   "title": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
+   "summary": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA photography exhibit featuring images selected by the crew and accompanied by their personal reflections. NASA astronauts Reid…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "717fa5069c5d",
+   "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
+   "source": "NASA",
+   "published": "2026-12-21T21:05:16Z",
+   "title": "NASA Looks Ahead to Moon Base Mission Control",
+   "summary": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.",
+   "topic": "solar-system"
+  },
+  {
+   "id": "3139b81164b9",
+   "url": "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
+   "source": "NASA",
+   "published": "2026-12-21T20:28:21Z",
+   "title": "NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel",
+   "summary": "LRO has virtually eliminated the need to fire its thrusters to perform a critical maneuver that previously accounted for most of the spacecraft’s fuel use.",
+   "topic": "exploration"
+  },
+  {
+   "id": "7ecca652a1ae",
+   "url": "https://science.nasa.gov/directorates/smd/2026-the-year-of-extraordinary-science/",
+   "source": "NASA",
+   "published": "2026-12-21T20:25:40Z",
+   "title": "2026: The Year of Extraordinary Science – Let’s Take a Look Back",
+   "summary": "2026 has been a banner year for NASA Science and I am excited to share a review of many of the highlights that have defined it. Join me as we take a look back at the milestones that defined the year, revisiting the groundbreaking discoveries and extraordinary missions that…",
+   "topic": "exploration"
+  },
+  {
+   "id": "9c60b82d8920",
+   "url": "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
+   "source": "NASA",
+   "published": "2026-12-21T19:56:24Z",
+   "title": "SpaceX Super Heavy Booster Heads to Launch Pad",
+   "summary": "SpaceX’s Super Heavy Booster 24 is seen during transport to Launch Complex 39A, Thursday, Dec. 17, 2026, at NASA’s Kennedy Space Center in Florida. The first Super Heavy booster to arrive in Florida is being moved to the pad for prelaunch testing ahead of the first Starship…",
+   "topic": "exploration"
+  },
+  {
+   "id": "3c2f37ceabc4",
+   "url": "https://arstechnica.com/space/2026/12/private-companies-will-land-astronauts-on-the-moon-but-whos-calling-the-shots/",
+   "source": "Arstechnica",
+   "published": "2026-12-21T19:11:18Z",
+   "title": "Private companies will land astronauts on the Moon. But who's calling the shots?",
+   "summary": "Agency chief highlights the need for NASA to maintain \"command and control\" of lunar operations.",
+   "topic": "solar-system"
+  },
+  {
+   "id": "846d0895d788",
+   "url": "https://aasnova.org/2026/12/21/selections-from-2026-stellar-mass-black-hole-discovered-in-omega-centauri/?utm_source=rss&utm_medium=rss&utm_campaign=selections-from-2026-stellar-mass-black-hole-discovered-in-omega-centauri",
+   "source": "AAS Nova",
+   "published": "2026-12-21T17:00:32.000Z",
+   "title": "Selections from 2026: Stellar-Mass Black Hole Discovered in Omega Centauri",
+   "summary": "Editor’s Note: For the remainder of 2026, we’ll be looking at a few selections that we haven’t yet discussed on AAS Nova from among the most-downloaded articles published in AAS journals this year. The usual posting schedule will resume on 4 January 2027.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "131b99f9c434",
+   "url": "https://doi.org/10.3847/1538-4365/ae95f6#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=the-treasury-of-extremely-metal-poor-o-stars",
+   "source": "AAS Nova",
+   "published": "2026-12-21T17:00:26.000Z",
+   "title": "The Treasury of Extremely Metal-Poor O Stars",
+   "summary": "Hubble Space Telescope observations of 12 very metal-poor O stars in nearby galaxies augment a sample of homogeneously observed stars of this type, helping to interpret observations of metal-poor galaxies.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "c2511438a581",
+   "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
+   "source": "NASA",
+   "published": "2026-12-21T16:36:57Z",
+   "title": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+   "summary": "For 25 years, NASA’s 2001 Mars Odyssey orbiter mapped the ice, chemical makeup, and elements of the Red Planet’s surface, providing data that scientists still use today when looking for potential landing sites. Odyssey’s mission at Mars came to an end on Dec. 7, when the…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "7d18bd3a050a",
+   "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
+   "source": "NASA",
+   "published": "2026-12-21T15:00:28Z",
+   "title": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
+   "summary": "Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.",
+   "topic": "cosmos"
+  },
   {
    "id": "ecfc55dead75",
    "url": "https://europeanspaceflight.com/esa-to-launch-european-crew-capsule-call-as-early-as-february-2027/",
@@ -2965,18 +3100,6 @@
    "topic": "cosmos",
    "title_es": "Estrella muerta y cuerpos planetarios: los astrónomos observan un disco único de escombros que anuncia el futuro del Sistema Solar",
    "summary_es": "Los astrónomos que utilizan el Telescopio Muy Grande del Observatorio Europeo del Sur (VLT de ESO) han encontrado un disco raro de escombros alrededor de una estrella muerta que proporciona una visión de lo que puede suceder a nuestro Sistema Solar. A diferencia de los sistemas similares encontrados anteriormente, los escombros - las sobras de...",
-   "tr": "argos"
-  },
-  {
-   "id": "4357e3fbfa77",
-   "url": "http://noirlab.edu/public/news/noirlab2625/",
-   "source": "NOIRLab",
-   "published": "2026-10-22T16:00:00.000Z",
-   "title": "Seagull Nebula Through the Eyes of NSF–DOE Vera C. Rubin Observatory Commissioning Camera",
-   "summary": "Two years ago this month, NSF–DOE Vera C. Rubin Observatory’s engineering test camera, named the LSST Commissioning Camera (ComCam), began capturing images of the sky to prepare for the revolutionary Legacy Survey of Space and Time, which began earlier this year. This image…",
-   "topic": "cosmos",
-   "title_es": "Nebulosa de gaviota a través de los ojos de NSF–DOE Vera C. Rubin Observatorio Comisión Cámara",
-   "summary_es": "Hace dos años este mes, la cámara de pruebas de ingeniería del Observatorio NSF–DOE Vera C. Rubin, llamada Cámara de Comisión LSST (ComCam), comenzó a capturar imágenes del cielo para prepararse para la encuesta revolucionaria de Legacy sobre el espacio y el tiempo, que comenzó a principios de este año. Esta imagen...",
    "tr": "argos"
   }
  ]
