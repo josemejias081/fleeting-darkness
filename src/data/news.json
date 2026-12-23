@@ -1,17 +1,161 @@
 {
- "updated": "2026-12-22T13:15:28.979Z",
+ "updated": "2026-12-23T12:55:40.124Z",
  "apod": {
-  "date": "2026-12-21",
-  "title": "NGC 1365: The Great Barred Spiral Galaxy",
-  "explanation": "Have you heard of island universes ? They are called galaxies now. The featured image shows foreground stars in the Milky Way, and galaxy NGC 1365 , called the Great Barred Spiral Galaxy, like an island surrounded by emptier space where the stars are scattered thinly . However, it is not completely isolated, as it is part of the Fornax Cluster of Galaxies . The central bar is easily visible (compare it with the Whirlpool Galaxy ), but this could be a double-barred galaxy . The bar drives gas into an accretion disk that feeds and spins up its central supermassive black hole. X-ray observations tell us that this black hole is spinning close to the speed of light. More recently, infrared observations pierced through the dust to show details of intense star formation at a rate 10 times higher than in our Milky Way . This galaxy is roughly 60 million light-years away from us, a faraway island in the cosmic ocean.",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/NGC1365_Bayliss.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/NGC1365_Bayliss.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
+  "date": "2026-12-23",
+  "title": "The Missing Corpse in SNR G156.2+5.7",
+  "explanation": "What is at the center of this supernova remnant? Typically, a nearby supernova remnant (SNR) is discovered with radio . When a star explodes, its expanding shock wave accelerates interstellar electrons to near light-speed! As these electrons spiral around magnetic fields, they radiate radio waves. Today’s visible-light image of SNR G156.2+5.7 required almost 400 hours of exposure. Glowing hydrogen creates the red asymmetric bubble, while wisps of ionized oxygen are seen in blue. This SNR’s unusually faint radio signature suggests it expanded into a “cavity” largely empty of interstellar gas and dust. Instead, it was discovered by ROSAT in X-rays . Massive stars have powerful winds that carve out bubbles in interstellar material, like the proposed cavity. Such a star would have exploded in a core-collapse supernova , leaving behind a neutron star or black hole . Neither has been found. Was the central object expelled ? Does this mean SNR G156.2+5.7 comes from a different type of supernova ? Or is there a missing, faint corpse lurking in its center?",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SNR_G1562_57.png",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SNR_G1562_57.png",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
   "media_type": "image",
-  "copyright": "Michele Hernandez Bayliss",
-  "alt": "A colorful spiral galaxy with a central bar stands out in the middle of a dark field of stars."
+  "copyright": "Beman Astrophotography",
+  "alt": "Clumps of interstellar gas and dust occupy most of the image. The supernova remnant is centered and behind some clumps of dust and gas, looking like an asymmetric bubble."
  },
  "items": [
+  {
+   "id": "3482454a0d9b",
+   "url": "https://europeanspaceflight.com/pld-space-completes-key-miura-5-engine-and-integrated-stage-tests/",
+   "source": "European Spaceflight",
+   "published": "2026-12-23T06:00:13Z",
+   "title": "PLD Space Completes Key MIURA 5 Engine and Integrated Stage Tests",
+   "summary": "Spanish rocket builder PLD Space has completed a 120-second hot fire test of its TEPREL-C rocket engine and a wet dress rehearsal of an integrated MIURA 5 first stage. The company confirmed it is still working toward an inaugural flight in the first half of 2027. In a 22…",
+   "topic": "exploration"
+  },
+  {
+   "id": "54ee1a304ae4",
+   "url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-22T23:26:38Z",
+   "title": "Double catch: historic milestone for SpaceX’s revolutionary Starship launcher",
+   "summary": "SpaceX caught its Starship upper stage Tuesday afternoon at the end of a daylong orbital flight and just more than 22 hours after catching the Super Heavy booster that helped power it about 171 miles (275 kilometers) above the Earth's surface, marking the first time the company…",
+   "topic": "exploration"
+  },
+  {
+   "id": "a21679f3d7e1",
+   "url": "https://spacepolicyonline.com/news/sudden-iss-cooling-loop-failure-prompts-at-least-two-evas-this-week/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-22T23:20:54Z",
+   "title": "Sudden ISS Cooling Loop Failure Prompts At Least Two EVAs This Week",
+   "summary": "NASA is getting ready for at least two and possibly three spacewalks to fix yesterday’s sudden failure of an external cooling loop on the International Space Station. The first Extravehicular…",
+   "topic": "exploration"
+  },
+  {
+   "id": "0cc9e39c8a75",
+   "url": "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+   "source": "Arstechnica",
+   "published": "2026-12-22T23:14:44Z",
+   "title": "NASA schedules emergency spacewalks for space station due to thermal issue",
+   "summary": "Historically, NASA has moved quickly to address issues with the cooling system.",
+   "topic": "exploration"
+  },
+  {
+   "id": "731c28d3469c",
+   "url": "https://www.nasaspaceflight.com/2026/12/launch-preview-122226/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-22T22:59:33Z",
+   "title": "Launch Preview: Falcon 9, Soyuz, and Electron to launch during penultimate week of 2026 highlighted by Starship",
+   "summary": "In the next-to-last week of 2026, launch providers plan to launch from various sites in…",
+   "topic": "exploration"
+  },
+  {
+   "id": "892ee1f74838",
+   "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+   "source": "NASA",
+   "published": "2026-12-22T22:28:49Z",
+   "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+   "summary": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Florida. The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to…",
+   "topic": "exploration"
+  },
+  {
+   "id": "7f39814c48d0",
+   "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+   "source": "NASA",
+   "published": "2026-12-22T21:57:06Z",
+   "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+   "summary": "NASA will provide coverage of a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops, which help regulate temperatures, after one of the loops shutdown unexpectedly on Dec. 21. The first spacewalk is scheduled…",
+   "topic": "exploration"
+  },
+  {
+   "id": "6c125437135a",
+   "url": "https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-22T21:09:42Z",
+   "title": "Starship Demonstrates Full Reusability on Flight 16",
+   "summary": "SpaceX’s 16th Starship flight demonstrated full reusability for the first time with both the Booster and Ship returning to the launch tower at Starbase, TX. Segments of other rockets, including…",
+   "topic": "exploration"
+  },
+  {
+   "id": "672bfcba4e54",
+   "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+   "source": "NASA",
+   "published": "2026-12-22T20:29:55Z",
+   "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
+   "summary": "2026 was a historic year for NASA. Sending astronauts around the Moon for the first time in more than 50 years and bringing them home safely during the Artemis II mission was just the beginning. This year NASA also announced plans for building humanity’s first Moon Base and…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "7809ca4c77d2",
+   "url": "https://spacenews.com/italian-startup-space-industries-maps-growth-plans-for-new-factory/",
+   "source": "SpaceNews",
+   "published": "2026-12-22T17:24:28Z",
+   "title": "Italian startup Space Industries maps growth plans for new factory",
+   "summary": "ATLANTA – Space Industries S.p.A., a Turin, Italy-based startup, is aiming to bolster manufacturing in Europe through a differentiated 20 million euro ($21.4 million) factory that opened in October. The…",
+   "topic": "other"
+  },
+  {
+   "id": "6311847f3f5b",
+   "url": "https://doi.org/10.3847/1538-4357/aea0d5#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=vlass-discovery-of-a-luminous-galactic-radio-transient-evolving-on-decade-timescales",
+   "source": "AAS Nova",
+   "published": "2026-12-22T17:00:31.000Z",
+   "title": "VLASS Discovery of a Luminous Galactic Radio Transient Evolving on Decade Timescales",
+   "summary": "A radio source unlike any other: VT J1906+0849 may be analogous to a microquasar, featuring a dense disk wind that blocks and confines a continuous synchrotron source.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "60afc614c38d",
+   "url": "https://aasnova.org/2026/12/22/selections-from-2026-a-potential-pulsar-in-the-galactic-center/?utm_source=rss&utm_medium=rss&utm_campaign=selections-from-2026-a-potential-pulsar-in-the-galactic-center",
+   "source": "AAS Nova",
+   "published": "2026-12-22T17:00:07.000Z",
+   "title": "Selections from 2026: A Potential Pulsar in the Galactic Center",
+   "summary": "Editor’s Note: For the remainder of 2026, we’ll be looking at a few selections that we haven’t yet discussed on AAS Nova from among the most-downloaded articles published in AAS journals this year. The usual posting schedule will resume on 4 January 2027.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "a63d4eb14520",
+   "url": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
+   "source": "NASA",
+   "published": "2026-12-22T15:57:10Z",
+   "title": "Space Out in the Large Magellanic Cloud",
+   "summary": "The Large Magellanic Cloud (LMC) sparkles with stars in this image captured by NASA’s Nancy Grace Roman Space Telescope and released December 2026. The LMC, a satellite galaxy of our Milky Way, is so large and near that it spans a sky area twice as tall and 10 times wider than a…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "a386ab1209a6",
+   "url": "https://arstechnica.com/space/2026/12/congress-is-no-longer-reaffirming-the-space-launch-system/",
+   "source": "Arstechnica",
+   "published": "2026-12-22T15:22:25Z",
+   "title": "Congress is no longer reaffirming the Space Launch System",
+   "summary": "Because I’m tall enough, I’m orange enough, but doggone it, Senators no longer like me.",
+   "topic": "exploration"
+  },
+  {
+   "id": "313b4f433689",
+   "url": "https://spacenews.com/sparkwing-is-ready-for-geo-first-geostationary-flight-wing-completed-for-swissto12s-hummingsat/",
+   "source": "SpaceNews",
+   "published": "2026-12-22T15:00:00Z",
+   "title": "Sparkwing is ready for GEO: First geostationary flight wing completed for SWISSto12’s HummingSat",
+   "summary": "Sparkwing is going to geostationary orbit. The commercial-off-the-shelf (COTS) smallsat solar array line built by Airbus Netherlands has completed its first geostationary (GEO) flight wing and executed its initial deployment…",
+   "topic": "exploration"
+  },
+  {
+   "id": "97c2df784cd2",
+   "url": "https://www.spacescout.info/2026/12/nasa-reflects-on-romans-first-light/",
+   "source": "Space Scout",
+   "published": "2026-12-22T13:29:25Z",
+   "title": "NASA Reflects on Roman’s First Light",
+   "summary": "NASA leadership revealed Roman's first images, showcasing the telescope’s unique strengths.",
+   "topic": "cosmos"
+  },
   {
    "id": "b5f97cd085a4",
    "url": "https://europeanspaceflight.com/uk-government-confirms-it-has-no-plans-to-join-eus-iris2-programme/",
