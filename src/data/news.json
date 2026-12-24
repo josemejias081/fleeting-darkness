@@ -1,17 +1,143 @@
 {
- "updated": "2026-12-23T12:55:40.124Z",
+ "updated": "2026-12-24T13:00:04.211Z",
  "apod": {
-  "date": "2026-12-23",
-  "title": "The Missing Corpse in SNR G156.2+5.7",
-  "explanation": "What is at the center of this supernova remnant? Typically, a nearby supernova remnant (SNR) is discovered with radio . When a star explodes, its expanding shock wave accelerates interstellar electrons to near light-speed! As these electrons spiral around magnetic fields, they radiate radio waves. Today’s visible-light image of SNR G156.2+5.7 required almost 400 hours of exposure. Glowing hydrogen creates the red asymmetric bubble, while wisps of ionized oxygen are seen in blue. This SNR’s unusually faint radio signature suggests it expanded into a “cavity” largely empty of interstellar gas and dust. Instead, it was discovered by ROSAT in X-rays . Massive stars have powerful winds that carve out bubbles in interstellar material, like the proposed cavity. Such a star would have exploded in a core-collapse supernova , leaving behind a neutron star or black hole . Neither has been found. Was the central object expelled ? Does this mean SNR G156.2+5.7 comes from a different type of supernova ? Or is there a missing, faint corpse lurking in its center?",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SNR_G1562_57.png",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SNR_G1562_57.png",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
+  "date": "2026-12-24",
+  "title": "A Christmas Tree Star Cluster in X-Rays",
+  "explanation": "Many lights on the Christmas Tree Star Cluster shine in X-rays . The featured image shows in false color - green, in this case - interstellar gas and dust of the star forming region NGC 2264 , in the constellation of Monoceros , the Unicorn . The colorful ornaments on the tree are young stars with ages from about one to five million years that were observed with NASA 's Chandra X-ray Observatory . (For a comparison, our Sun is about 4.5 billion years old .) The more massive and hotter a star is, the faster it evolves. Among the young stars in NGC 2264 , there are B-type stars hotter than 10 thousand kelvins . Some of them change their brightness periodically over a few days in a pattern that can provide information about their internal composition or accretion from a companion star . These brightness variations can be detected by telescopes, but they are too subtle and slow to make for good blinking holiday lights.",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/winter_ngc2264.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/winter_ngc2264.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
   "media_type": "image",
-  "copyright": "Beman Astrophotography",
-  "alt": "Clumps of interstellar gas and dust occupy most of the image. The supernova remnant is centered and behind some clumps of dust and gas, looking like an asymmetric bubble."
+  "copyright": "X-ray: NASA / CXC / SAO ; Optical: B. Meincke ; Image Processing: NASA / CXC / SAO / L. Frattare",
+  "alt": "A green nebula in the shape of a Christmas tree with colorful dots is shown in front of a dark background of stars."
  },
  "items": [
+  {
+   "id": "678f81bc44e4",
+   "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+   "source": "NASA",
+   "published": "2026-12-24T10:00:00Z",
+   "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+   "summary": "Astronomers using Hubble found a planet whose atmosphere is being removed and funneled toward the star by the star’s magnetic field.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "9aa02e940946",
+   "url": "https://esahubble.org/news/heic2615/",
+   "source": "ESA/Hubble",
+   "published": "2026-12-24T10:00:00.000Z",
+   "title": "Hubble spots host star stripping planet’s atmosphere",
+   "summary": "Young planets outside our Solar System, called exoplanets, can be subjected to severe stresses under the influence of their host star, particularly if they are in close orbits. The active star’s powerful winds and strong radiation can strip the planet’s atmosphere, blowing it…",
+   "topic": "exoplanets"
+  },
+  {
+   "id": "f5ad8d1517c4",
+   "url": "https://europeanspaceflight.com/french-space-minister-surprised-by-abrupt-removal-of-maiaspace-ceo/",
+   "source": "European Spaceflight",
+   "published": "2026-12-24T06:00:24Z",
+   "title": "French Space Minister Surprised by Abrupt Removal of MaiaSpace CEO",
+   "summary": "French Space Minister Philippe Baptiste has expressed surprise at ArianeGroup’s abrupt removal of MaiaSpace CEO Yohann Leroy, cautioning against burdening the rocket builder with overly complex corporate processes. Speaking during an 18 December French-language appearance on BFM…",
+   "topic": "exploration"
+  },
+  {
+   "id": "ac9190ff2e16",
+   "url": "https://spaceflightnow.com/2026/12/24/nasa-orders-emergency-spacewalks-to-replace-space-station-cooling-system-pump/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-24T01:34:58Z",
+   "title": "NASA orders emergency spacewalks to replace space station cooling system pump",
+   "summary": "An ammonia pump in one of the International Space Station's two primary cooling systems failed Monday, prompting power downs to prevent critical equipment from overheating. NASA managers Tuesday ordered a quick-response Christmas Eve spacewalk to begin a complex pump replacement.",
+   "topic": "exploration"
+  },
+  {
+   "id": "904a9c6ad9d2",
+   "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
+   "source": "NASA",
+   "published": "2026-12-23T22:42:08Z",
+   "title": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
+   "summary": "Written by Lucy Thompson, Senior Research Scientist, University of New Brunswick, Canada Earth planning date: Monday, Dec. 21, 2026 I have the privilege of composing our last blog of the year as we plan our 14 sols of holiday activities, and what a year it has been for Curiosity…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "a9b53b7639e5",
+   "url": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-23T22:36:15Z",
+   "title": "Humanity now has its first Fully Recoverable Rocket",
+   "summary": "SpaceX has done something no one else has: brought back all stages of an orbital-class…",
+   "topic": "exploration"
+  },
+  {
+   "id": "70d1a57d32e9",
+   "url": "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine/",
+   "source": "Arstechnica",
+   "published": "2026-12-23T21:00:50Z",
+   "title": "Facing congressional inquiries, SpaceX details its restrictions on Starlink in Ukraine",
+   "summary": "SpaceX says Air Force agreed with its restrictions on Ukrainian drone communications.",
+   "topic": "exploration"
+  },
+  {
+   "id": "27a856e3cb63",
+   "url": "https://www.spacescout.info/2026/12/starship-achieves-primary-goal-with-first-fully-recovered-flight/",
+   "source": "Space Scout",
+   "published": "2026-12-23T19:01:10Z",
+   "title": "Starship Achieves Primary Goal with First Fully Recovered Flight",
+   "summary": "Starship is on track to operate routinely as a platform for Starlink missions in 2027.",
+   "topic": "exploration"
+  },
+  {
+   "id": "bdc12c6a84d1",
+   "url": "https://doi.org/10.3847/2041-8213/aea0cb#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=alma-observations-of-dem-l241-lmc-p3-in-the-large-magellanic-cloud-evidence-for-the-formation-of-cool-molecular-jets-driven-by-a-microquasar",
+   "source": "AAS Nova",
+   "published": "2026-12-23T17:00:52.000Z",
+   "title": "ALMA Observations of DEM L241/LMC P3 in the Large Magellanic Cloud: Evidence for the Formation of Cool Molecular Jets Driven by a Microquasar",
+   "summary": "The discovery of jets traced by carbon monoxide may indicate that mass accretion is the source of gamma-ray emission from DEML 241/LMC P3; submillimeter emission may offer a way to identify microquasars.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "3697408abb7c",
+   "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+   "source": "NASA",
+   "published": "2026-12-23T17:00:09Z",
+   "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+   "summary": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission,…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "fe67631266f3",
+   "url": "https://aasnova.org/2026/12/23/selections-from-2026-proba-3-probes-the-origin-of-the-slow-solar-wind/?utm_source=rss&utm_medium=rss&utm_campaign=selections-from-2026-proba-3-probes-the-origin-of-the-slow-solar-wind",
+   "source": "AAS Nova",
+   "published": "2026-12-23T17:00:06.000Z",
+   "title": "Selections from 2026: Proba-3 Probes the Origin of the Slow Solar Wind",
+   "summary": "Editor’s Note: For the remainder of 2026, we’ll be looking at a few selections that we haven’t yet discussed on AAS Nova from among the most-downloaded articles published in AAS journals this year. The usual posting schedule will resume on 4 January 2027.",
+   "topic": "sun"
+  },
+  {
+   "id": "8599d398195c",
+   "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+   "source": "NASA",
+   "published": "2026-12-23T16:02:41Z",
+   "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+   "summary": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover has operated for 5,112 Martian days, or sols (a Martian day is…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "9a7fbc32d1b1",
+   "url": "https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/",
+   "source": "NASA",
+   "published": "2026-12-23T15:53:02Z",
+   "title": "Christmas in Low Earth Orbit",
+   "summary": "NASA astronaut Anil Menon posted this image to X on Dec. 17, 2026, with the caption ” It’s beginning to look a lot like Christmas in low Earth orbit….” International Space Station crews have marked Thanksgiving, Christmas, Hanukkah, the new year, birthdays, and national holidays…",
+   "topic": "exploration"
+  },
+  {
+   "id": "bc6bfb93b51f",
+   "url": "https://arstechnica.com/space/2026/12/starships-triumph-in-texas-this-week-is-a-victory-for-nasa-too/",
+   "source": "Arstechnica",
+   "published": "2026-12-23T15:34:47Z",
+   "title": "Starship’s triumph in Texas this week is a victory for NASA, too",
+   "summary": "Starship may be an absurd lunar lander, but NASA needs it to succeed.",
+   "topic": "solar-system"
+  },
   {
    "id": "3482454a0d9b",
    "url": "https://europeanspaceflight.com/pld-space-completes-key-miura-5-engine-and-integrated-stage-tests/",
