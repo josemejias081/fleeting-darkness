@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-25T12:52:55.454Z",
+ "updated": "2026-12-26T12:11:20.901Z",
  "apod": {
-  "date": "2026-12-25",
-  "title": "Star Forming Region S106: The Celestial Snow Angel",
-  "explanation": "How does an angel get its wings ? In this case, it all starts with a star. The featured image shows a star forming region called Sharpless 2-106 ( S106 ), observed in visible light by NASA ’s Hubble Space Telescope and the Subaru Telescope in Hawaii (shown in red, brown, and blue). The purple dots are X-ray sources observed with NASA's Chandra X-ray Observatory . At the center there is a massive, hot star called IRS4 (Infrared Source 4) . It has about 20 times the mass of our sun, lies at a distance of approximately 2000 light-years from Earth and it is estimated to be only about 100,000 years old. IRS4 will eventually go supernova and turn into a neutron star or a black hole . For now, the ultraviolet light of this star ionizes the gas around it, which shines as an emission nebula , shaping the wings of the Celestial Snow Angel.",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/winter_sh2106.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/winter_sh2106.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+  "date": "2026-12-26",
+  "title": "Starry Night by Jean-François Millet",
+  "explanation": "An atmospheric nocturnal landscape from around 1850 , this oil painting is the work of French artist Jean-François Millet . It features a dramatic and astronomical dark night sky with shooting stars , also known as meteors, along with bright star Sirius in the constellation Canis Major on the left. Stars of the belt and sword of Orion shine at the right above a landscape with a path through the faintly lit countryside. The path leads toward trees and a cart in silhouette on the horizon. Millet was raised in a farming family in Normandy and is known for his paintings of rural scenes and peasant life. His Starry Night was painted after the artist moved to Barbizon, about 30 kilometers southeast of any 19th century light pollution from Paris, the original City of Light . Millet wrote to his brother, \"If only you knew how beautiful the night is ... the calm and grandeur of it are so awesome that I find that I actually feel overwhelmed.\" Later, Dutch artist Vincent van Gogh, an admirer of Millet's work, painted two moving starry nights .",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/ag-obj-52945-001-pub-large.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/ag-obj-52945-001-pub-large.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
   "media_type": "image",
-  "copyright": "X-ray: NASA / CXC / SAO ; Optical/Infrared: NASA / ESA / STScI / HST , NAOJ / Mauna Kea / Subaru ; Image Processing: NASA / CXC / SAO / L. Frattare",
-  "alt": "A nebula resembling the wings of a snow angel occupies the center of the image, that also shows scattered purple dots on a dark background of stars."
+  "copyright": "Digital reproduction: Yale University Art Gallery - Text Acknowledgement: Letty Bonnell",
+  "alt": "Oil painting of a starry night sky in rural France."
  },
  "items": [
   {
@@ -1021,6 +1021,15 @@
    "topic": "cosmos"
   },
   {
+   "id": "f45bb850a481",
+   "url": "http://noirlab.edu/public/es/news/noirlab2632/",
+   "source": "NOIRLab",
+   "published": "2026-12-16T16:00:00.000Z",
+   "title": "Astrónomos descubren en Chile la galaxia con la composición química más prístina jamás observada",
+   "summary": "Un equipo internacional de astrónomos descubrió, con el telescopio Gemini Sur, en Chile, la galaxia químicamente más prístina jamás observada. Denominada UMP-DLA-1, esta galaxia está compuesta casi exclusivamente por hidrógeno y helio, elementos que se formaron durante el Big…",
+   "topic": "cosmos"
+  },
+  {
    "id": "eca5cf12511e",
    "url": "https://spacenews.com/seagate-space-and-leap-partner-to-expand-offshore-launch-capabilities/",
    "source": "SpaceNews",
@@ -1423,6 +1432,15 @@
    "published": "2026-12-11T21:56:33.000Z",
    "title": "DOE and NSF Mark Inauguration of Vera C. Rubin Observatory in Chile",
    "summary": "NSF–DOE Vera C. Rubin Observatory was officially inaugurated today at its mountaintop site in Chile, celebrating a major milestone for the international effort behind the observatory and its decade-long survey of the southern sky. The celebration of recent successes includes the…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "c6d97b7ceece",
+   "url": "http://noirlab.edu/public/es/news/noirlab2631/",
+   "source": "NOIRLab",
+   "published": "2026-12-11T21:56:33.000Z",
+   "title": "Chile celebra junto a DOE y NSF la inauguración del Observatorio Vera C. Rubin",
+   "summary": "El Observatorio Vera C. Rubin de NSF–DOE se inauguró oficialmente hoy en Cerro Pachón, Chile, marcando un hito para la colaboración internacional que hay detrás del observatorio y el inicio de una década de observaciones del cielo del hemisferio sur. Entre los éxitos recientes…",
    "topic": "solar-system"
   },
   {
@@ -3187,6 +3205,15 @@
    "tr": "argos"
   },
   {
+   "id": "1145b72c4c46",
+   "url": "http://noirlab.edu/public/es/news/noirlab2630/",
+   "source": "NOIRLab",
+   "published": "2026-12-01T21:30:00.000Z",
+   "title": "Más allá de la luz visible: Explorando el Universo oculto",
+   "summary": "El cielo nocturno esconde mucho más de lo que podemos ver a simple vista. Las estrellas nacen en medio de nubes de polvo, las explosiones estelares dejan fascinantes remanentes y las galaxias en colisión desencadenan la formación de nuevas estrellas. A partir de imágenes…",
+   "topic": "cosmos"
+  },
+  {
    "id": "d8488367a075",
    "url": "https://aasnova.org/2026/12/01/your-eccentric-exoplanet-uncle-shows-up-for-thanksgiving-dinner/?utm_source=rss&utm_medium=rss&utm_campaign=your-eccentric-exoplanet-uncle-shows-up-for-thanksgiving-dinner",
    "source": "AAS Nova",
@@ -3307,6 +3334,15 @@
    "tr": "argos"
   },
   {
+   "id": "e3c821d10c41",
+   "url": "http://noirlab.edu/public/es/news/noirlab2629/",
+   "source": "NOIRLab",
+   "published": "2026-11-23T16:00:00.000Z",
+   "title": "Cerro Tololo captura la nebulosa del Pez Betta nadando por el espacio",
+   "summary": "Delgadas cintas azules de materia estelar flotan en las profundidades del cosmos, evocando las ondulantes colas de los peces betta. Esta impresionante imagen ofrece la vista más nítida y detallada hasta ahora del remanente de supernova SNR G295.5+09.7. La imagen fue captada por…",
+   "topic": "cosmos"
+  },
+  {
    "id": "eee6be0c6ba0",
    "url": "https://esawebb.org/news/weic2624/",
    "source": "ESA/Webb",
@@ -3331,6 +3367,15 @@
    "tr": "argos"
   },
   {
+   "id": "7e8b69ee601a",
+   "url": "http://noirlab.edu/public/es/news/noirlab2628/",
+   "source": "NOIRLab",
+   "published": "2026-11-12T21:23:32.000Z",
+   "title": "Telescopios de NOIRLab registran el aumento de brillo de una supernova cercana",
+   "summary": "Nuevas y espectaculares imágenes obtenidas con la Cámara de Energía Oscura (DECam) y el Observatorio Internacional Gemini muestran a SN 2026ahvu, una supernova descubierta recientemente en la cercana galaxia espiral NGC 1433. Detectada en una etapa temprana y aún en camino hacia…",
+   "topic": "cosmos"
+  },
+  {
    "id": "b675a9da97e4",
    "url": "http://noirlab.edu/public/news/noirlab2627/",
    "source": "NOIRLab",
@@ -3341,6 +3386,15 @@
    "title_es": "Los astrónomos descubren Nāpōwawāwāenakaulua, el más antiguo par de quasar compacto en el universo",
    "summary_es": "El par más antiguo de quasars compactos que se han observado ha sido encontrado sólo 900 millones de años después del Big Bang. Los científicos dicen que no hay explicación teórica para cómo el par de agujeros negros que alimentan activamente creció tan enorme en tan temprano tiempo en la historia del Universo...",
    "tr": "argos"
+  },
+  {
+   "id": "648107590928",
+   "url": "http://noirlab.edu/public/es/news/noirlab2627/",
+   "source": "NOIRLab",
+   "published": "2026-11-10T18:00:00.000Z",
+   "title": "Astrónomos descubren Nāpōwawāʻenakaulua, el par de cuásares más antiguo del Universo",
+   "summary": "Astrónomos descubrieron el par de cuásares compactos más antiguo jamás observado, tan sólo 900 millones de años después del Big Bang. Según los científicos, aún no existe una explicación teórica que permita entender cómo estos dos agujeros negros, en plena fase de alimentación,…",
+   "topic": "cosmos"
   },
   {
    "id": "10181928d1f3",
@@ -3377,6 +3431,15 @@
    "title_es": "NSF–DOE Vera C. Observatorio Rubin revela su primer candidato del planeta enano en nuestro sistema solar",
    "summary_es": "En los extremos exteriores de nuestro Sistema Solar, más allá de la órbita de Plutón, NSF–DOE Vera C. Rubin Observatorio ha observado 2026 ED138 — un objeto trans-neptuniano grande y brillante que los científicos han identificado como un candidato planeta enano. Las observaciones fueron anunciadas hoy por...",
    "tr": "argos"
+  },
+  {
+   "id": "1f4b5050ec8f",
+   "url": "http://noirlab.edu/public/es/news/noirlab2626/",
+   "source": "NOIRLab",
+   "published": "2026-10-27T18:45:00.000Z",
+   "title": "El Observatorio Rubin de NSF-DOE en Chile descubre su primer candidato a planeta enano en nuestro Sistema Solar",
+   "summary": "En los confines de nuestro Sistema Solar, más allá de la órbita de Plutón, el Observatorio Vera C. Rubin de NSF–DOE ha detectado a 2026 ED138, un objeto transneptuniano grande y brillante que los científicos han identificado como candidato a planeta enano. El Centro de Planetas…",
+   "topic": "solar-system"
   },
   {
    "id": "0cb7f0557a0d",
