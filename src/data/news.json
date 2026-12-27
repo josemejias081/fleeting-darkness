@@ -1,17 +1,26 @@
 {
- "updated": "2026-12-26T12:11:20.901Z",
+ "updated": "2026-12-27T12:25:19.202Z",
  "apod": {
-  "date": "2026-12-26",
-  "title": "Starry Night by Jean-François Millet",
-  "explanation": "An atmospheric nocturnal landscape from around 1850 , this oil painting is the work of French artist Jean-François Millet . It features a dramatic and astronomical dark night sky with shooting stars , also known as meteors, along with bright star Sirius in the constellation Canis Major on the left. Stars of the belt and sword of Orion shine at the right above a landscape with a path through the faintly lit countryside. The path leads toward trees and a cart in silhouette on the horizon. Millet was raised in a farming family in Normandy and is known for his paintings of rural scenes and peasant life. His Starry Night was painted after the artist moved to Barbizon, about 30 kilometers southeast of any 19th century light pollution from Paris, the original City of Light . Millet wrote to his brother, \"If only you knew how beautiful the night is ... the calm and grandeur of it are so awesome that I find that I actually feel overwhelmed.\" Later, Dutch artist Vincent van Gogh, an admirer of Millet's work, painted two moving starry nights .",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/ag-obj-52945-001-pub-large.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/ag-obj-52945-001-pub-large.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
+  "date": "2026-12-27",
+  "title": "Geminid Meteors over the Mangyu Waterfall",
+  "explanation": "Meteors have been flowing out from the constellation Gemini . This was expected, as mid-December is the time of the yearly Geminid Meteor Shower . Pictured here, over a hundred meteors were caught in successively added exposures taken over the night of December 14 and 15 before the Mangyu Waterfall in Yunnan Province , China . The constellation of Orion is visible on the lower left, while the faint band of our Milky Way galaxy runs across the vista from left to right. These streaks can all be traced back to a point on the sky called the radiant toward the bright stars Pollux and Castor near the center of the top of the image center. The Geminid meteors started as sand sized bits expelled from asteroid 3200 Phaethon during its elliptical orbit through the inner Solar System . APOD Submissions Gallery: Geminids 2026 Jigsaw Challenge: Astronomy Puzzle of the Day Tomorrow's picture: a galaxy forms",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Geminids26_Luo_2880.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Geminids26_Luo_2880.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
   "media_type": "image",
-  "copyright": "Digital reproduction: Yale University Art Gallery - Text Acknowledgement: Letty Bonnell",
-  "alt": "Oil painting of a starry night sky in rural France."
+  "copyright": "Luo Hongyang",
+  "alt": "See Explanation. Moving the cursor over the image will bring up an annotated version. Clicking on the image will bring up the highest resolution version available."
  },
  "items": [
+  {
+   "id": "6e43a8875207",
+   "url": "https://spaceflightnow.com/2026/12/26/live-coverage-falcon-9-to-launch-27-starlink-satellites-from-the-west-coast-after-delays/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-26T16:07:23Z",
+   "title": "Live coverage: Falcon 9 to launch 27 Starlink satellites from the West Coast after delays",
+   "summary": "After an abort caused by an errant aircraft and a pause for the holidays, SpaceX hopes to launch a Falcon 9 rocket from Vandenberg Space Force Base Saturday to add another 27 satellites to the company’s Starlink constellation. Liftof is scheduled for 12:07 p.m. PST (3:07 p.m.…",
+   "topic": "exploration"
+  },
   {
    "id": "20aefc8f5a17",
    "url": "https://www.nasaspaceflight.com/2026/12/moon-base-update-1226/",
@@ -307,6 +316,15 @@
    "published": "2026-12-22T06:00:50Z",
    "title": "UK Government Confirms It Has No Plans to Join EU’s IRIS2 Programme",
    "summary": "The UK Government has confirmed that it will not seek to participate in the European Union’s €15.6 billion IRIS2 secure satellite communications programme, despite indications from the European Space Agency that it would welcome the UK’s participation. In an 18 December written…",
+   "topic": "exploration"
+  },
+  {
+   "id": "bde29d3c9850",
+   "url": "https://europeanspaceflight.com/arianegroup-expands-toulouse-facility-to-meet-growing-european-launch-demand/",
+   "source": "European Spaceflight",
+   "published": "2026-12-22T06:00:46Z",
+   "title": "ArianeGroup Expands Toulouse Facility to Meet Growing European Launch Demand",
+   "summary": "ArianeGroup is expanding its production capacity for ammonium perchlorate, a key component of solid rocket propellant, by 60% at its facility in Toulouse. A spokesperson for the company said that an anticipated increase in the launch cadence of Europe’s Ariane 6 and Vega C…",
    "topic": "exploration"
   },
   {
@@ -3418,39 +3436,6 @@
    "topic": "cosmos",
    "title_es": "Nebulosa cabeza de gato fantasmal se acecha a la vista de Hubble y Webb",
    "summary_es": "Los telescopios espaciales NASA/ESA Hubble y la NASA/ESA/CSA James Webb recientemente miraron a una escena estrepitosa de formación estelar dentro de la Nebula Carina, una nube masiva de gas y polvo situada a unos 7.500 años luz de la Tierra. Los dos telescopios ofrecen vistas complementarias...",
-   "tr": "argos"
-  },
-  {
-   "id": "44551d522bfa",
-   "url": "http://noirlab.edu/public/news/noirlab2626/",
-   "source": "NOIRLab",
-   "published": "2026-10-27T18:45:00.000Z",
-   "title": "NSF–DOE Vera C. Rubin Observatory Reveals Its First Dwarf Planet Candidate in Our Solar System",
-   "summary": "In the outer reaches of our Solar System, beyond the orbit of Pluto, NSF–DOE Vera C. Rubin Observatory has spotted 2026 ED138 — a large, bright trans-Neptunian object that scientists have identified as a dwarf planet candidate. The observations were announced today by the…",
-   "topic": "solar-system",
-   "title_es": "NSF–DOE Vera C. Observatorio Rubin revela su primer candidato del planeta enano en nuestro sistema solar",
-   "summary_es": "En los extremos exteriores de nuestro Sistema Solar, más allá de la órbita de Plutón, NSF–DOE Vera C. Rubin Observatorio ha observado 2026 ED138 — un objeto trans-neptuniano grande y brillante que los científicos han identificado como un candidato planeta enano. Las observaciones fueron anunciadas hoy por...",
-   "tr": "argos"
-  },
-  {
-   "id": "1f4b5050ec8f",
-   "url": "http://noirlab.edu/public/es/news/noirlab2626/",
-   "source": "NOIRLab",
-   "published": "2026-10-27T18:45:00.000Z",
-   "title": "El Observatorio Rubin de NSF-DOE en Chile descubre su primer candidato a planeta enano en nuestro Sistema Solar",
-   "summary": "En los confines de nuestro Sistema Solar, más allá de la órbita de Plutón, el Observatorio Vera C. Rubin de NSF–DOE ha detectado a 2026 ED138, un objeto transneptuniano grande y brillante que los científicos han identificado como candidato a planeta enano. El Centro de Planetas…",
-   "topic": "solar-system"
-  },
-  {
-   "id": "0cb7f0557a0d",
-   "url": "https://www.eso.org/public/news/eso2613/",
-   "source": "ESO",
-   "published": "2026-10-27T13:00:00.000Z",
-   "title": "Dead star and planetary bodies: astronomers spot unique disc of debris that foretells Solar System’s future",
-   "summary": "Astronomers using the European Southern Observatory’s Very Large Telescope (ESO’s VLT) have found a rare disc of debris around a dead star that provides a glimpse of what may happen to our Solar System. Unlike in similar systems previously found, the debris — the leftovers of…",
-   "topic": "cosmos",
-   "title_es": "Estrella muerta y cuerpos planetarios: los astrónomos observan un disco único de escombros que anuncia el futuro del Sistema Solar",
-   "summary_es": "Los astrónomos que utilizan el Telescopio Muy Grande del Observatorio Europeo del Sur (VLT de ESO) han encontrado un disco raro de escombros alrededor de una estrella muerta que proporciona una visión de lo que puede suceder a nuestro Sistema Solar. A diferencia de los sistemas similares encontrados anteriormente, los escombros - las sobras de...",
    "tr": "argos"
   }
  ]
