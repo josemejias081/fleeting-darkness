@@ -1,17 +1,71 @@
 {
- "updated": "2026-12-27T12:25:19.202Z",
+ "updated": "2026-12-28T15:13:51.312Z",
  "apod": {
-  "date": "2026-12-27",
-  "title": "Geminid Meteors over the Mangyu Waterfall",
-  "explanation": "Meteors have been flowing out from the constellation Gemini . This was expected, as mid-December is the time of the yearly Geminid Meteor Shower . Pictured here, over a hundred meteors were caught in successively added exposures taken over the night of December 14 and 15 before the Mangyu Waterfall in Yunnan Province , China . The constellation of Orion is visible on the lower left, while the faint band of our Milky Way galaxy runs across the vista from left to right. These streaks can all be traced back to a point on the sky called the radiant toward the bright stars Pollux and Castor near the center of the top of the image center. The Geminid meteors started as sand sized bits expelled from asteroid 3200 Phaethon during its elliptical orbit through the inner Solar System . APOD Submissions Gallery: Geminids 2026 Jigsaw Challenge: Astronomy Puzzle of the Day Tomorrow's picture: a galaxy forms",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Geminids26_Luo_2880.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Geminids26_Luo_2880.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
+  "date": "2026-12-28",
+  "title": "Moon Corona, Halo, and Arcs over Manitoba",
+  "explanation": "Yes, but could you get to work on time if the Moon looked like this? As the photographer was preparing to drive to work, refraction , reflection , and even diffraction of moonlight from millions of falling ice crystals turned the familiar icon of our Moon into a menagerie of other-worldly halos and arcs . The featured scene was captured with three combined exposures in 2020 on a cold winter morning in Manitoba , Canada . The colorful rings are a corona caused by diffraction by small drops of water or ice near the direction of the Moon . Outside of that, a 22-degree halo was created by moonlight refracting through six-sided cylindrical ice crystals . To the sides are moon dogs , caused by light refracting through thin, flat, six-sided ice platelets as they flittered toward the ground. Visible at the top and bottom of the 22-degree halo are upper and lower tangent arcs , created by moonlight refracting through nearly horizontal hexagon al ice cylinders. A few minutes later, from a field just off the road to work, the halo and arcs had disappeared , the sky had returned to normal -- with the exception of a single faint moon dog . Jigsaw Challenge: Astronomy Puzzle of the Day Tomorrow's picture: more moons",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/MoonHalo_Mckean_5612.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/MoonHalo_Mckean_5612.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
   "media_type": "image",
-  "copyright": "Luo Hongyang",
-  "alt": "See Explanation. Moving the cursor over the image will bring up an annotated version. Clicking on the image will bring up the highest resolution version available."
+  "copyright": "Brent Mckean",
+  "alt": "See Explanation. Clicking on the picture will download the highest resolution version available."
  },
  "items": [
+  {
+   "id": "224fce973c0c",
+   "url": "https://europeanspaceflight.com/qa-the-man-behind-spains-proposed-e220-million-alcaraz-space-lab/",
+   "source": "European Spaceflight",
+   "published": "2026-12-28T06:30:54Z",
+   "title": "Q&A: The Man Behind Spain’s Proposed €220 Million Alcaraz Space Lab",
+   "summary": "On 1 December, the regional government of Castilla-La Mancha announced its backing for the proposed €220 million Alcaraz Space Lab development in inland Spain. In a 16 December article, European Spaceflight examined questions surrounding the project’s financing and technical…",
+   "topic": "other"
+  },
+  {
+   "id": "0ef8fb451a04",
+   "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-four/",
+   "source": "NASA",
+   "published": "2026-12-28T05:01:00Z",
+   "title": "Counting Down to 2027: Four",
+   "summary": "The Bear River valley makes sharp bends and merges with tributaries to resemble the number “4” along the Utah–Wyoming border.",
+   "topic": "other"
+  },
+  {
+   "id": "73525c6a9757",
+   "url": "https://www.nasaspaceflight.com/2026/12/sls-short-stack-39b-testing-artemis-iii/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-28T04:44:00Z",
+   "title": "SLS Short Stack primed for 39B testing ahead of Artemis III",
+   "summary": "NASA plans to roll the Artemis III Space Launch System (SLS) rocket out to Launch…",
+   "topic": "exploration"
+  },
+  {
+   "id": "63356a9aab5a",
+   "url": "https://spaceflightnow.com/2026/12/27/astronauts-install-spare-pump-third-spacewalk-on-tap-tuesday-to-wrap-up-repair/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-27T21:16:14Z",
+   "title": "Astronauts install spare pump; third spacewalk on tap Tuesday to wrap up repair",
+   "summary": "It took a jury-rigged MacGyver-like effort using vise grips and a small wrench in tight quarters to carry out the impromptu space station surgery, but it all worked as planned to resolve a potentially major problem.",
+   "topic": "exploration"
+  },
+  {
+   "id": "57947eb5a35b",
+   "url": "https://spaceflightnow.com/2026/12/27/emergency-spacewalk-frees-stuck-clamp-that-slowed-critical-coolant-system-repair/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-27T20:55:45Z",
+   "title": "As it happened: spacewalk frees stuck clamp that slowed critical coolant system repair",
+   "summary": "Live blog coverage as NASA astronaut Anil Menon and Canadian Space Agency astronaut Joshua Kutryk performed a spacewalk to free a stuck clamp that held up work to replace a failed coolant pump at the space station.",
+   "topic": "exploration"
+  },
+  {
+   "id": "34904e3f0749",
+   "url": "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-27-2026-january-3-2027/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-27T16:17:55Z",
+   "title": "What’s Happening in Space Policy December 27, 2026-January 3, 2027",
+   "summary": "Here is SpacePolicy Online.com’s list of space policy events for the week plus a day of December 27, 2026-January 3, 2027 and any insight we can offer about them. The…",
+   "topic": "other"
+  },
   {
    "id": "6e43a8875207",
    "url": "https://spaceflightnow.com/2026/12/26/live-coverage-falcon-9-to-launch-27-starlink-satellites-from-the-west-coast-after-delays/",
@@ -3413,30 +3467,6 @@
    "title": "Astrónomos descubren Nāpōwawāʻenakaulua, el par de cuásares más antiguo del Universo",
    "summary": "Astrónomos descubrieron el par de cuásares compactos más antiguo jamás observado, tan sólo 900 millones de años después del Big Bang. Según los científicos, aún no existe una explicación teórica que permita entender cómo estos dos agujeros negros, en plena fase de alimentación,…",
    "topic": "cosmos"
-  },
-  {
-   "id": "10181928d1f3",
-   "url": "https://esawebb.org/news/weic2622/",
-   "source": "ESA/Webb",
-   "published": "2026-10-29T14:00:00.000Z",
-   "title": "Ghostly Cat’s Head Nebula lurks within sight of Hubble and Webb",
-   "summary": "The NASA/ESA Hubble and the NASA/ESA/CSA James Webb Space Telescopes recently stared at an eerie star-forming scene within the Carina Nebula, a massive gas and dust cloud located approximately 7,500 light-years away from Earth. The two telescopes offer complementary views of the…",
-   "topic": "cosmos",
-   "title_es": "Nebulosa cabeza de gato fantasmal se acecha a la vista de Hubble y Webb",
-   "summary_es": "Los telescopios espaciales NASA/ESA Hubble y la NASA/ESA/CSA James Webb recientemente miraron a una escena estrepitosa de formación estelar dentro de la Nebula Carina, una nube masiva de gas y polvo situada a unos 7.500 años luz de la Tierra. Los dos telescopios ofrecen vistas complementarias...",
-   "tr": "argos"
-  },
-  {
-   "id": "eb8c655990e3",
-   "url": "https://esahubble.org/news/heic2614/",
-   "source": "ESA/Hubble",
-   "published": "2026-10-29T14:00:00.000Z",
-   "title": "Ghostly Cat’s Head Nebula lurks within sight of Hubble and Webb",
-   "summary": "The NASA/ESA Hubble and the NASA/ESA/CSA James Webb Space Telescopes recently stared at an eerie star-forming scene within the Carina Nebula, a massive gas and dust cloud located approximately 7,500 light-years away from Earth. The two telescopes offer complementary views of the…",
-   "topic": "cosmos",
-   "title_es": "Nebulosa cabeza de gato fantasmal se acecha a la vista de Hubble y Webb",
-   "summary_es": "Los telescopios espaciales NASA/ESA Hubble y la NASA/ESA/CSA James Webb recientemente miraron a una escena estrepitosa de formación estelar dentro de la Nebula Carina, una nube masiva de gas y polvo situada a unos 7.500 años luz de la Tierra. Los dos telescopios ofrecen vistas complementarias...",
-   "tr": "argos"
   }
  ]
 }
