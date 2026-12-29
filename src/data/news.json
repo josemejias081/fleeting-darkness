@@ -1,17 +1,98 @@
 {
- "updated": "2026-12-28T15:13:51.312Z",
+ "updated": "2026-12-29T14:18:42.655Z",
  "apod": {
-  "date": "2026-12-28",
-  "title": "Moon Corona, Halo, and Arcs over Manitoba",
-  "explanation": "Yes, but could you get to work on time if the Moon looked like this? As the photographer was preparing to drive to work, refraction , reflection , and even diffraction of moonlight from millions of falling ice crystals turned the familiar icon of our Moon into a menagerie of other-worldly halos and arcs . The featured scene was captured with three combined exposures in 2020 on a cold winter morning in Manitoba , Canada . The colorful rings are a corona caused by diffraction by small drops of water or ice near the direction of the Moon . Outside of that, a 22-degree halo was created by moonlight refracting through six-sided cylindrical ice crystals . To the sides are moon dogs , caused by light refracting through thin, flat, six-sided ice platelets as they flittered toward the ground. Visible at the top and bottom of the 22-degree halo are upper and lower tangent arcs , created by moonlight refracting through nearly horizontal hexagon al ice cylinders. A few minutes later, from a field just off the road to work, the halo and arcs had disappeared , the sky had returned to normal -- with the exception of a single faint moon dog . Jigsaw Challenge: Astronomy Puzzle of the Day Tomorrow's picture: more moons",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/MoonHalo_Mckean_5612.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/MoonHalo_Mckean_5612.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
+  "date": "2026-12-29",
+  "title": "The Rings and Moons of Uranus",
+  "explanation": "“ O, swear not by the moon, the inconstant moon ,” Juliet pleads with Romeo, wishing for his unwavering love. Although we see our Moon change phase as it orbits the Earth, moons are more consistent than Juliet realizes. Today’s image , taken by the James Webb Space Telescope , shows Uranus surrounded by its vertical rings and nine of its twenty-nine moons in infrared light . Most of Uranus’s moons are named for characters from Shakespeare and Alexander Pope . The moons around Uranus , our Moon around Earth, and planets around stars all move according to Kepler’s three laws of planetary motion . These laws describe the shapes of stable orbits and how orbital speed and period depend on distance. Johannes Kepler established his three laws from from Tycho Brahe ’s observations of the motion of Solar System planets , and Isaac Newton later showed they are a natural consequence of gravity. With such cosmic dependability, would you swear your love by the moon?",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/uranus.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/uranus.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-29-the-rings-and-moons-of-uranus/",
   "media_type": "image",
-  "copyright": "Brent Mckean",
-  "alt": "See Explanation. Clicking on the picture will download the highest resolution version available."
+  "copyright": "NASA , ESA , CSA , STScI",
+  "alt": "The bright sphere of Uranus sits in the center with a dark background. Vertical rings encircle the planet. Nine of the planet's moons are visible around the rings."
  },
  "items": [
+  {
+   "id": "75a87bdbf790",
+   "url": "https://europeanspaceflight.com/scotland-reaches-milestone-in-development-of-spaceport-1-launch-facility/",
+   "source": "European Spaceflight",
+   "published": "2026-12-29T07:57:26Z",
+   "title": "Scotland Reaches Milestone in Development of Spaceport 1 Launch Facility",
+   "summary": "The local council responsible for Scotland’s Western Isles has selected a preferred bidder to operate its Spaceport 1 suborbital launch facility. It has also launched a call for the final phase of the spaceport’s construction. Spaceport 1 is Scotland’s third commercial vertical…",
+   "topic": "exploration"
+  },
+  {
+   "id": "9dbf9ecb5c63",
+   "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/",
+   "source": "NASA",
+   "published": "2026-12-29T05:00:00Z",
+   "title": "Counting Down to 2027: Three",
+   "summary": "The edge of Iceland’s Vatnajökull ice cap curves like the number “3” beside lava that erupted in 2014 and 2015.",
+   "topic": "other"
+  },
+  {
+   "id": "7a31939b71a3",
+   "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
+   "source": "NASA",
+   "published": "2026-12-28T20:58:44Z",
+   "title": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+   "summary": "NASA will head into 2027 with 40% of the world’s nations working with the agency through the Artemis Accords to advance transparent, peaceful, responsible, and safe space exploration. With this growth, about two-thirds of the countries that are parties to the 1967 Outer Space…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "9d038940349f",
+   "url": "https://aasnova.org/2026/12/28/selections-from-2026-a-second-young-planet-around-wispit-2/?utm_source=rss&utm_medium=rss&utm_campaign=selections-from-2026-a-second-young-planet-around-wispit-2",
+   "source": "AAS Nova",
+   "published": "2026-12-28T17:00:51.000Z",
+   "title": "Selections from 2026: A Second Young Planet Around WISPIT 2",
+   "summary": "Editor’s Note: For the remainder of 2026, we’ll be looking at a few selections that we haven’t yet discussed on AAS Nova from among the most-downloaded articles published in AAS journals this year. The usual posting schedule will resume on 4 January 2027.",
+   "topic": "exoplanets"
+  },
+  {
+   "id": "79c6ac13db55",
+   "url": "https://doi.org/10.3847/1538-3881/aeac14#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=searching-for-planets-around-altair-with-jwst-nircam",
+   "source": "AAS Nova",
+   "published": "2026-12-28T17:00:24.000Z",
+   "title": "Searching for Planets Around Altair with JWST/NIRcam",
+   "summary": "Recent analyses have revised Altair’s age to just 88 million years, making it a promising target for direct imaging of young planets; however, observations have found no such companions thus far.",
+   "topic": "exoplanets"
+  },
+  {
+   "id": "fef7f983a779",
+   "url": "https://www.nasaspaceflight.com/2026/12/vega-c-iride/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-28T16:38:40Z",
+   "title": "Avio’s Vega C launches all-Italian radar constellation",
+   "summary": "Italian rocket manufacturer Avio has deployed six Italian-made satellites into orbit on its third Vega…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "1f716324e265",
+   "url": "https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/",
+   "source": "NASA",
+   "published": "2026-12-28T15:25:51Z",
+   "title": "From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data",
+   "summary": "CSDA’s Subject Matter Expert-led, evaluation process ensures that commercial satellite data are expertly assessed for accuracy and utility.",
+   "topic": "exploration"
+  },
+  {
+   "id": "bece170f3a83",
+   "url": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
+   "source": "NASA",
+   "published": "2026-12-28T15:13:01Z",
+   "title": "Webb Telescope Brings Hidden Stars to Light",
+   "summary": "NGC 602, a star cluster in the Small Magellanic Cloud, is featured in this Dec. 18 image from NASA’s James Webb Space Telescope. This region likely began its star-formation journey 8 million years ago, when two shells of hydrogen gas crashed into one another. The first stars…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "de6ea62352d8",
+   "url": "https://europeanspaceflight.com/avio-completes-third-and-final-vega-c-mission-of-2026/",
+   "source": "European Spaceflight",
+   "published": "2026-12-28T15:02:43Z",
+   "title": "Avio Completes Third and Final Vega C Mission of 2026",
+   "summary": "Italian rocket builder Avio has successfully completed its third and final Vega C mission of 2026, launching six radar-imaging satellites for the Italian government’s €1.07 billion IRIDE Earth observation programme. The launch took place five days later than originally planned…",
+   "topic": "solar-system"
+  },
   {
    "id": "224fce973c0c",
    "url": "https://europeanspaceflight.com/qa-the-man-behind-spains-proposed-e220-million-alcaraz-space-lab/",
