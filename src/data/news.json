@@ -1,17 +1,134 @@
 {
- "updated": "2026-12-29T14:18:42.655Z",
+ "updated": "2026-12-30T13:27:51.776Z",
  "apod": {
-  "date": "2026-12-29",
-  "title": "The Rings and Moons of Uranus",
-  "explanation": "“ O, swear not by the moon, the inconstant moon ,” Juliet pleads with Romeo, wishing for his unwavering love. Although we see our Moon change phase as it orbits the Earth, moons are more consistent than Juliet realizes. Today’s image , taken by the James Webb Space Telescope , shows Uranus surrounded by its vertical rings and nine of its twenty-nine moons in infrared light . Most of Uranus’s moons are named for characters from Shakespeare and Alexander Pope . The moons around Uranus , our Moon around Earth, and planets around stars all move according to Kepler’s three laws of planetary motion . These laws describe the shapes of stable orbits and how orbital speed and period depend on distance. Johannes Kepler established his three laws from from Tycho Brahe ’s observations of the motion of Solar System planets , and Isaac Newton later showed they are a natural consequence of gravity. With such cosmic dependability, would you swear your love by the moon?",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/uranus.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/uranus.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-29-the-rings-and-moons-of-uranus/",
+  "date": "2026-12-30",
+  "title": "Geminids Above the Road to a New Year",
+  "explanation": "How does the Earth shower? Today's composite picture captures the Geminids Meteor Shower streaking across the southern China sky over 40 minutes on December 15th, 2026. As Earth orbits the Sun, it passes through the dust and rock left behind by comets and asteroids . For the Geminids, the parent body is asteroid 3200 Phaethon . Each grain slams into Earth’s atmosphere at tens of kilometers per second, or tens of thousands of miles per hour, heating the air and glowing briefly. Where the road meets the sky along the horizon, the Carina Nebula and the Milky Way add a quieter shower of light. Earth is also bathed in less visible “showers”: energetic particles from the Sun , cosmic rays from supernovas and black holes, and heaps of neutrinos from many sources . Look for more meteor showers in the New Year! The Quadrantids will peak around January 3rd with limited interference from moonlight.",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/geminids_puer.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/geminids_puer.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
   "media_type": "image",
-  "copyright": "NASA , ESA , CSA , STScI",
-  "alt": "The bright sphere of Uranus sits in the center with a dark background. Vertical rings encircle the planet. Nine of the planet's moons are visible around the rings."
+  "copyright": "Likai Lin",
+  "alt": "A dark expanse of road extends into from the foreground into the horizon. A small dark hill sits to the left of the road, while some dark trees and weeds sit to the right. Above the horizon is a night sky glittering with stars and nebulae. Streaks of Geminid meteors are scattered across the sky."
  },
  "items": [
+  {
+   "id": "56602276fcd9",
+   "url": "https://europeanspaceflight.com/uk-government-offers-no-assurances-that-its-access-to-starshield-wont-be-restricted/",
+   "source": "European Spaceflight",
+   "published": "2026-12-30T07:29:00Z",
+   "title": "UK Government Offers No Assurances That Its Access to Starshield Won’t Be Restricted",
+   "summary": "The UK government has offered no specific assurances that the country’s access to SpaceX’s Starshield satellite communications service will not be restricted. Responding to a 21 December parliamentary question regarding contractual safeguards protecting the country’s access to…",
+   "topic": "exploration"
+  },
+  {
+   "id": "f50d4f962dde",
+   "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two/",
+   "source": "NASA",
+   "published": "2026-12-30T05:00:00Z",
+   "title": "Counting Down to 2027: Two",
+   "summary": "A plume of sediment swirls into the shape of the number “2” in Lake Skadar on the Balkan Peninsula.",
+   "topic": "other"
+  },
+  {
+   "id": "e58606f240ea",
+   "url": "https://spacepolicyonline.com/news/iss-cooling-loop-b-back-in-operation/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-29T23:04:41Z",
+   "title": "ISS Cooling Loop B Back in Operation",
+   "summary": "After a third spacewalk today, external Cooling Loop B is fully back in operation at the International Space Station. NASA’s Anil Menon and the Canadian Space Agency’s Joshua Kutryk completed…",
+   "topic": "exploration"
+  },
+  {
+   "id": "2b6b31a403cd",
+   "url": "https://www.nasaspaceflight.com/2026/12/spacex-605-satellite-lunarlink-network-moon-space/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-29T22:41:56Z",
+   "title": "SpaceX unveils 605-satellite Lunarlink network for Moon and cislunar space",
+   "summary": "SpaceX has unveiled Lunarlink, a constellation of up to 605 satellites designed to bring high-speed…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "7ac15663311a",
+   "url": "https://spaceflightnow.com/2026/12/29/successful-spacewalk-complete-replacement-coolant-pump-up-and-running/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-29T22:00:53Z",
+   "title": "Successful spacewalk complete; replacement coolant pump up and running",
+   "summary": "he spacewalkers ran into problem disconnecting a broken 780-pound ammonia coolant pump during their first outing on Christmas Eve and finally managed to install a replacement pump Sunday. During Tuesday's excursion, they successfully re-connected ammonia coolant lines to the new…",
+   "topic": "other"
+  },
+  {
+   "id": "674c21a8ac0c",
+   "url": "https://spaceflightnow.com/2026/12/29/as-it-happened-third-spacewalk-underway-to-complete-repairs-to-space-station-cooling-system/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-29T21:47:58Z",
+   "title": "As it happened: Third spacewalk to complete repairs to space station cooling system",
+   "summary": "Live launch coverage and running updates from the Spaceflight Now team. Between broadcasts, Launch Pad Live streams 24/7 from Cape Canaveral.",
+   "topic": "exploration"
+  },
+  {
+   "id": "563251f0e3fa",
+   "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+   "source": "NASA",
+   "published": "2026-12-29T21:05:59Z",
+   "title": "NASA Awards Program Analysis, Support Services Contract",
+   "summary": "NASA has selected X3M Systems, LLC for the award of the Program Analysis and Control (PAAC) VI support services contract. The indefinite-delivery/indefinite-quantity basic contract with cost-plus-fixed-fee task orders has a minimum ordering value of $1 million and a maximum…",
+   "topic": "exploration"
+  },
+  {
+   "id": "dd3e91a5b999",
+   "url": "https://www.spacescout.info/2026/12/sls-for-artemis-iii-heads-to-pad-for-testing/",
+   "source": "Space Scout",
+   "published": "2026-12-29T18:21:04Z",
+   "title": "SLS for Artemis III Heads to Pad for Testing",
+   "summary": "The familiar orange rocket left the Vehicle Assembly Building early Monday morning, and is now preparing for fueling tests in early January.",
+   "topic": "exploration"
+  },
+  {
+   "id": "c0a1cad4a4dd",
+   "url": "https://spaceflightnow.com/2026/12/29/live-coverage-spacex-falcon-9-to-launch-data-satellite-for-u-s-space-force/",
+   "source": "Spaceflight Now",
+   "published": "2026-12-29T17:56:06Z",
+   "title": "Live coverage: SpaceX Falcon 9 to launch data satellite for U.S. Space Force",
+   "summary": "The USSF-494 mission will carry satellites supporting the U.S. Space Force’s Space Data Network (SDN) Backbone constellation. Liftoff from pad 4E at Vandenberg Space Force Base is scheduled for 5:28 p.m. PST (8:28 p.m. EST / 0128 UTC).",
+   "topic": "exploration"
+  },
+  {
+   "id": "07d555318952",
+   "url": "https://www.nasaspaceflight.com/2026/12/launch-preview-122926/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-29T17:03:20Z",
+   "title": "Launch Preview: Vega C, Falcon 9 close out 2026 and open 2027",
+   "summary": "The final days of 2026 will see a quiet launch manifest, with only three launches…",
+   "topic": "exploration"
+  },
+  {
+   "id": "742b77b28c43",
+   "url": "https://aasnova.org/2026/12/29/selections-from-2026-a-supernova-firework-comes-into-focus/?utm_source=rss&utm_medium=rss&utm_campaign=selections-from-2026-a-supernova-firework-comes-into-focus",
+   "source": "AAS Nova",
+   "published": "2026-12-29T17:00:19.000Z",
+   "title": "Selections from 2026: A Supernova Firework Comes into Focus",
+   "summary": "Editor’s Note: For the remainder of 2026, we’ll be looking at a few selections that we haven’t yet discussed on AAS Nova from among the most-downloaded articles published in AAS journals this year. The usual posting schedule will resume on 4 January 2027.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "c598a566e4b1",
+   "url": "https://doi.org/10.3847/1538-4357/aea28c#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=feeding-the-little-monster-an-accreting-intermediate-mass-black-hole-in-a-minor-merger-secondary-galaxy",
+   "source": "AAS Nova",
+   "published": "2026-12-29T17:00:06.000Z",
+   "title": "Feeding the Little Monster: An Accreting Intermediate-Mass Black Hole in a Minor Merger Secondary Galaxy",
+   "summary": "A newly discovered X-ray source may involve a black hole of 800 to 5,000 solar masses accreting at 0.2–0.5 of the Eddington rate; this source helps to illuminate how supermassive black holes assemble in dwarf galaxies.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "7f944f5ff2eb",
+   "url": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
+   "source": "NASA",
+   "published": "2026-12-29T15:23:02Z",
+   "title": "Dramatic, Colorful Scene in Orion A",
+   "summary": "Orion A, a giant cloud of interstellar gas and dust, is featured in this image released on Dec. 16, 2026. Clouds like this are ideal locations for star formation. X-rays from the Chandra X-ray Observatory and ESA’s (European Space Agency) XMM-Newton (pink and purple) reveal…",
+   "topic": "cosmos"
+  },
   {
    "id": "75a87bdbf790",
    "url": "https://europeanspaceflight.com/scotland-reaches-milestone-in-development-of-spaceport-1-launch-facility/",
