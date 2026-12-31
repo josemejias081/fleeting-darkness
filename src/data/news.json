@@ -1,17 +1,89 @@
 {
- "updated": "2026-12-30T13:27:51.776Z",
+ "updated": "2026-12-31T13:42:43.406Z",
  "apod": {
-  "date": "2026-12-30",
-  "title": "Geminids Above the Road to a New Year",
-  "explanation": "How does the Earth shower? Today's composite picture captures the Geminids Meteor Shower streaking across the southern China sky over 40 minutes on December 15th, 2026. As Earth orbits the Sun, it passes through the dust and rock left behind by comets and asteroids . For the Geminids, the parent body is asteroid 3200 Phaethon . Each grain slams into Earth’s atmosphere at tens of kilometers per second, or tens of thousands of miles per hour, heating the air and glowing briefly. Where the road meets the sky along the horizon, the Carina Nebula and the Milky Way add a quieter shower of light. Earth is also bathed in less visible “showers”: energetic particles from the Sun , cosmic rays from supernovas and black holes, and heaps of neutrinos from many sources . Look for more meteor showers in the New Year! The Quadrantids will peak around January 3rd with limited interference from moonlight.",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/geminids_puer.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/geminids_puer.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-30-geminids-above-the-road-to-a-new-year/",
+  "date": "2026-12-31",
+  "title": "A Year of Launches",
+  "explanation": "Tonight there will be celebrations and fireworks shows in many parts of the world. A professional display may typically have tens to hundreds of fireworks per minute, or more . In contrast, today's featured image presents a much slower display. How so? The fiery tracks in the sky shown here were caused by rocket launches on different days of the year, each one observed for about five minutes from a rooftop in Orlando , Florida , USA . There were 27 launches caught on camera during 2026 and registered in this image. To capture all of them, the photographer had to create a clever setup that protected the equipment from the weather and automatically checked the launch schedule. The foreground view shows Lake Eola , looking toward the Space Coast launch pads, a little over 80 km away. Many of these launches carried communications satellites into orbit, from where they will help friends and relatives all over the world call each other tonight to wish a happy New Year !",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/LaunchpadWrapped-Orlando-StevenMadow.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/LaunchpadWrapped-Orlando-StevenMadow.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
   "media_type": "image",
-  "copyright": "Likai Lin",
-  "alt": "A dark expanse of road extends into from the foreground into the horizon. A small dark hill sits to the left of the road, while some dark trees and weeds sit to the right. Above the horizon is a night sky glittering with stars and nebulae. Streaks of Geminid meteors are scattered across the sky."
+  "copyright": "Steven Madow",
+  "alt": "A city landscape at night shows many rocket launch tracks starting from two points near the horizon and reflecting on a lake in the foreground."
  },
  "items": [
+  {
+   "id": "2c16770d8178",
+   "url": "https://europeanspaceflight.com/czech-satellite-turns-to-vega-c-after-planned-falcon-9-flight-falls-through/",
+   "source": "European Spaceflight",
+   "published": "2026-12-31T06:00:24Z",
+   "title": "Czech Satellite Turns to Vega C After Planned Falcon 9 Flight Falls Through",
+   "summary": "A Czech satellite originally expected to be launched aboard a Falcon 9 rocket will instead fly aboard Vega C, with the project’s coordinator citing a significant reduction in available SpaceX rideshare slots. In a 28 December Czech-language article for the Czech Astronomical…",
+   "topic": "exploration"
+  },
+  {
+   "id": "ffa7db686790",
+   "url": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-one/",
+   "source": "NASA",
+   "published": "2026-12-31T05:00:00Z",
+   "title": "Counting Down to 2027: One",
+   "summary": "A long lenticular cloud over New Zealand’s South Island stretches into the shape of a “1.”",
+   "topic": "other"
+  },
+  {
+   "id": "d136d3510a05",
+   "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
+   "source": "NASA",
+   "published": "2026-12-30T20:20:27Z",
+   "title": "2026 NASA Engineering & Safety Center Honor Awards",
+   "summary": "NESC Leadership Award Janelle L. Coutts In recognition of outstanding technical leadership directing chemical, materials, and thermal assessments to advance cross-agency collaboration and decision-making. Susana P. Douglas In recognition of visionary leadership advancing NESC…",
+   "topic": "exploration"
+  },
+  {
+   "id": "495b3cf36960",
+   "url": "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/",
+   "source": "NASA",
+   "published": "2026-12-30T19:21:39Z",
+   "title": "NASA’s Artemis III Short Stack Tanking Test Countdown Explained",
+   "summary": "Before the Artemis III mission sends NASA astronauts Randy Bresnik, Andre Douglas, Frank Rubio and ESA (European Space Agency) astronaut Luca Parmitano to test a series of rendezvous and docking objectives in low Earth orbit with test versions of commercial human landing…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "8b187759e9aa",
+   "url": "https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment/",
+   "source": "NASA",
+   "published": "2026-12-30T19:07:59Z",
+   "title": "TB 26-11: Woven Fabric for Use in a High Oxygen Environment",
+   "summary": "For more information, contact Kamili J. Shaw, Langley Research Center, kamili.j.shaw@nasa.gov. Download PDF here Flammability test results are reported for a commercial off-the-shelf (COTS) woven fabric for use in elevated oxygen environments anticipated for future lunar and…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "4385c429b9e0",
+   "url": "https://aasnova.org/2026/12/30/selections-from-2026-building-a-3d-map-of-the-early-universe/?utm_source=rss&utm_medium=rss&utm_campaign=selections-from-2026-building-a-3d-map-of-the-early-universe",
+   "source": "AAS Nova",
+   "published": "2026-12-30T17:00:28.000Z",
+   "title": "Selections from 2026: Building a 3D Map of the Early Universe",
+   "summary": "Editor’s Note: For the remainder of 2026, we’ll be looking at a few selections that we haven’t yet discussed on AAS Nova from among the most-downloaded articles published in AAS journals this year. The usual posting schedule will resume on 4 January 2027.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "f6a187c0a80a",
+   "url": "https://doi.org/10.3847/PSJ/aea60b#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=a-cross-laboratory-comparison-study-of-titan-haze-analogs-surface-energy-ii",
+   "source": "AAS Nova",
+   "published": "2026-12-30T17:00:02.000Z",
+   "title": "A Cross-Laboratory Comparison Study of Titan Haze Analogs: Surface Energy II",
+   "summary": "A comparison of laboratory-created Titan haze particles shows that though any substrate can be used, samples must be kept pristine and not exposed to ambient Earth air, as this changes the surface chemistry of the sample.",
+   "topic": "solar-system"
+  },
+  {
+   "id": "a1e43c342345",
+   "url": "https://www.nasa.gov/image-article/snowy-chicago/",
+   "source": "NASA",
+   "published": "2026-12-30T16:33:12Z",
+   "title": "Snowy Chicago",
+   "summary": "A wintry landscape surrounds Chicago, Illinois, along the southern shoreline of Lake Michigan in this Dec. 16, 2026, photograph taken from the International Space Station as it orbited 259 miles above Earth. The Little Kankakee River (right) seemingly cracks through the…",
+   "topic": "exploration"
+  },
   {
    "id": "56602276fcd9",
    "url": "https://europeanspaceflight.com/uk-government-offers-no-assurances-that-its-access-to-starshield-wont-be-restricted/",
