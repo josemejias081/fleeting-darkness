@@ -1,17 +1,107 @@
 {
- "updated": "2026-12-31T13:42:43.406Z",
+ "updated": "2027-01-01T14:15:24.873Z",
  "apod": {
-  "date": "2026-12-31",
-  "title": "A Year of Launches",
-  "explanation": "Tonight there will be celebrations and fireworks shows in many parts of the world. A professional display may typically have tens to hundreds of fireworks per minute, or more . In contrast, today's featured image presents a much slower display. How so? The fiery tracks in the sky shown here were caused by rocket launches on different days of the year, each one observed for about five minutes from a rooftop in Orlando , Florida , USA . There were 27 launches caught on camera during 2026 and registered in this image. To capture all of them, the photographer had to create a clever setup that protected the equipment from the weather and automatically checked the launch schedule. The foreground view shows Lake Eola , looking toward the Space Coast launch pads, a little over 80 km away. Many of these launches carried communications satellites into orbit, from where they will help friends and relatives all over the world call each other tonight to wish a happy New Year !",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/LaunchpadWrapped-Orlando-StevenMadow.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/LaunchpadWrapped-Orlando-StevenMadow.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
+  "date": "2027-01-01",
+  "title": "An Atlas of the Southern Summer Sky",
+  "explanation": "If you could see deep into the southern sky, what wonders might appear? In this panoramic composite image, the Milky Way arches across the sky, mapping many of the Southern Hemisphere ’s most iconic summer deep-sky objects, from the Eridanus Loop and Barnard’s Loop to the immense Gum Nebula , the Carina Nebula , and both Magellanic Clouds . This image was taken over the rocky coastline of Te Arai , in New Zealand , during a total of 11 hours over multiple nights. Many of these astronomical objects are typically photographed separately, but this grand panorama provides a proper sense of scale. Sirius, the brightest star in the night sky, appears sharp in bluish white near the center. It is closest to Earth among the labeled objects, only 8.6 light-years away. The Magellanic Clouds are the farthest ones, over 100,000 light-years away. The many \"countries\" in this \"atlas\" may be too far to visit , but luckily they are not too far to observe, gracing the night sky with beauty.",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2027/january/Outlook-2mtpqwvm.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2027/january/Outlook-2mtpqwvm.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
   "media_type": "image",
-  "copyright": "Steven Madow",
-  "alt": "A city landscape at night shows many rocket launch tracks starting from two points near the horizon and reflecting on a lake in the foreground."
+  "copyright": "Zihang Zhou",
+  "alt": "TBD"
  },
  "items": [
+  {
+   "id": "a05cd3b60dcd",
+   "url": "https://europeanspaceflight.com/italian-regulator-resumes-review-of-iceyes-e2-billion-avio-takeover-bid/",
+   "source": "European Spaceflight",
+   "published": "2027-01-01T06:00:51Z",
+   "title": "Italian Regulator Resumes Review of ICEYE’s €2 Billion Avio Takeover Bid",
+   "summary": "The Italian financial markets regulator CONSOB has resumed its review of Finnish satellite operator ICEYE’s €2.05 billion bid to acquire Italian rocket builder Avio following a 15-day suspension. In a 30 December announcement, ICEYE confirmed that “CONSOB has ordered the…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "7571a7caf4cc",
+   "url": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
+   "source": "NASA",
+   "published": "2027-01-01T05:05:00Z",
+   "title": "APOD – 2027 January 1: An Atlas of the Southern Summer Sky",
+   "summary": "APOD Science APOD APOD – 2027 January 1: An… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "2400d4d93cbc",
+   "url": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting/",
+   "source": "NASA",
+   "published": "2027-01-01T05:00:00Z",
+   "title": "2027 and Still Counting",
+   "summary": "Cyclones, rock, sediment, and snow spell out the new year, which brings a few milestone numbers of its own.",
+   "topic": "other"
+  },
+  {
+   "id": "10e678da25b4",
+   "url": "https://www.nasa.gov/news-release/nasa/",
+   "source": "NASA",
+   "published": "2027-01-01T03:02:03Z",
+   "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
+   "summary": "On Dec. 30 President Donald J. Trump signed the bipartisan NASA Authorization Act of 2026 into law, providing legislative direction and authorizing funding levels for the agency for fiscal year 2027. The legislation advances American leadership in space exploration, science,…",
+   "topic": "exploration"
+  },
+  {
+   "id": "a48fd693b26a",
+   "url": "https://www.nasaspaceflight.com/2026/12/iss-roundup-123126/",
+   "source": "NASASpaceflight",
+   "published": "2026-12-31T22:26:38Z",
+   "title": "Experiments, Dragon relocation, and repair EVAs keep Expedition 75 busy in December",
+   "summary": "December aboard the International Space Station was expected to wind down with routine cargo unpacking,…",
+   "topic": "exploration"
+  },
+  {
+   "id": "6ae5e0a555f5",
+   "url": "https://spacepolicyonline.com/news/trump-signs-2026-nasa-authorization-into-law/",
+   "source": "SpacePolicyOnline.com",
+   "published": "2026-12-31T20:21:11Z",
+   "title": "Trump Signs 2026 NASA Authorization Into Law",
+   "summary": "President Trump has signed the 2026 NASA Authorization Act into law, the first reauthorization for NASA since 2022. Among its many provisions, the bill strongly supports NASA’s human spaceflight plans…",
+   "topic": "exploration"
+  },
+  {
+   "id": "25fe3d2298c9",
+   "url": "https://aasnova.org/2026/12/31/looking-back-on-astronomy-in-2026-with-aas-nova/?utm_source=rss&utm_medium=rss&utm_campaign=looking-back-on-astronomy-in-2026-with-aas-nova",
+   "source": "AAS Nova",
+   "published": "2026-12-31T17:00:30.000Z",
+   "title": "Looking Back on Astronomy in 2026 with AAS Nova",
+   "summary": "This year, the astronomy community has celebrated significant milestones: the launch of the Nancy Grace Roman Space Telescope, the beginning of Vera C. Rubin Observatory’s Legacy Survey of Space and Time, and the five-year anniversary of JWST’s launch. Significant new data…",
+   "topic": "cosmos"
+  },
+  {
+   "id": "bb84c0d2933b",
+   "url": "https://doi.org/10.3847/2041-8213/aeb4aa#new_tab?utm_source=rss&utm_medium=rss&utm_campaign=ixpe-observation-of-the-new-magnetar-source-ep-j223759-5531421",
+   "source": "AAS Nova",
+   "published": "2026-12-31T17:00:24.000Z",
+   "title": "IXPE Observation of the New Magnetar Source EP J223759.5+531421",
+   "summary": "Researchers have detected polarized X-ray emission from an outbursting magnetar, with the data suggesting two thermally emitting regions on the surface of the star, each with different polarization properties.",
+   "topic": "cosmos"
+  },
+  {
+   "id": "4811db8ae017",
+   "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
+   "source": "NASA",
+   "published": "2026-12-31T17:00:05Z",
+   "title": "What’s Up: January 2027 Skywatching Tips from NASA",
+   "summary": "A Supermoon, a Meteor Shower, and a Comet Find Venus near the crescent Moon, catch the Quadrantid meteor shower, and explore two craters on the year’s closest full Moon. Then, look for comet Encke! Skywatching Highlights Transcript Venus shines near the crescent Moon before…",
+   "topic": "solar-system"
+  },
+  {
+   "id": "5b424e8697cd",
+   "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
+   "source": "NASA",
+   "published": "2026-12-31T15:38:20Z",
+   "title": "Artemis III SLS Short Stack Rolls Out",
+   "summary": "NASA’s Artemis III SLS (Space Launch System) rocket is seen in this Dec. 28, 2026, photo in its short stack configuration as it rolls out of the Vehicle Assembly Building to Launch Complex 39B at NASA’s Kennedy Space Center in Florida. The short stack, consisting of the rocket’s…",
+   "topic": "exploration"
+  },
   {
    "id": "2c16770d8178",
    "url": "https://europeanspaceflight.com/czech-satellite-turns-to-vega-c-after-planned-falcon-9-flight-falls-through/",
@@ -3674,69 +3764,6 @@
    "title_es": "Cámara de Energía Oscura captura la Nebulosa de Pesca de Betta Nadando a través del espacio",
    "summary_es": "Las cintas azules brillantes de la materia estelar flotan profundamente en el cosmos, apareciendo como las colas onduladas de los peces betta. Esta impresionante instantánea cuenta con la mejor vista, más detallada de los restos de supernova SNR G295.5+09.7 hasta la fecha. Fue capturado por el Departamento de Energía de Estados Unidos...",
    "tr": "argos"
-  },
-  {
-   "id": "e3c821d10c41",
-   "url": "http://noirlab.edu/public/es/news/noirlab2629/",
-   "source": "NOIRLab",
-   "published": "2026-11-23T16:00:00.000Z",
-   "title": "Cerro Tololo captura la nebulosa del Pez Betta nadando por el espacio",
-   "summary": "Delgadas cintas azules de materia estelar flotan en las profundidades del cosmos, evocando las ondulantes colas de los peces betta. Esta impresionante imagen ofrece la vista más nítida y detallada hasta ahora del remanente de supernova SNR G295.5+09.7. La imagen fue captada por…",
-   "topic": "cosmos"
-  },
-  {
-   "id": "eee6be0c6ba0",
-   "url": "https://esawebb.org/news/weic2624/",
-   "source": "ESA/Webb",
-   "published": "2026-11-23T15:00:00.000Z",
-   "title": "Webb shows how supernova dust chronicles star evolution",
-   "summary": "The NASA/ESA/CSA James Webb Space Telescope captured the mid-infrared light of Cassiopeia A (Cas A), one of the most well-studied supernova remnants, to characterise its dust. Astronomers used Webb’s detailed observations to gain new insights into shell mergers, a process that…",
-   "topic": "cosmos",
-   "title_es": "Webb muestra cómo supernova polvo crónica la evolución estrella",
-   "summary_es": "El telescopio espacial de la NASA/ESA/CSA James Webb capturó la luz de medio infrarrojo de Cassiopeia A (Cas A), uno de los restos de supernova más bien estudiados, para caracterizar su polvo. Los astrónomos utilizaron las observaciones detalladas de Webb para obtener nuevos conocimientos sobre las fusiones de conchas, un proceso que...",
-   "tr": "argos"
-  },
-  {
-   "id": "4bb676381451",
-   "url": "http://noirlab.edu/public/news/noirlab2628/",
-   "source": "NOIRLab",
-   "published": "2026-11-12T21:23:32.000Z",
-   "title": "NSF NOIRLab-operated Facilities Capture Brightening Nearby Supernova",
-   "summary": "Newly discovered supernova SN 2026ahvu in the nearby spiral galaxy NGC 1433 bedazzles new images from the Dark Energy Camera and the International Gemini Observatory. Caught early and still approaching its expected maximum brightness, SN 2026ahvu gives astronomers a valuable…",
-   "topic": "cosmos",
-   "title_es": "NSF NOIRLab-operated Facilities Capture Brightening Near Supernova",
-   "summary_es": "Nuevamente descubierta supernova SN 2026ahvu en la cercana galaxia espiral NGC 1433 bedazzles nuevas imágenes de la Cámara de Energía Oscura y el Observatorio Internacional de Gemini. Atrapado temprano y todavía acercándose a su máximo brillo esperado, SN 2026ahvu da a los astrónomos un valioso...",
-   "tr": "argos"
-  },
-  {
-   "id": "7e8b69ee601a",
-   "url": "http://noirlab.edu/public/es/news/noirlab2628/",
-   "source": "NOIRLab",
-   "published": "2026-11-12T21:23:32.000Z",
-   "title": "Telescopios de NOIRLab registran el aumento de brillo de una supernova cercana",
-   "summary": "Nuevas y espectaculares imágenes obtenidas con la Cámara de Energía Oscura (DECam) y el Observatorio Internacional Gemini muestran a SN 2026ahvu, una supernova descubierta recientemente en la cercana galaxia espiral NGC 1433. Detectada en una etapa temprana y aún en camino hacia…",
-   "topic": "cosmos"
-  },
-  {
-   "id": "b675a9da97e4",
-   "url": "http://noirlab.edu/public/news/noirlab2627/",
-   "source": "NOIRLab",
-   "published": "2026-11-10T18:00:00.000Z",
-   "title": "Astronomers Discover Nāpōwawāʻenakaulua, the Oldest Compact Quasar Pair in the Universe",
-   "summary": "The oldest pair of compact quasars ever observed has been found only 900 million years after the Big Bang. Scientists say there is no theoretical explanation for how the pair of actively feeding black holes grew so massive at such an early time in the history of the Universe.…",
-   "topic": "cosmos",
-   "title_es": "Los astrónomos descubren Nāpōwawāwāenakaulua, el más antiguo par de quasar compacto en el universo",
-   "summary_es": "El par más antiguo de quasars compactos que se han observado ha sido encontrado sólo 900 millones de años después del Big Bang. Los científicos dicen que no hay explicación teórica para cómo el par de agujeros negros que alimentan activamente creció tan enorme en tan temprano tiempo en la historia del Universo...",
-   "tr": "argos"
-  },
-  {
-   "id": "648107590928",
-   "url": "http://noirlab.edu/public/es/news/noirlab2627/",
-   "source": "NOIRLab",
-   "published": "2026-11-10T18:00:00.000Z",
-   "title": "Astrónomos descubren Nāpōwawāʻenakaulua, el par de cuásares más antiguo del Universo",
-   "summary": "Astrónomos descubrieron el par de cuásares compactos más antiguo jamás observado, tan sólo 900 millones de años después del Big Bang. Según los científicos, aún no existe una explicación teórica que permita entender cómo estos dos agujeros negros, en plena fase de alimentación,…",
-   "topic": "cosmos"
   }
  ]
 }
