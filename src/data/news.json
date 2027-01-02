@@ -1,17 +1,26 @@
 {
- "updated": "2027-01-01T14:15:24.873Z",
+ "updated": "2027-01-02T12:51:26.076Z",
  "apod": {
-  "date": "2027-01-01",
-  "title": "An Atlas of the Southern Summer Sky",
-  "explanation": "If you could see deep into the southern sky, what wonders might appear? In this panoramic composite image, the Milky Way arches across the sky, mapping many of the Southern Hemisphere ’s most iconic summer deep-sky objects, from the Eridanus Loop and Barnard’s Loop to the immense Gum Nebula , the Carina Nebula , and both Magellanic Clouds . This image was taken over the rocky coastline of Te Arai , in New Zealand , during a total of 11 hours over multiple nights. Many of these astronomical objects are typically photographed separately, but this grand panorama provides a proper sense of scale. Sirius, the brightest star in the night sky, appears sharp in bluish white near the center. It is closest to Earth among the labeled objects, only 8.6 light-years away. The Magellanic Clouds are the farthest ones, over 100,000 light-years away. The many \"countries\" in this \"atlas\" may be too far to visit , but luckily they are not too far to observe, gracing the night sky with beauty.",
-  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2027/january/Outlook-2mtpqwvm.jpg",
-  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2027/january/Outlook-2mtpqwvm.jpg",
-  "page": "https://science.nasa.gov/image-article/apod-2027-january-1-an-atlas-of-the-southern-summer-sky/",
+  "date": "2027-01-02",
+  "title": "Galaxies in Space",
+  "explanation": "The luminous band of starlight along the plane of our Milky Way galaxy extends beyond the limb of planet Earth in this space age snapshot captured by astronaut Don Pettit. His camera , with low light and long exposure settings, was pointed out the window of a Dragon crew spacecraft docked with the International Space Station on 2025, January 29. The orbital outpost was at an altitude of about 400 kilometers above the Pacific Ocean at the time. Motion blurs the Earth below, while the gorgeous view from low Earth orbit includes the Milky Way's prominent satellite galaxies, known as the Large and Small Magellanic Clouds, toward the upper left in the frame. Fans of southern skies can also spot the Southern Cross. The four brightest stars of the famous southern constellation Crux are near picture center, just beyond the edge of the bright horizon and shining through Earth's orange tinted atmospheric glow.",
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2027/january/iss072e574593_DonPetit4096.jpg",
+  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2027/january/iss072e574593_DonPetit4096.jpg",
+  "page": "https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/",
   "media_type": "image",
-  "copyright": "Zihang Zhou",
-  "alt": "TBD"
+  "copyright": "License : NASA , ISS Expedition 72 , Don Petit",
+  "alt": "Photo of the Milky Way made from low Earth orbit."
  },
  "items": [
+  {
+   "id": "6f5e255c7e44",
+   "url": "https://europeanspaceflight.com/spaceforest-proposes-funding-the-construction-of-a-polish-suborbital-launch-facility/",
+   "source": "European Spaceflight",
+   "published": "2027-01-02T06:00:42Z",
+   "title": "SpaceForest Proposes Funding the Construction of a Polish Suborbital Launch Facility",
+   "summary": "Polish rocket builder SpaceForest has proposed financing the construction of a permanent suborbital launch facility on the country’s Baltic coast. In an 11 December update, the company outlined plans to establish the Polish Suborbital Flight Centre on land adjacent to the…",
+   "topic": "exploration"
+  },
   {
    "id": "a05cd3b60dcd",
    "url": "https://europeanspaceflight.com/italian-regulator-resumes-review-of-iceyes-e2-billion-avio-takeover-bid/",
@@ -3751,18 +3760,6 @@
    "topic": "cosmos",
    "title_es": "Conoce tu estrella, conoce tu vida",
    "summary_es": "Nota del Editor: Astrobites es una organización de posgrado que digiere la literatura astrofísica para estudiantes de pregrado. Como parte de la asociación entre el AAS y los astrobitos, ocasionalmente repostamos el contenido de los astrobitos aquí en AAS Nova. Esperamos que disfrutes de este post...",
-   "tr": "argos"
-  },
-  {
-   "id": "27d18c82bf6d",
-   "url": "http://noirlab.edu/public/news/noirlab2629/",
-   "source": "NOIRLab",
-   "published": "2026-11-23T16:00:00.000Z",
-   "title": "Dark Energy Camera Captures the Betta Fish Nebula Swimming Through Space",
-   "summary": "Wispy blue ribbons of stellar matter float deep in the cosmos, appearing like the waving tails of betta fish. This stunning snapshot features the best, most detailed view of supernova remnant SNR G295.5+09.7 to date. It was captured by the U.S. Department of Energy-fabricated…",
-   "topic": "cosmos",
-   "title_es": "Cámara de Energía Oscura captura la Nebulosa de Pesca de Betta Nadando a través del espacio",
-   "summary_es": "Las cintas azules brillantes de la materia estelar flotan profundamente en el cosmos, apareciendo como las colas onduladas de los peces betta. Esta impresionante instantánea cuenta con la mejor vista, más detallada de los restos de supernova SNR G295.5+09.7 hasta la fecha. Fue capturado por el Departamento de Energía de Estados Unidos...",
    "tr": "argos"
   }
  ]
